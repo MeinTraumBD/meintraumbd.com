@@ -562,17 +562,20 @@
         }
 
         try {
-          const res = await fetch('https://formsubmit.co/ajax/meintraumbd@gmail.com', {
+          const res = await fetch('https://formsubmit.co/ajax/8383714c3a07f2596d4b2795489b8428', {
             method: 'POST',
             headers: { Accept: 'application/json' },
             body: formData
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === false || data.success === 'false') {
+            throw new Error(data.message || 'HTTP ' + res.status);
+          }
           if (fb) {
             fb.style.background = 'var(--mt-success-bg)';
             fb.style.color = 'var(--mt-success)';
             fb.textContent =
-              'Request sent to meintraumbd@gmail.com! Our team will contact you for your free orientation consultation. (No payment required today.)';
+              'Request received! Our MEIN TRAUM team will contact you soon for your free orientation consultation. (No payment required today.)';
             fb.classList.add('is-visible');
           }
           orientationForm.reset();
