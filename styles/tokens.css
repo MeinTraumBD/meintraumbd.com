@@ -1,0 +1,76 @@
+/* ==========================================================================
+   MEIN TRAUM German Language Centre (meintraumbd.com)
+   Design System Tokens — Approved Hybrid Architecture
+   Source of Truth: MeinTraumBD Final Website Structure and Antigravity Guide
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --mt-deep-burgundy: #2E0715;
+  --mt-burgundy: #4A0E23;
+  --mt-burgundy-mid: #5E122B;
+  --mt-burgundy-light: #6B1533;
+  --mt-gold: #D4AF37;
+  --mt-gold-hover: #C29C25;
+  --mt-gold-light: #E8CF7A;
+  --mt-gold-soft: rgba(212, 175, 55, 0.14);
+
+  /* Surfaces & Neutrals */
+  --mt-ivory: #FAF6EC;
+  --mt-cream: #F3EAD8;
+  --mt-cream-soft: #FBF8F1;
+  --mt-white: #FFFFFF;
+  --mt-border: #E8DFCE;
+  --mt-border-strong: #D9CCB5;
+
+  /* Typography Colors */
+  --mt-text: #2B1015;
+  --mt-muted: #6F5A5F;
+  --mt-on-dark: #FFFDF8;
+  --mt-on-dark-muted: rgba(255, 253, 248, 0.78);
+
+  /* German Tricolor Supporting Cue (used sparingly) */
+  --mt-de-black: #1A1A1A;
+  --mt-de-red: #C8102E;
+  --mt-de-gold: #FFCE00;
+
+  /* Status Colors */
+  --mt-success: #1F6E43;
+  --mt-success-bg: #EAF6EF;
+  --mt-info: #4A0E23;
+  --mt-info-bg: #F6ECEF;
+
+  /* Typography Families */
+  --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', system-ui, sans-serif;
+  --font-en: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Layout & Radius */
+  --container-max: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Restrained Elevation */
+  --shadow-xs: 0 1px 3px rgba(46, 7, 21, 0.05);
+  --shadow-sm: 0 4px 14px rgba(46, 7, 21, 0.06);
+  --shadow-md: 0 12px 32px rgba(46, 7, 21, 0.10);
+  --shadow-lg: 0 20px 48px rgba(46, 7, 21, 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+}
