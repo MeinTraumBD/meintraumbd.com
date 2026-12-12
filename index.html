@@ -1045,31 +1045,44 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
-        <form id="orientation-form" action="https://formsubmit.co/8383714c3a07f2596d4b2795489b8428" method="POST">
-          <input type="hidden" name="_subject" value="New Free Orientation Request — meintraumbd.com" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <form id="orientation-form" action="https://script.google.com/macros/s/AKfycbwCwUwF2LQrglU4eCCyxmobXEX5zqEnpwhz5tUyJGc9aCE4bGn3TeMeWtx1LEhMO9bx/exec" method="POST">
+          <input type="text" id="ori-honey" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-group">
             <label for="ori-name">Full Name</label>
-            <input type="text" id="ori-name" name="Full Name" class="form-control" placeholder="e.g., Rahim Ahmed" required />
+            <input type="text" id="ori-name" name="name" class="form-control" placeholder="e.g., Rahim Ahmed" autocomplete="name" required />
           </div>
-          <div class="form-group">
-            <label for="ori-phone">Phone / WhatsApp Number</label>
-            <input type="tel" id="ori-phone" name="Phone / WhatsApp" class="form-control" placeholder="+880 1XXX-XXXXXX" required />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ori-phone">Phone / WhatsApp</label>
+              <input type="tel" id="ori-phone" name="phone" class="form-control" placeholder="+880 1XXX-XXXXXX" autocomplete="tel" required />
+            </div>
+            <div class="form-group">
+              <label for="ori-email">Email <span style="font-weight:400;color:var(--mt-muted);">(Optional)</span></label>
+              <input type="email" id="ori-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="ori-level">Target German Level</label>
-            <select id="ori-level" name="Target Level" class="form-control">
-              <option value="A1 — Beginner">A1 — Beginner (Starting from Scratch)</option>
-              <option value="A2 — Elementary">A2 — Elementary</option>
-              <option value="B1 — Intermediate">B1 — Intermediate</option>
-              <option value="B2 — Upper Intermediate">B2 — Upper Intermediate</option>
-            </select>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ori-level">Target German Level</label>
+              <select id="ori-level" name="level" class="form-control">
+                <option value="A1 — Beginner">A1 — Beginner</option>
+                <option value="A2 — Elementary">A2 — Elementary</option>
+                <option value="B1 — Intermediate">B1 — Intermediate</option>
+                <option value="B2 — Upper Intermediate">B2 — Upper Intermediate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ori-batch">Preferred Batch</label>
+              <select id="ori-batch" name="batch" class="form-control">
+                <option value="Evening (Sun/Tue/Thu)">Evening (Sun/Tue/Thu)</option>
+                <option value="Weekend (Fri/Sat)">Weekend (Fri/Sat)</option>
+                <option value="Flexible">Flexible / Not Sure Yet</option>
+              </select>
+            </div>
           </div>
           <div class="form-group">
             <label for="ori-goal">Primary Goal</label>
-            <select id="ori-goal" name="Primary Goal" class="form-control">
+            <select id="ori-goal" name="goal" class="form-control">
               <option value="Higher Education in Germany">Higher Education in Germany</option>
               <option value="Ausbildung (Vocational Training)">Ausbildung (Vocational Training)</option>
               <option value="Healthcare / Skilled Career">Healthcare / Skilled Career</option>
@@ -1082,7 +1095,7 @@
               Or Send Details via WhatsApp (+880 1990-949332)
             </button>
           </div>
-          <div class="form-feedback" id="orientation-feedback"></div>
+          <div class="form-feedback" id="orientation-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>

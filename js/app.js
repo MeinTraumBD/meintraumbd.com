@@ -522,18 +522,31 @@
       });
     }
 
-    const buildWhatsAppUrl = () => {
-      const name = (document.getElementById('ori-name')?.value || '').trim();
-      const phone = (document.getElementById('ori-phone')?.value || '').trim();
-      const level = document.getElementById('ori-level')?.value || 'A1 — Beginner';
-      const goal = document.getElementById('ori-goal')?.value || 'Higher Education in Germany';
+    const ORIENTATION_CRM_URL =
+      'https://script.google.com/macros/s/AKfycbwCwUwF2LQrglU4eCCyxmobXEX5zqEnpwhz5tUyJGc9aCE4bGn3TeMeWtx1LEhMO9bx/exec';
+
+    const readOrientationValues = () => ({
+      name: (document.getElementById('ori-name')?.value || '').trim(),
+      phone: (document.getElementById('ori-phone')?.value || '').trim(),
+      email: (document.getElementById('ori-email')?.value || '').trim(),
+      level: document.getElementById('ori-level')?.value || 'A1 — Beginner',
+      batch: document.getElementById('ori-batch')?.value || 'Flexible',
+      goal: document.getElementById('ori-goal')?.value || 'Higher Education in Germany',
+      _honey: (document.getElementById('ori-honey')?.value || '').trim(),
+      source: window.location.hostname || 'meintraumbd.com'
+    });
+
+    const buildWhatsAppUrl = (vals) => {
+      const v = vals || readOrientationValues();
       const lines = [
         'Assalamu Alaikum MEIN TRAUM Team,',
         'I would like to register for the Free German Orientation:',
-        name ? 'Name: ' + name : '',
-        phone ? 'Phone: ' + phone : '',
-        'Target Level: ' + level,
-        'Goal: ' + goal
+        v.name ? 'Name: ' + v.name : '',
+        v.phone ? 'Phone: ' + v.phone : '',
+        v.email ? 'Email: ' + v.email : '',
+        'Target Level: ' + v.level,
+        'Preferred Batch: ' + v.batch,
+        'Goal: ' + v.goal
       ].filter(Boolean);
       return 'https://wa.me/8801990949332?text=' + encodeURIComponent(lines.join('\n'));
     };
@@ -551,31 +564,48 @@
         e.preventDefault();
         const fb = document.getElementById('orientation-feedback');
         const submitBtn = document.getElementById('ori-submit-btn');
-        const formData = new FormData(orientationForm);
+        const payload = readOrientationValues();
+        const waFollowupUrl = buildWhatsAppUrl(payload);
+
+        // Basic phone digit check
+        const digits = payload.phone.replace(/[^\d]/g, '');
+        if (!payload.name || digits.length < 8) {
+          if (fb) {
+            fb.style.background = '#FCEEEE';
+            fb.style.color = '#B42318';
+            fb.textContent = 'Please enter your full name and a valid phone / WhatsApp number.';
+            fb.classList.add('is-visible');
+          }
+          return;
+        }
 
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending Request...';
+          submitBtn.textContent = 'Submitting Request...';
         }
         if (fb) {
           fb.classList.remove('is-visible');
         }
 
         try {
-          const res = await fetch('https://formsubmit.co/ajax/8383714c3a07f2596d4b2795489b8428', {
+          // Use text/plain JSON body so Google Apps Script needs no CORS preflight
+          const res = await fetch(ORIENTATION_CRM_URL, {
             method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: formData
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.success === false || data.success === 'false') {
-            throw new Error(data.message || 'HTTP ' + res.status);
+          if (!res.ok || data.ok !== true) {
+            throw new Error(data.error || 'HTTP ' + res.status);
           }
           if (fb) {
             fb.style.background = 'var(--mt-success-bg)';
             fb.style.color = 'var(--mt-success)';
-            fb.textContent =
-              'Request received! Our MEIN TRAUM team will contact you soon for your free orientation consultation. (No payment required today.)';
+            fb.innerHTML =
+              '<strong>Registration Received!</strong> Our MEIN TRAUM team will call you soon for your free orientation consultation (no payment required today). ' +
+              '<a href="' +
+              waFollowupUrl +
+              '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;text-decoration:underline;font-weight:700;color:var(--mt-burgundy);">Chat on WhatsApp for a faster reply →</a>';
             fb.classList.add('is-visible');
           }
           orientationForm.reset();
@@ -584,9 +614,9 @@
             fb.style.background = '#FDF4E3';
             fb.style.color = '#6E4500';
             fb.innerHTML =
-              'Could not reach email service from this preview environment. You can send your details instantly via ' +
+              'Unable to submit automatically right now. Send your details directly via ' +
               '<a href="' +
-              buildWhatsAppUrl() +
+              waFollowupUrl +
               '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">WhatsApp (+880 1990-949332)</a> or email ' +
               '<a href="mailto:meintraumbd@gmail.com" style="text-decoration:underline;font-weight:700;">meintraumbd@gmail.com</a>.';
             fb.classList.add('is-visible');

@@ -1726,10 +1726,11 @@ img {
 
 .modal-dialog {
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
   background: var(--mt-white);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--mt-border);
 }
@@ -1741,6 +1742,9 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
 .modal-head h3 {
@@ -1762,7 +1766,20 @@ img {
 }
 
 .modal-body {
-  padding: 24px;
+  padding: 22px 24px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .form-group {

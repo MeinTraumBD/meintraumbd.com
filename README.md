@@ -9,6 +9,6 @@ Responsive static frontend implementing the approved hybrid design system for **
 ## Production Contact & Hosting
 
 - **Domain:** `https://meintraumbd.com` (configured via `CNAME` and `.nojekyll`)
-- **Email / Orientation Form:** `meintraumbd@gmail.com` (wired via FormSubmit AJAX)
+- **Email / Orientation CRM:** `meintraumbd@gmail.com` (wired to Google Sheets CRM + own-Gmail notification via Google Apps Script)
 - **Phone / WhatsApp:** `+880 1990-949332`
 - **GitHub Pages:** Deployed from `MeinTraumBD/meintraumbd.com` (`main` branch, `/ (root)`)
