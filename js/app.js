@@ -179,7 +179,37 @@
       heroSub: 'বাংলাদেশ থেকে অনলাইনে A1 থেকে B2 পর্যন্ত জার্মান ভাষার পূর্ণাঙ্গ কোর্স, দক্ষ শিক্ষক, প্র্যাকটিস এবং জার্মানিতে পড়াশোনা ও Ausbildung-এর দিকনির্দেশনা।',
       ctaCourses: 'কোর্সসমূহ দেখুন',
       ctaOrientation: 'ফ্রি ওরিয়েন্টেশন',
-      coursesSub: 'আপনার লক্ষ্য ও বর্তমান দক্ষতা অনুযায়ী সঠিক জার্মান কোর্সটি নির্বাচন করুন।'
+      coursesSub: 'আপনার লক্ষ্য ও বর্তমান দক্ষতা অনুযায়ী সঠিক জার্মান কোর্সটি নির্বাচন করুন।',
+      navHome: 'হোম',
+      navCourses: 'কোর্সসমূহ',
+      navAllCourses: 'সকল কোর্স (A1–B2)',
+      navCourseA1: 'বিগিনার (A1)',
+      navCourseA2: 'এলিমেন্টারি (A2)',
+      navCourseB1: 'ইন্টারমিডিয়েট (B1)',
+      navCourseB2: 'আপার ইন্টারমিডিয়েট (B2)',
+      navLearning: 'শিক্ষণ পদ্ধতি',
+      navGuidance: 'জার্মানি গাইডেন্স',
+      navAbout: 'আমাদের সম্পর্কে',
+      navAboutInstructor: 'আমাদের সম্পর্কে ও শিক্ষক',
+      navContact: 'যোগাযোগ',
+      navPortalPreview: 'স্টুডেন্ট পোর্টাল (প্রিভিউ)',
+      btnLogin: 'লগইন',
+      btnStudentLogin: 'স্টুডেন্ট লগইন',
+      btnFreeOrientation: 'ফ্রি ওরিয়েন্টেশন',
+      btnOrientationShort: 'ওরিয়েন্টেশন',
+      drawerCall: 'কল: +880 1990-949332',
+      drawerWhatsapp: 'হোয়াটসঅ্যাপ',
+      oriTitle: 'ফ্রি ওরিয়েন্টেশন রেজিস্ট্রেশন',
+      oriSubtitle: 'আজ কোনো পেমেন্টের প্রয়োজন নেই • ৫-ধাপে গাইডেড ভর্তি',
+      oriLabelName: 'পূর্ণ নাম',
+      oriLabelPhone: 'ফোন / হোয়াটসঅ্যাপ',
+      oriLabelEmail: 'ইমেইল',
+      oriOptional: '(ঐচ্ছিক)',
+      oriLabelLevel: 'লক্ষ্য জার্মান লেভেল',
+      oriLabelGoal: 'মূল লক্ষ্য',
+      oriLabelBatch: 'পছন্দের ব্যাচ (বাংলাদেশ সময় / GMT+6)',
+      oriSubmitBtn: 'ফ্রি ওরিয়েন্টেশন কলের অনুরোধ করুন →',
+      oriWhatsappBtn: 'অথবা হোয়াটসঅ্যাপে তথ্য পাঠান (+880 1990-949332)'
     },
     en: {
       heroLine1: 'Learn German',
@@ -187,17 +217,123 @@
       heroSub: 'Structured online German courses from A1 to B2 in Bangladesh — with live classes, speaking practice, experienced instructors, and Germany study & Ausbildung guidance.',
       ctaCourses: 'Explore Courses',
       ctaOrientation: 'Free Orientation',
-      coursesSub: 'Choose the right CEFR German course based on your current level and goal.'
+      coursesSub: 'Choose the right CEFR German course based on your current level and goal.',
+      navHome: 'Home',
+      navCourses: 'Courses',
+      navAllCourses: 'All Courses (A1–B2)',
+      navCourseA1: 'Beginner',
+      navCourseA2: 'Elementary',
+      navCourseB1: 'Intermediate',
+      navCourseB2: 'Upper Intermediate',
+      navLearning: 'Learning System',
+      navGuidance: 'Germany Guidance',
+      navAbout: 'About',
+      navAboutInstructor: 'About & Instructor',
+      navContact: 'Contact',
+      navPortalPreview: 'Student Portal (Preview)',
+      btnLogin: 'Login',
+      btnStudentLogin: 'Student Login',
+      btnFreeOrientation: 'Free Orientation',
+      btnOrientationShort: 'Orientation',
+      drawerCall: 'Call: +880 1990-949332',
+      drawerWhatsapp: 'WhatsApp',
+      oriTitle: 'Free Orientation Registration',
+      oriSubtitle: 'No Payment Required Today • 5-Step Guided Admission',
+      oriLabelName: 'Full Name',
+      oriLabelPhone: 'Phone / WhatsApp',
+      oriLabelEmail: 'Email',
+      oriOptional: '(Optional)',
+      oriLabelLevel: 'Target German Level',
+      oriLabelGoal: 'Primary Goal',
+      oriLabelBatch: 'Preferred Batch (BDT / GMT+6)',
+      oriSubmitBtn: 'Request Free Orientation Call →',
+      oriWhatsappBtn: 'Or Send Details via WhatsApp (+880 1990-949332)'
     }
   };
 
   let currentLang = 'bn';
+  let currentView = 'home';
   let currentQuizIndex = 0;
   let quizScore = 0;
   let quizAnswered = false;
 
+  /* ---------- Mobile Drawer & Courses Dropdown Helpers ---------- */
+  function setDrawerOpen(open) {
+    const drawer = document.getElementById('mobile-drawer');
+    const btn = document.getElementById('mobile-menu-btn');
+    if (drawer) {
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    if (btn) {
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close Navigation Menu' : 'Open Navigation Menu');
+    }
+  }
+
+  function setCoursesDropdownOpen(open) {
+    const dd = document.getElementById('nav-courses-dropdown');
+    const trigger = document.getElementById('nav-courses-trigger');
+    if (dd) dd.classList.toggle('is-open', open);
+    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function updateHash(hashValue) {
+    if (!hashValue) return;
+    const normalized = hashValue.startsWith('#') ? hashValue : '#' + hashValue;
+    if (window.location.hash !== normalized) {
+      try {
+        window.history.replaceState(null, '', normalized);
+      } catch (_) {
+        window.location.hash = normalized;
+      }
+    }
+  }
+
+  function highlightHomeSpy(targetKey) {
+    if (currentView !== 'home') return;
+    document.querySelectorAll('.main-nav .nav-link').forEach((link) => {
+      link.classList.remove('is-active');
+    });
+    const match = document.querySelector(`.main-nav [data-spy-target="${targetKey}"]`);
+    if (match) {
+      match.classList.add('is-active');
+    } else {
+      const homeLink = document.querySelector('.main-nav [data-nav-view="home"]');
+      if (homeLink) homeLink.classList.add('is-active');
+    }
+  }
+
+  function updateScrollSpy() {
+    if (currentView !== 'home') return;
+    const sections = ['learning-system', 'germany-guidance', 'about-instructor', 'contact-footer'];
+    const scrollY = window.scrollY;
+    if (scrollY < 260) {
+      highlightHomeSpy('top');
+      return;
+    }
+    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 48;
+    if (atBottom) {
+      highlightHomeSpy('contact-footer');
+      return;
+    }
+    let activeKey = 'top';
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 140) {
+        activeKey = id;
+      }
+    }
+    highlightHomeSpy(activeKey);
+  }
+
   /* ---------- View Switching (Home / Courses / Student Portal) ---------- */
-  function setActiveView(viewName, scrollTarget) {
+  function setActiveView(viewName, scrollTarget, options) {
+    const opts = options || {};
+    currentView = viewName;
     const publicHeader = document.getElementById('public-header');
     const publicFooter = document.getElementById('public-footer');
     const views = document.querySelectorAll('.view-section');
@@ -211,21 +347,34 @@
     if (publicFooter) publicFooter.style.display = isPortal ? 'none' : '';
 
     // Highlight active nav links
+    document.querySelectorAll('.main-nav .nav-link').forEach((link) => {
+      link.classList.remove('is-active');
+    });
     document.querySelectorAll('[data-nav-view]').forEach((link) => {
       link.classList.toggle('is-active', link.dataset.navView === viewName);
     });
 
-    // Close mobile drawer if open
-    const drawer = document.getElementById('mobile-drawer');
-    if (drawer) drawer.classList.remove('is-open');
+    setDrawerOpen(false);
+    setCoursesDropdownOpen(false);
+
+    if (!opts.skipHash) {
+      if (viewName === 'home' && scrollTarget) {
+        updateHash('#' + scrollTarget);
+      } else if (viewName === 'courses' && opts.courseLevel) {
+        updateHash('#courses/' + opts.courseLevel.toLowerCase());
+      } else {
+        updateHash('#' + viewName);
+      }
+    }
 
     if (scrollTarget) {
+      highlightHomeSpy(scrollTarget);
       setTimeout(() => {
         const el = document.getElementById(scrollTarget);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ behavior: opts.instant ? 'auto' : 'smooth', block: 'start' });
       }, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
     }
   }
 
@@ -371,11 +520,16 @@
     });
   }
 
-  /* ---------- Bilingual Toggle ---------- */
+  /* ---------- Bilingual Toggle (with localStorage persistence) ---------- */
   function applyLanguage(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang === 'en' ? 'en' : 'bn';
-    const t = COPY[lang] || COPY.bn;
+    const normalized = lang === 'en' ? 'en' : 'bn';
+    currentLang = normalized;
+    document.documentElement.lang = normalized;
+    try {
+      localStorage.setItem('mt_lang', normalized);
+    } catch (_) {}
+
+    const t = COPY[normalized] || COPY.bn;
     const map = {
       'hero-line-1': t.heroLine1,
       'hero-line-2': t.heroLine2,
@@ -388,8 +542,17 @@
       const el = document.getElementById(id);
       if (el) el.textContent = map[id];
     });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) {
+        el.textContent = t[key];
+      }
+      el.classList.toggle('bn', normalized === 'bn');
+    });
+
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.langBtn === lang);
+      btn.classList.toggle('is-active', btn.dataset.langBtn === normalized);
     });
   }
 
@@ -424,6 +587,8 @@
 
   /* ---------- Modals ---------- */
   function openModal(modalId) {
+    setDrawerOpen(false);
+    setCoursesDropdownOpen(false);
     const el = document.getElementById('modal-' + modalId);
     if (el) el.classList.add('is-open');
   }
@@ -433,18 +598,43 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllModals();
+    if (e.key === 'Escape') {
+      closeAllModals();
+      setDrawerOpen(false);
+      setCoursesDropdownOpen(false);
+    }
   });
 
   /* ---------- Global Event Delegation ---------- */
   document.addEventListener('click', (e) => {
+    // Toggle desktop Courses dropdown on trigger click
+    const ddTrigger = e.target.closest('#nav-courses-trigger');
+    if (ddTrigger) {
+      e.preventDefault();
+      const dd = document.getElementById('nav-courses-dropdown');
+      const isOpen = dd ? dd.classList.contains('is-open') : false;
+      setCoursesDropdownOpen(!isOpen);
+      return;
+    }
+
+    // Close Courses dropdown if clicked outside
+    if (!e.target.closest('#nav-courses-dropdown')) {
+      setCoursesDropdownOpen(false);
+    }
+
+    // Close mobile drawer if clicked outside public header
+    const drawer = document.getElementById('mobile-drawer');
+    if (drawer && drawer.classList.contains('is-open') && !e.target.closest('#public-header')) {
+      setDrawerOpen(false);
+    }
+
     const viewBtn = e.target.closest('[data-go-view]');
     if (viewBtn) {
       e.preventDefault();
       const targetView = viewBtn.dataset.goView;
       const scrollTo = viewBtn.dataset.scrollTo || null;
       const level = viewBtn.dataset.courseLevel || null;
-      setActiveView(targetView, scrollTo);
+      setActiveView(targetView, scrollTo, { courseLevel: level });
       if (level) {
         renderSyllabus(level);
         setTimeout(() => {
@@ -457,7 +647,11 @@
 
     const progBtn = e.target.closest('[data-prog-level]');
     if (progBtn) {
-      renderSyllabus(progBtn.dataset.progLevel);
+      const lvl = progBtn.dataset.progLevel;
+      renderSyllabus(lvl);
+      if (currentView === 'courses' && lvl) {
+        updateHash('#courses/' + lvl.toLowerCase());
+      }
       return;
     }
 
@@ -512,13 +706,40 @@
     }
   });
 
+  /* ---------- URL Hash Router ---------- */
+  function applyHashRoute(instant) {
+    const raw = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!raw || raw === 'home') {
+      setActiveView('home', null, { skipHash: true, instant: !!instant });
+      return;
+    }
+    if (raw === 'portal' || raw === 'student') {
+      setActiveView('portal', null, { skipHash: true, instant: !!instant });
+      return;
+    }
+    if (raw === 'courses' || raw.startsWith('courses/')) {
+      const parts = raw.split('/');
+      const lvl = parts[1] ? parts[1].toUpperCase() : null;
+      setActiveView('courses', null, { skipHash: true, instant: !!instant });
+      if (lvl && COURSE_DATA[lvl]) {
+        renderSyllabus(lvl);
+      }
+      return;
+    }
+    const homeSections = ['learning-system', 'germany-guidance', 'about-instructor', 'faq', 'contact-footer'];
+    if (homeSections.includes(raw)) {
+      setActiveView('home', raw, { skipHash: true, instant: !!instant });
+    }
+  }
+
   /* ---------- Initialization ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileDrawer = document.getElementById('mobile-drawer');
     if (mobileMenuBtn && mobileDrawer) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileDrawer.classList.toggle('is-open');
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDrawerOpen(!mobileDrawer.classList.contains('is-open'));
       });
     }
 
@@ -624,7 +845,7 @@
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Request Free Orientation Call →';
+            submitBtn.textContent = (COPY[currentLang] || COPY.bn).oriSubmitBtn;
           }
         }
       });
@@ -640,8 +861,31 @@
       });
     }
 
-    applyLanguage('bn');
+    let savedLang = 'bn';
+    try {
+      const stored = localStorage.getItem('mt_lang');
+      if (stored === 'en' || stored === 'bn') savedLang = stored;
+    } catch (_) {}
+
+    applyLanguage(savedLang);
     renderSyllabus('A1');
     renderQuizQuestion();
+    applyHashRoute(true);
+
+    window.addEventListener('hashchange', () => applyHashRoute(false));
+
+    let spyTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (spyTicking) return;
+        spyTicking = true;
+        window.requestAnimationFrame(() => {
+          updateScrollSpy();
+          spyTicking = false;
+        });
+      },
+      { passive: true }
+    );
   });
 })();

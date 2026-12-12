@@ -37,12 +37,41 @@
       </a>
 
       <nav class="main-nav" aria-label="Main Navigation">
-        <a href="#home" class="nav-link is-active" data-go-view="home" data-nav-view="home">Home</a>
-        <a href="#courses" class="nav-link" data-go-view="courses" data-nav-view="courses">Courses</a>
-        <a href="#learning-system" class="nav-link" data-go-view="home" data-scroll-to="learning-system">Learning System</a>
-        <a href="#germany-guidance" class="nav-link" data-go-view="home" data-scroll-to="germany-guidance">Germany Guidance</a>
-        <a href="#about-instructor" class="nav-link" data-go-view="home" data-scroll-to="about-instructor">About</a>
-        <a href="#contact-footer" class="nav-link" data-go-view="home" data-scroll-to="contact-footer">Contact</a>
+        <a href="#home" class="nav-link is-active" data-go-view="home" data-nav-view="home" data-spy-target="top" data-i18n="navHome">Home</a>
+
+        <div class="nav-dropdown" id="nav-courses-dropdown">
+          <button type="button" class="nav-link nav-dropdown-trigger" id="nav-courses-trigger" data-nav-view="courses" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="navCourses">Courses</span>
+            <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu" aria-labelledby="nav-courses-trigger">
+            <a href="#courses" class="nav-dropdown-item is-featured" role="menuitem" data-go-view="courses">
+              <span class="nav-dd-badge">A1–B2</span>
+              <span data-i18n="navAllCourses">All Courses (A1–B2)</span>
+            </a>
+            <a href="#courses/a1" class="nav-dropdown-item" role="menuitem" data-go-view="courses" data-course-level="A1">
+              <span class="nav-dd-badge">A1</span>
+              <span data-i18n="navCourseA1">Beginner</span>
+            </a>
+            <a href="#courses/a2" class="nav-dropdown-item" role="menuitem" data-go-view="courses" data-course-level="A2">
+              <span class="nav-dd-badge is-gold">A2</span>
+              <span data-i18n="navCourseA2">Elementary</span>
+            </a>
+            <a href="#courses/b1" class="nav-dropdown-item" role="menuitem" data-go-view="courses" data-course-level="B1">
+              <span class="nav-dd-badge">B1</span>
+              <span data-i18n="navCourseB1">Intermediate</span>
+            </a>
+            <a href="#courses/b2" class="nav-dropdown-item" role="menuitem" data-go-view="courses" data-course-level="B2">
+              <span class="nav-dd-badge is-gold">B2</span>
+              <span data-i18n="navCourseB2">Upper Intermediate</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#learning-system" class="nav-link" data-go-view="home" data-scroll-to="learning-system" data-spy-target="learning-system" data-i18n="navLearning">Learning System</a>
+        <a href="#germany-guidance" class="nav-link" data-go-view="home" data-scroll-to="germany-guidance" data-spy-target="germany-guidance" data-i18n="navGuidance">Germany Guidance</a>
+        <a href="#about-instructor" class="nav-link" data-go-view="home" data-scroll-to="about-instructor" data-spy-target="about-instructor" data-i18n="navAbout">About</a>
+        <a href="#contact-footer" class="nav-link" data-go-view="home" data-scroll-to="contact-footer" data-spy-target="contact-footer" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -50,32 +79,52 @@
           <button type="button" class="is-active bn" data-lang-btn="bn">বাংলা</button>
           <button type="button" data-lang-btn="en">EN</button>
         </div>
-        <button type="button" class="btn btn-outline-light btn-sm" id="btn-header-login" data-open-modal="login">
+        <button type="button" class="btn btn-outline-light btn-sm desktop-only-btn" id="btn-header-login" data-open-modal="login">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Login
+          <span data-i18n="btnLogin">Login</span>
         </button>
-        <button type="button" class="btn btn-gold btn-sm" id="btn-header-orientation" data-open-modal="orientation">
+        <button type="button" class="btn btn-gold btn-sm desktop-only-btn" id="btn-header-orientation" data-open-modal="orientation">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Free Orientation
+          <span data-i18n="btnFreeOrientation">Free Orientation</span>
         </button>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button type="button" class="btn btn-gold mobile-compact-cta" id="btn-mobile-orientation" data-open-modal="orientation" data-i18n="btnOrientationShort">
+          ওরিয়েন্টেশন
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="icon-menu-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <div class="mobile-drawer-nav">
-        <a href="#home" class="nav-link" data-go-view="home">Home</a>
-        <a href="#courses" class="nav-link" data-go-view="courses">Courses (A1–B2)</a>
-        <a href="#learning-system" class="nav-link" data-go-view="home" data-scroll-to="learning-system">Learning System</a>
-        <a href="#germany-guidance" class="nav-link" data-go-view="home" data-scroll-to="germany-guidance">Germany Guidance</a>
-        <a href="#about-instructor" class="nav-link" data-go-view="home" data-scroll-to="about-instructor">About &amp; Instructor</a>
-        <a href="#portal" class="nav-link" data-go-view="portal">Student Portal (Preview)</a>
+        <a href="#home" class="nav-link" data-go-view="home" data-i18n="navHome">Home</a>
+        <a href="#courses" class="nav-link" data-go-view="courses" data-i18n="navAllCourses">Courses (A1–B2)</a>
+        <div class="mobile-drawer-sublevels">
+          <a href="#courses/a1" data-go-view="courses" data-course-level="A1">A1</a>
+          <a href="#courses/a2" data-go-view="courses" data-course-level="A2">A2</a>
+          <a href="#courses/b1" data-go-view="courses" data-course-level="B1">B1</a>
+          <a href="#courses/b2" data-go-view="courses" data-course-level="B2">B2</a>
+        </div>
+        <a href="#learning-system" class="nav-link" data-go-view="home" data-scroll-to="learning-system" data-i18n="navLearning">Learning System</a>
+        <a href="#germany-guidance" class="nav-link" data-go-view="home" data-scroll-to="germany-guidance" data-i18n="navGuidance">Germany Guidance</a>
+        <a href="#about-instructor" class="nav-link" data-go-view="home" data-scroll-to="about-instructor" data-i18n="navAboutInstructor">About &amp; Instructor</a>
+        <a href="#portal" class="nav-link" data-go-view="portal" data-i18n="navPortalPreview">Student Portal (Preview)</a>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline-light btn-sm" data-open-modal="login">Student Login</button>
-        <button type="button" class="btn btn-gold btn-sm" data-open-modal="orientation">Free Orientation</button>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-outline-light btn-sm" data-open-modal="login" data-i18n="btnStudentLogin">Student Login</button>
+        <button type="button" class="btn btn-gold btn-sm" data-open-modal="orientation" data-i18n="btnFreeOrientation">Free Orientation</button>
+      </div>
+      <div class="mobile-drawer-contact">
+        <a href="tel:+8801990949332" class="mobile-contact-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="drawerCall">Call: +880 1990-949332</span>
+        </a>
+        <a href="https://wa.me/8801990949332?text=Assalamu%20Alaikum%20MEIN%20TRAUM%20Team%2C%20I%20would%20like%20information%20about%20German%20courses." target="_blank" rel="noopener" class="mobile-contact-pill is-wa">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="drawerWhatsapp">WhatsApp</span>
+        </a>
       </div>
     </div>
   </header>
@@ -1039,8 +1088,8 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <h3 id="modal-orientation-title">Free Orientation Registration</h3>
-          <p style="font-size:0.78rem;color:var(--mt-gold-light);margin-top:2px;">No Payment Required Today • 5-Step Guided Admission</p>
+          <h3 id="modal-orientation-title" data-i18n="oriTitle">Free Orientation Registration</h3>
+          <p style="font-size:0.78rem;color:var(--mt-gold-light);margin-top:2px;" data-i18n="oriSubtitle">No Payment Required Today • 5-Step Guided Admission</p>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
       </div>
@@ -1048,22 +1097,22 @@
         <form id="orientation-form" action="https://script.google.com/macros/s/AKfycbwCwUwF2LQrglU4eCCyxmobXEX5zqEnpwhz5tUyJGc9aCE4bGn3TeMeWtx1LEhMO9bx/exec" method="POST">
           <input type="text" id="ori-honey" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-group">
-            <label for="ori-name">Full Name</label>
+            <label for="ori-name" data-i18n="oriLabelName">Full Name</label>
             <input type="text" id="ori-name" name="name" class="form-control" placeholder="e.g., Rahim Ahmed" autocomplete="name" required />
           </div>
           <div class="form-row-2">
             <div class="form-group">
-              <label for="ori-phone">Phone / WhatsApp</label>
+              <label for="ori-phone" data-i18n="oriLabelPhone">Phone / WhatsApp</label>
               <input type="tel" id="ori-phone" name="phone" class="form-control" placeholder="+880 1XXX-XXXXXX" autocomplete="tel" required />
             </div>
             <div class="form-group">
-              <label for="ori-email">Email <span style="font-weight:400;color:var(--mt-muted);">(Optional)</span></label>
+              <label for="ori-email"><span data-i18n="oriLabelEmail">Email</span> <span style="font-weight:400;color:var(--mt-muted);" data-i18n="oriOptional">(Optional)</span></label>
               <input type="email" id="ori-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" />
             </div>
           </div>
           <div class="form-row-2">
             <div class="form-group">
-              <label for="ori-level">Target German Level</label>
+              <label for="ori-level" data-i18n="oriLabelLevel">Target German Level</label>
               <select id="ori-level" name="level" class="form-control">
                 <option value="A1 — Beginner">A1 — Beginner</option>
                 <option value="A2 — Elementary">A2 — Elementary</option>
@@ -1072,7 +1121,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="ori-goal">Primary Goal</label>
+              <label for="ori-goal" data-i18n="oriLabelGoal">Primary Goal</label>
               <select id="ori-goal" name="goal" class="form-control">
                 <option value="Higher Education in Germany">Higher Education in Germany</option>
                 <option value="Ausbildung (Vocational Training)">Ausbildung (Vocational Training)</option>
@@ -1082,7 +1131,7 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="ori-batch">Preferred Batch (BDT / GMT+6)</label>
+            <label for="ori-batch" data-i18n="oriLabelBatch">Preferred Batch (BDT / GMT+6)</label>
             <select id="ori-batch" name="batch" class="form-control">
               <optgroup label="Evening Batch (6:00 PM – 11:00 PM)">
                 <option value="Evening (6:00 PM – 11:00 PM) • Sat, Mon, Wed">Evening (6:00 PM – 11:00 PM) • Sat, Mon, Wed</option>
@@ -1099,8 +1148,8 @@
             </select>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button type="submit" id="ori-submit-btn" class="btn btn-gold" style="width:100%;">Request Free Orientation Call →</button>
-            <button type="button" id="ori-whatsapp-btn" class="btn btn-outline-burgundy btn-sm" style="width:100%;">
+            <button type="submit" id="ori-submit-btn" class="btn btn-gold" style="width:100%;" data-i18n="oriSubmitBtn">Request Free Orientation Call →</button>
+            <button type="button" id="ori-whatsapp-btn" class="btn btn-outline-burgundy btn-sm" style="width:100%;" data-i18n="oriWhatsappBtn">
               Or Send Details via WhatsApp (+880 1990-949332)
             </button>
           </div>
