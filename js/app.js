@@ -209,7 +209,27 @@
       oriLabelGoal: 'মূল লক্ষ্য',
       oriLabelBatch: 'পছন্দের ব্যাচ (বাংলাদেশ সময় / GMT+6)',
       oriSubmitBtn: 'ফ্রি ওরিয়েন্টেশন কলের অনুরোধ করুন →',
-      oriWhatsappBtn: 'অথবা হোয়াটসঅ্যাপে তথ্য পাঠান (+880 1990-949332)'
+      oriWhatsappBtn: 'অথবা হোয়াটসঅ্যাপে তথ্য পাঠান (+880 1990-949332)',
+      btnAdmissionForm: 'ভর্তি ফরম (রেগুলার / প্রাইভেট) →',
+      footerAdmission: 'ভর্তি ফরম (রেগুলার ও প্রাইভেট)',
+      admModalTitle: 'অফিশিয়াল ভর্তি ফরম নির্বাচন করুন',
+      admModalSubtitle: 'আপনার শেখার ধরন অনুযায়ী রেগুলার ব্যাচ অথবা প্রাইভেট ব্যাচ বেছে নিন',
+      admRegBadge: 'সর্বাধিক জনপ্রিয়',
+      admRegTitle: 'রেগুলার ব্যাচ ভর্তি',
+      admRegDesc: 'সুশৃঙ্খল লাইভ গ্রুপ ক্লাস (A1–B2 ও A1+A2 কম্বো) নির্দিষ্ট সময়সূচী অনুযায়ী।',
+      admRegF1: 'শনি–সোম–বুধ অথবা রবি–মঙ্গল–বৃহঃ লাইভ ক্লাস',
+      admRegF2: 'স্পিকিং প্র্যাকটিস, ডেইলি কুইজ ও সাপ্তাহিক অ্যাসেসমেন্ট',
+      admRegF3: 'ক্লাস রেকর্ডিং, PDF নোটস ও স্টুডেন্ট পোর্টাল অ্যাক্সেস',
+      admRegBtn: 'রেগুলার ব্যাচ ফরম খুলুন →',
+      admPrivBadge: '1-ON-1 ও কাস্টম',
+      admPrivTitle: 'প্রাইভেট ব্যাচ ভর্তি',
+      admPrivDesc: 'ব্যক্তিগত শিক্ষক ও আপনার সুবিধামতো দিন-সময়ে কাস্টমাইজড প্রাইভেট কোচিং।',
+      admPrivF1: '1-on-1 একক অথবা ২–৪ জনের নিজস্ব প্রাইভেট গ্রুপ',
+      admPrivF2: 'বাংলাদেশ ও আন্তর্জাতিক টাইম জোন অনুযায়ী ফ্লেক্সিবল সময়',
+      admPrivF3: 'ফাস্ট-ট্র্যাক কমপ্লিশন অথবা Goethe / telc পরীক্ষার বিশেষ প্রস্তুতি',
+      admPrivBtn: 'প্রাইভেট ব্যাচ ফরম খুলুন →',
+      admFooterHint: 'কোন ব্যাচ আপনার জন্য উপযুক্ত বুঝতে পারছেন না?',
+      admFooterOrientation: 'আগে ফ্রি ওরিয়েন্টেশন বুক করুন →'
     },
     en: {
       heroLine1: 'Learn German',
@@ -247,8 +267,36 @@
       oriLabelGoal: 'Primary Goal',
       oriLabelBatch: 'Preferred Batch (BDT / GMT+6)',
       oriSubmitBtn: 'Request Free Orientation Call →',
-      oriWhatsappBtn: 'Or Send Details via WhatsApp (+880 1990-949332)'
+      oriWhatsappBtn: 'Or Send Details via WhatsApp (+880 1990-949332)',
+      btnAdmissionForm: 'Admission Form (Regular / Private) →',
+      footerAdmission: 'Admission Forms (Regular & Private)',
+      admModalTitle: 'Choose Your Admission Form',
+      admModalSubtitle: 'Select Regular Live Group Batch or Personalized Private Batch',
+      admRegBadge: 'MOST POPULAR',
+      admRegTitle: 'Regular Batch Admission',
+      admRegDesc: 'Structured live group cohorts (A1–B2 & A1+A2 Combo) on fixed weekly schedules.',
+      admRegF1: 'Sat–Mon–Wed or Sun–Tue–Thu live evening & morning slots',
+      admRegF2: 'Guided speaking practice, daily quizzes & weekly assessments',
+      admRegF3: 'Class recordings, PDF study notes & Student Portal access',
+      admRegBtn: 'Open Regular Batch Form →',
+      admPrivBadge: '1-ON-1 / CUSTOM',
+      admPrivTitle: 'Private Batch Admission',
+      admPrivDesc: 'Dedicated instructor with flexible scheduling tailored to your pace & deadline.',
+      admPrivF1: '1-on-1 individual or 2–4 student custom mini-group',
+      admPrivF2: 'Flexible days & Bangladesh / European / Global timezones',
+      admPrivF3: 'Fast-track completion or targeted Goethe / telc exam prep',
+      admPrivBtn: 'Open Private Batch Form →',
+      admFooterHint: 'Not sure which batch fits you best?',
+      admFooterOrientation: 'Book a Free Orientation first →'
     }
+  };
+
+  /* ---------- Official Admission Forms (Regular & Private Batch) ----------
+     Live MEIN TRAUM admission pages on meintraumbd.com (dual-wired to Google
+     Sheets CRM + meintraumbd@gmail.com). You can also swap in Google Form URLs anytime. */
+  const ADMISSION_FORMS = {
+    regular: 'admission-regular.html',
+    private: 'admission-private.html'
   };
 
   let currentLang = 'bn';
@@ -437,9 +485,14 @@
             <strong style="color:var(--mt-burgundy);display:block;margin-bottom:4px;">Fees & Next Batch Schedule</strong>
             Confirmed directly during your Free Orientation consultation. No payment required today to register.
           </div>
-          <button type="button" class="btn btn-burgundy" data-open-modal="orientation">
-            Book Free Consultation
-          </button>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn btn-burgundy" data-open-modal="admission" data-i18n="btnAdmissionForm">
+              ${(COPY[currentLang] || COPY.bn).btnAdmissionForm}
+            </button>
+            <button type="button" class="btn btn-outline-burgundy btn-sm" data-open-modal="orientation">
+              Book Free Consultation
+            </button>
+          </div>
         </aside>
       </div>
     `;
@@ -589,12 +642,33 @@
   function openModal(modalId) {
     setDrawerOpen(false);
     setCoursesDropdownOpen(false);
+    closeAllModals();
     const el = document.getElementById('modal-' + modalId);
     if (el) el.classList.add('is-open');
   }
 
   function closeAllModals() {
     document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('is-open'));
+  }
+
+  function openAdmissionForm(batchType) {
+    const key = batchType === 'private' ? 'private' : 'regular';
+    const configuredUrl = (ADMISSION_FORMS[key] || '').trim();
+    if (/^https?:\/\//i.test(configuredUrl)) {
+      window.open(configuredUrl, '_blank', 'noopener');
+      return;
+    }
+    if (configuredUrl) {
+      window.location.href = configuredUrl;
+      return;
+    }
+    const label = key === 'private' ? 'Private Batch (1-on-1 / Custom)' : 'Regular Batch (A1–B2)';
+    const msg =
+      'Assalamu Alaikum MEIN TRAUM Team,\n' +
+      'I would like to apply for admission to the ' + label + '.\n' +
+      'Please share the official admission form link & next batch details.';
+    const waUrl = 'https://wa.me/8801990949332?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank', 'noopener');
   }
 
   document.addEventListener('keydown', (e) => {
@@ -680,6 +754,13 @@
       return;
     }
 
+    const admissionBtn = e.target.closest('[data-admission-type]');
+    if (admissionBtn) {
+      e.preventDefault();
+      openAdmissionForm(admissionBtn.dataset.admissionType);
+      return;
+    }
+
     const modalTrigger = e.target.closest('[data-open-modal]');
     if (modalTrigger) {
       e.preventDefault();
@@ -711,6 +792,11 @@
     const raw = (window.location.hash || '').replace(/^#/, '').trim();
     if (!raw || raw === 'home') {
       setActiveView('home', null, { skipHash: true, instant: !!instant });
+      return;
+    }
+    if (raw === 'admission') {
+      setActiveView('home', null, { skipHash: true, instant: !!instant });
+      openModal('admission');
       return;
     }
     if (raw === 'portal' || raw === 'student') {

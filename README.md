@@ -9,6 +9,10 @@ Responsive static frontend implementing the approved hybrid design system for **
 ## Production Contact & Hosting
 
 - **Domain:** `https://meintraumbd.com` (configured via `CNAME` and `.nojekyll`)
-- **Email / Orientation CRM:** `meintraumbd@gmail.com` (wired to Google Sheets CRM + own-Gmail notification via Google Apps Script)
+- **Live Admission Forms (Bilingual EN + BN):**
+  - Regular Batch Admission: `https://meintraumbd.com/admission-regular.html`
+  - Private Batch Admission (1-on-1 / Custom): `https://meintraumbd.com/admission-private.html`
+  - Quick Batch Selector Modal: `https://meintraumbd.com/#admission`
+- **Email / Orientation & Admission CRM:** `meintraumbd@gmail.com` (wired to Google Sheets CRM + Gmail notifications)
 - **Phone / WhatsApp:** `+880 1990-949332`
 - **GitHub Pages:** Deployed from `MeinTraumBD/meintraumbd.com` (`main` branch, `/ (root)`)

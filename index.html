@@ -115,6 +115,7 @@
       <div class="mobile-drawer-actions">
         <button type="button" class="btn btn-outline-light btn-sm" data-open-modal="login" data-i18n="btnStudentLogin">Student Login</button>
         <button type="button" class="btn btn-gold btn-sm" data-open-modal="orientation" data-i18n="btnFreeOrientation">Free Orientation</button>
+        <button type="button" class="btn btn-gold btn-sm" style="grid-column:1 / -1;" data-open-modal="admission" data-i18n="btnAdmissionForm">Admission Form (Regular / Private) →</button>
       </div>
       <div class="mobile-drawer-contact">
         <a href="tel:+8801990949332" class="mobile-contact-pill">
@@ -464,14 +465,19 @@
                 <div class="admission-step"><strong>STEP 05</strong><span>Admission</span></div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+            <div class="admission-card-actions">
               <span class="no-payment-note">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
                 No Payment Required Today
               </span>
-              <button type="button" class="btn btn-gold" data-open-modal="orientation">
-                Register for Free Orientation →
-              </button>
+              <div class="admission-cta-group">
+                <button type="button" class="btn btn-burgundy btn-sm" data-open-modal="admission" data-i18n="btnAdmissionForm">
+                  Admission Form (Regular / Private) →
+                </button>
+                <button type="button" class="btn btn-gold btn-sm" data-open-modal="orientation">
+                  Register for Free Orientation →
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1044,6 +1050,7 @@
             <li><button type="button" data-go-view="courses">Courses (A1–B2)</button></li>
             <li><button type="button" data-go-view="home" data-scroll-to="learning-system">Learning System</button></li>
             <li><button type="button" data-go-view="home" data-scroll-to="germany-guidance">Germany Guidance</button></li>
+            <li><button type="button" data-open-modal="admission" data-i18n="footerAdmission">Admission Forms (Regular &amp; Private)</button></li>
             <li><button type="button" data-go-view="portal">Student Portal</button></li>
           </ul>
         </div>
@@ -1080,6 +1087,63 @@
       </div>
     </div>
   </footer>
+
+  <!-- ====================================================================
+       MODAL: OFFICIAL ADMISSION FORMS (REGULAR BATCH & PRIVATE BATCH)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-admission" role="dialog" aria-modal="true" aria-labelledby="modal-admission-title">
+    <div class="modal-dialog is-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-admission-title" data-i18n="admModalTitle">Choose Your Admission Form</h3>
+          <p style="font-size:0.78rem;color:var(--mt-gold-light);margin-top:2px;" data-i18n="admModalSubtitle">Select Regular Live Group Batch or Personalized Private Batch</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="admission-type-grid">
+          <div class="admission-type-card">
+            <div>
+              <span class="admission-type-badge" data-i18n="admRegBadge">MOST POPULAR</span>
+              <h4 data-i18n="admRegTitle">Regular Batch Admission</h4>
+              <p class="admission-type-desc" data-i18n="admRegDesc">Structured live group cohorts (A1–B2 &amp; A1+A2 Combo) on fixed weekly schedules.</p>
+              <ul class="admission-type-list">
+                <li data-i18n="admRegF1">Sat–Mon–Wed or Sun–Tue–Thu live evening &amp; morning slots</li>
+                <li data-i18n="admRegF2">Guided speaking practice, daily quizzes &amp; weekly assessments</li>
+                <li data-i18n="admRegF3">Class recordings, PDF study notes &amp; Student Portal access</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-burgundy btn-sm" style="width:100%;" data-admission-type="regular" data-i18n="admRegBtn">
+              Open Regular Batch Form →
+            </button>
+          </div>
+
+          <div class="admission-type-card is-private">
+            <div>
+              <span class="admission-type-badge" data-i18n="admPrivBadge">1-ON-1 / CUSTOM</span>
+              <h4 data-i18n="admPrivTitle">Private Batch Admission</h4>
+              <p class="admission-type-desc" data-i18n="admPrivDesc">Dedicated instructor with flexible scheduling tailored to your pace &amp; deadline.</p>
+              <ul class="admission-type-list">
+                <li data-i18n="admPrivF1">1-on-1 individual or 2–4 student custom mini-group</li>
+                <li data-i18n="admPrivF2">Flexible days &amp; Bangladesh / European / Global timezones</li>
+                <li data-i18n="admPrivF3">Fast-track completion or targeted Goethe / telc exam prep</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-admission-type="private" data-i18n="admPrivBtn">
+              Open Private Batch Form →
+            </button>
+          </div>
+        </div>
+
+        <div class="admission-modal-foot">
+          <span data-i18n="admFooterHint">Not sure which batch fits you best?</span>
+          <button type="button" class="btn btn-outline-burgundy btn-sm" data-open-modal="orientation" data-i18n="admFooterOrientation">
+            Book a Free Orientation first →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ====================================================================
        MODAL: FREE ORIENTATION REGISTRATION

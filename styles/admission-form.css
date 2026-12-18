@@ -1,0 +1,651 @@
+/* ==========================================================================
+   MEIN TRAUM German Language Centre (meintraumbd.com)
+   Official Admission Forms — Regular Batch & Private Batch
+   Google-Form-Inspired Card Architecture in Editorial Luxury Burgundy & Gold
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.admission-page {
+  font-family: var(--font-en);
+  background: var(--mt-ivory);
+  color: var(--mt-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.admission-page.is-private-theme {
+  background: #F6F0E6;
+}
+
+/* Sticky Compact Top Bar */
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(46, 7, 21, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+}
+
+.adm-topbar-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--mt-on-dark);
+}
+
+.adm-brand-link img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mt-gold);
+  background: #FFFDF8;
+  object-fit: cover;
+}
+
+.adm-brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: block;
+  line-height: 1.1;
+}
+
+.adm-brand-sub {
+  font-size: 0.7rem;
+  color: var(--mt-gold-light);
+  display: block;
+}
+
+.adm-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--mt-gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.adm-switch-pill:hover {
+  background: var(--mt-gold);
+  color: var(--mt-deep-burgundy);
+}
+
+.adm-back-link {
+  color: rgba(255, 253, 248, 0.84);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.adm-back-link:hover {
+  color: var(--mt-gold-light);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Main Centered Form Shell (Google Forms Card Rhythm) */
+.adm-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+/* Official 1600x400 Banner Card */
+.adm-banner-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  background: var(--mt-deep-burgundy);
+}
+
+.adm-banner-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+}
+
+/* Intro Card */
+.adm-card {
+  background: var(--mt-white);
+  border: 1px solid var(--mt-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.adm-card.is-intro {
+  border-top: 8px solid var(--mt-burgundy);
+}
+
+body.is-private-theme .adm-card.is-intro {
+  border-top-color: var(--mt-gold);
+}
+
+.adm-card-pad {
+  padding: 22px 24px;
+}
+
+.adm-intro-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--mt-burgundy);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.adm-intro-bn {
+  font-family: var(--font-bn);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mt-burgundy-light);
+  margin-bottom: 12px;
+}
+
+.adm-intro-desc {
+  font-size: 0.9rem;
+  color: var(--mt-muted);
+  margin-bottom: 14px;
+}
+
+.adm-perks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 14px;
+  padding: 12px 14px;
+  background: var(--mt-ivory);
+  border: 1px solid var(--mt-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  list-style: none;
+  font-size: 0.84rem;
+  color: var(--mt-text);
+}
+
+.adm-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.adm-perks li::before {
+  content: '✓';
+  color: var(--mt-success);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.adm-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mt-border);
+  font-size: 0.8rem;
+  color: var(--mt-muted);
+}
+
+.adm-req-note {
+  color: #B42318;
+  font-weight: 600;
+}
+
+/* Section Banner Header inside Card */
+.adm-section-head {
+  background: linear-gradient(90deg, var(--mt-deep-burgundy), var(--mt-burgundy));
+  color: var(--mt-on-dark);
+  padding: 14px 24px;
+  border-bottom: 2px solid var(--mt-gold);
+}
+
+.adm-section-step {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mt-gold-light);
+  margin-bottom: 2px;
+}
+
+.adm-section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mt-white);
+  line-height: 1.3;
+}
+
+.adm-section-head p {
+  font-family: var(--font-bn);
+  font-size: 0.84rem;
+  color: rgba(255, 253, 248, 0.84);
+  margin-top: 2px;
+}
+
+/* Field Blocks */
+.adm-field {
+  margin-bottom: 18px;
+}
+
+.adm-field:last-child {
+  margin-bottom: 0;
+}
+
+.adm-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.adm-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mt-burgundy);
+  margin-bottom: 2px;
+}
+
+.adm-label .req {
+  color: #C8102E;
+  margin-left: 2px;
+}
+
+.adm-label-bn {
+  display: block;
+  font-family: var(--font-bn);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--mt-muted);
+  margin-bottom: 7px;
+}
+
+.adm-hint {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--mt-muted);
+  margin-top: 5px;
+}
+
+.adm-input,
+.adm-select,
+.adm-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--mt-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-en);
+  font-size: 0.92rem;
+  color: var(--mt-text);
+  background: var(--mt-cream-soft);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  outline: none;
+  border-color: var(--mt-burgundy);
+  background: var(--mt-white);
+  box-shadow: 0 0 0 3px rgba(74, 14, 35, 0.12);
+}
+
+.adm-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+/* Radio & Checkbox Choice Cards */
+.adm-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.adm-choice-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.adm-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--mt-border);
+  border-radius: var(--radius-sm);
+  background: var(--mt-cream-soft);
+  cursor: pointer;
+  font-size: 0.87rem;
+  font-family: var(--font-bn);
+  color: var(--mt-text);
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.adm-choice:hover {
+  border-color: var(--mt-gold);
+  background: var(--mt-ivory);
+}
+
+.adm-choice input {
+  margin-top: 3px;
+  accent-color: var(--mt-burgundy);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.adm-choice:has(input:checked) {
+  border-color: var(--mt-burgundy);
+  background: #F6ECEF;
+  font-weight: 600;
+}
+
+/* Official Payment Box */
+.adm-payment-box {
+  background: linear-gradient(135deg, #FAF6EC 0%, #F3EAD8 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.adm-payment-box h3 {
+  font-size: 0.94rem;
+  color: var(--mt-burgundy);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-payment-note {
+  font-family: var(--font-bn);
+  font-size: 0.83rem;
+  color: var(--mt-text);
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+
+.adm-pay-channels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.adm-pay-chip {
+  background: var(--mt-white);
+  border: 1px solid var(--mt-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-pay-chip strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--mt-burgundy);
+}
+
+.adm-pay-chip span {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mt-text);
+}
+
+.adm-copy-btn {
+  border: 1px solid var(--mt-burgundy);
+  background: transparent;
+  color: var(--mt-burgundy);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adm-copy-btn:hover {
+  background: var(--mt-burgundy);
+  color: var(--mt-white);
+}
+
+.adm-payment-bank {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--mt-muted);
+}
+
+/* Submit Actions */
+.adm-submit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: var(--font-bn);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.adm-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  background: linear-gradient(90deg, var(--mt-deep-burgundy), var(--mt-burgundy));
+  color: var(--mt-white);
+  box-shadow: 0 8px 20px rgba(74, 14, 35, 0.24);
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(74, 14, 35, 0.3);
+}
+
+.adm-btn-gold {
+  background: linear-gradient(90deg, var(--mt-gold), var(--mt-gold-light));
+  color: var(--mt-deep-burgundy);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+}
+
+.adm-btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, var(--mt-gold-hover), var(--mt-gold));
+}
+
+.adm-btn-wa {
+  background: #1D8A4E;
+  color: #FFFFFF;
+}
+
+.adm-btn-wa:hover {
+  background: #16723F;
+}
+
+.adm-btn-outline {
+  background: var(--mt-white);
+  color: var(--mt-burgundy);
+  border: 1.5px solid var(--mt-burgundy);
+}
+
+.adm-btn-outline:hover {
+  background: #F6ECEF;
+}
+
+/* Error / Status Banner */
+.adm-alert {
+  display: none;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.adm-alert.is-visible {
+  display: block;
+}
+
+.adm-alert.is-error {
+  background: #FCEEEE;
+  color: #B42318;
+  border: 1px solid #F5C2C0;
+}
+
+/* Confirmation Receipt Screen */
+.adm-receipt {
+  display: none;
+  scroll-margin-top: 76px;
+}
+
+.adm-receipt.is-visible {
+  display: block;
+}
+
+.adm-receipt-head {
+  background: linear-gradient(120deg, #165B33, #1F6E43);
+  color: #FFFFFF;
+  padding: 24px;
+  text-align: center;
+}
+
+.adm-receipt-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.adm-receipt-ref {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.adm-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  margin: 14px 0 18px;
+}
+
+.adm-summary-table th,
+.adm-summary-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--mt-border);
+  vertical-align: top;
+}
+
+.adm-summary-table th {
+  width: 38%;
+  color: var(--mt-burgundy);
+  font-weight: 700;
+}
+
+.adm-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--mt-muted);
+  margin-top: 24px;
+}
+
+.adm-footer a {
+  color: var(--mt-burgundy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .adm-card-pad {
+    padding: 18px 16px;
+  }
+  .adm-section-head {
+    padding: 12px 16px;
+  }
+  .adm-row-2,
+  .adm-perks,
+  .adm-choice-grid,
+  .adm-pay-channels {
+    grid-template-columns: 1fr;
+  }
+  .adm-intro-title {
+    font-size: 1.35rem;
+  }
+}

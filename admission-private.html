@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Batch Admission Form | প্রাইভেট ব্যাচ (1-on-1) ভর্তি ফরম — MEIN TRAUM</title>
+  <meta name="description" content="Official Private Batch Admission Form (1-on-1, Semi-Private & Custom Schedule) for MEIN TRAUM German Language Centre (meintraumbd.com)." />
+  <meta name="theme-color" content="#2E0715" />
+  <link rel="canonical" href="https://meintraumbd.com/admission-private.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://meintraumbd.com/admission-private.html" />
+  <meta property="og:title" content="MEIN TRAUM — Private Batch Admission Form | প্রাইভেট ব্যাচ ভর্তি ফরম" />
+  <meta property="og:description" content="Apply online for MEIN TRAUM 1-on-1 Private German Coaching, Semi-Private (2–4 Students), or Fast-Track Goethe/telc Exam Prep." />
+  <meta property="og:image" content="https://meintraumbd.com/assets/header-private-admission.png" />
+  <link rel="icon" type="image/png" href="assets/mein-traum-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/admission-form.css" />
+</head>
+<body class="admission-page is-private-theme">
+
+  <!-- Sticky Top Bar -->
+  <header class="adm-topbar">
+    <div class="adm-topbar-inner">
+      <a href="index.html" class="adm-brand-link">
+        <img src="assets/mein-traum-logo.png" alt="MEIN TRAUM Logo" width="36" height="36" />
+        <span>
+          <span class="adm-brand-name">MEIN TRAUM</span>
+          <span class="adm-brand-sub">German Language Centre</span>
+        </span>
+      </a>
+      <div class="adm-topbar-actions">
+        <a href="admission-regular.html" class="adm-switch-pill">Switch to Regular Batch →</a>
+        <a href="index.html" class="adm-back-link">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-shell">
+    <!-- Branded 1600x400 Private VIP Header Banner -->
+    <div class="adm-banner-card">
+      <img src="assets/header-private-admission.png" alt="MEIN TRAUM Private Batch Admission Banner" width="1600" height="400" />
+    </div>
+
+    <!-- Form Title & Overview Card -->
+    <section class="adm-card is-intro">
+      <div class="adm-card-pad">
+        <h1 class="adm-intro-title">Private Batch Admission Form (1-on-1 / Custom)</h1>
+        <div class="adm-intro-bn">প্রাইভেট ব্যাচ ভর্তি ফরম • 1-on-1 কোচিং ও কাস্টম সময়সূচী (meintraumbd.com)</div>
+        <p class="adm-intro-desc">
+          Tailored for learners who want a dedicated instructor, flexible days &amp; international timezone compatibility, or fast-track Goethe / telc / ÖSD exam preparation.
+        </p>
+        <ul class="adm-perks">
+          <li>100% dedicated instructor &amp; personalized speaking drills</li>
+          <li>Flexible days — Bangladesh, Europe &amp; global timezones</li>
+          <li>1-on-1 individual or 2–4 student custom mini-group</li>
+          <li>Fast-track pacing, custom PDF notes &amp; recordings</li>
+        </ul>
+        <div class="adm-meta-bar">
+          <span class="adm-req-note">* Indicates required field (আবশ্যিক তথ্য)</span>
+          <span>WhatsApp Priority Support: <strong>+880 1990-949332</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Private Admission Form -->
+    <form id="mt-admission-form" data-batch-type="private" novalidate>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div id="adm-error-alert" class="adm-alert is-error" role="alert" aria-live="polite"></div>
+
+      <!-- SECTION 1: STUDENT PERSONAL INFORMATION -->
+      <section class="adm-card">
+        <div class="adm-section-head">
+          <div class="adm-section-step">Section 1 of 4</div>
+          <h2>Student Personal Information</h2>
+          <p>শিক্ষার্থীর ব্যক্তিগত তথ্য ও বর্তমান টাইম জোন</p>
+        </div>
+        <div class="adm-card-pad">
+          <div class="adm-field">
+            <label class="adm-label" for="prv-name">Full Name<span class="req">*</span></label>
+            <span class="adm-label-bn">পূর্ণ নাম</span>
+            <input type="text" id="prv-name" name="Full Name" class="adm-input" placeholder="e.g., Tanvir Hasan" autocomplete="name" required />
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-phone">Phone / WhatsApp (with Country Code)<span class="req">*</span></label>
+              <span class="adm-label-bn">ফোন / হোয়াটসঅ্যাপ নম্বর</span>
+              <input type="tel" id="prv-phone" name="Phone / WhatsApp" class="adm-input" placeholder="+880 17XX-XXXXXX or +49 15XX..." autocomplete="tel" required />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-email">Active Email Address<span class="req">*</span></label>
+              <span class="adm-label-bn">সক্রিয় ইমেইল ঠিকানা (Zoom লিংক ও নোটসের জন্য)</span>
+              <input type="email" id="prv-email" name="Active Email" class="adm-input" placeholder="yourname@gmail.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-tz">Current City, Country &amp; Time Zone<span class="req">*</span></label>
+              <span class="adm-label-bn">বর্তমান শহর, দেশ ও টাইম জোন</span>
+              <input type="text" id="prv-tz" name="City / Time Zone" class="adm-input" placeholder="e.g., Dhaka (GMT+6) or Berlin (CET)" required />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-profession">Current Profession / Background<span class="req">*</span></label>
+              <span class="adm-label-bn">বর্তমান পেশা / শিক্ষাগত যোগ্যতা</span>
+              <select id="prv-profession" name="Profession / Background" class="adm-select" required>
+                <option value="" disabled selected>Select one / নির্বাচন করুন...</option>
+                <option value="Working Professional / Job Holder">Working Professional / Job Holder (চাকরিজীবী)</option>
+                <option value="Doctor / Nurse / Healthcare">Doctor / Nurse / Healthcare Professional (চিকিৎসক / নার্স)</option>
+                <option value="University Student">University Student (বিশ্ববিদ্যালয় শিক্ষার্থী)</option>
+                <option value="HSC / College Student">HSC / College Student (কলেজ শিক্ষার্থী)</option>
+                <option value="Spouse / Family Visa Applicant">Spouse / Family Visa Applicant (স্পাউস / ফ্যামিলি ভিসা)</option>
+                <option value="Other">Other (অন্যান্য)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="prv-guardian">Emergency / Guardian Contact (Optional)</label>
+            <span class="adm-label-bn">জরুরি যোগাযোগের নাম ও নম্বর (ঐচ্ছিক)</span>
+            <input type="text" id="prv-guardian" name="Emergency Contact" class="adm-input" placeholder="Optional for working professionals" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PRIVATE BATCH SETUP & CUSTOM SCHEDULE -->
+      <section class="adm-card">
+        <div class="adm-section-head">
+          <div class="adm-section-step">Section 2 of 4</div>
+          <h2>Private Batch Setup &amp; Custom Schedule</h2>
+          <p>প্রাইভেট ব্যাচের ধরন, সপ্তাহে ক্লাস সংখ্যা ও পছন্দের সময় নির্ধারণ করুন</p>
+        </div>
+        <div class="adm-card-pad">
+          <div class="adm-field">
+            <span class="adm-label">Private Batch Format<span class="req">*</span></span>
+            <span class="adm-label-bn">প্রাইভেট ব্যাচের ধরন নির্বাচন করুন</span>
+            <div class="adm-choice-list">
+              <label class="adm-choice"><input type="radio" name="Private Batch Format" value="1-on-1 Individual Private Coaching" required /><span>1-on-1 Individual Private Coaching (একক প্রাইভেট ব্যাচ)</span></label>
+              <label class="adm-choice"><input type="radio" name="Private Batch Format" value="2-Student Semi-Private (Partner / Friends / Couple)" /><span>2-Student Semi-Private (Partner / Friends / Couple — ২ জনের ব্যাচ)</span></label>
+              <label class="adm-choice"><input type="radio" name="Private Batch Format" value="3–4 Student Custom Private Mini-Group" /><span>3–4 Student Custom Private Mini-Group (নিজস্ব ৩–৪ জনের প্রাইভেট গ্রুপ)</span></label>
+              <label class="adm-choice"><input type="radio" name="Private Batch Format" value="Exam Crash / Speaking Intensive (Goethe / telc / ÖSD)" /><span>Exam Crash / Speaking Intensive Only (Goethe / telc / ÖSD)</span></label>
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-level">Target German Course Level<span class="req">*</span></label>
+              <span class="adm-label-bn">লক্ষ্য জার্মান লেভেল</span>
+              <select id="prv-level" name="Course Level" class="adm-select" required>
+                <option value="" disabled selected>Select level / নির্বাচন করুন...</option>
+                <option value="A1 — Beginner">A1 — Beginner (বিগিনার)</option>
+                <option value="A2 — Elementary">A2 — Elementary (এলিমেন্টারি)</option>
+                <option value="A1 + A2 Fast-Track Combo">A1 + A2 Fast-Track Combo (ফাস্ট-ট্র্যাক কম্বো)</option>
+                <option value="B1 — Intermediate">B1 — Intermediate (ইন্টারমিডিয়েট)</option>
+                <option value="B2 — Upper Intermediate">B2 — Upper Intermediate (আপার ইন্টারমিডিয়েট)</option>
+                <option value="Custom Exam Prep / Speaking">Custom Exam Prep / Speaking Coaching</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-current">Current German Proficiency<span class="req">*</span></label>
+              <span class="adm-label-bn">বর্তমান জার্মান ভাষার দক্ষতা</span>
+              <select id="prv-current" name="Current German Level" class="adm-select" required>
+                <option value="" disabled selected>Select current level / নির্বাচন করুন...</option>
+                <option value="Complete Beginner (Starting from Zero)">Complete Beginner — Starting from Zero (একদম নতুন)</option>
+                <option value="Basic Familiarity / Self-Studied">Basic Familiarity / Self-Studied (অল্প কিছু জানি)</option>
+                <option value="Completed A1">Completed A1 (A1 সম্পন্ন করেছি)</option>
+                <option value="Completed A2">Completed A2 (A2 সম্পন্ন করেছি)</option>
+                <option value="Completed B1">Completed B1 (B1 সম্পন্ন করেছি)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <span class="adm-label">Desired Weekly Class Frequency<span class="req">*</span></span>
+            <span class="adm-label-bn">সপ্তাহে কতদিন ক্লাস করতে চান?</span>
+            <div class="adm-choice-grid">
+              <label class="adm-choice"><input type="radio" name="Weekly Frequency" value="3 Classes / Week (Standard)" required /><span>3 Classes / Week — Standard (সপ্তাহে ৩ দিন)</span></label>
+              <label class="adm-choice"><input type="radio" name="Weekly Frequency" value="4–5 Classes / Week (Fast-Track)" /><span>4–5 Classes / Week — Fast-Track (সপ্তাহে ৪–৫ দিন)</span></label>
+              <label class="adm-choice"><input type="radio" name="Weekly Frequency" value="2 Classes / Week (Weekend / Busy)" /><span>2 Classes / Week — Busy Schedule (সপ্তাহে ২ দিন)</span></label>
+              <label class="adm-choice"><input type="radio" name="Weekly Frequency" value="Flexible — Decide with Instructor" /><span>Flexible — Decide with Instructor (আলোচনা করে)</span></label>
+            </div>
+          </div>
+
+          <div class="adm-field" data-require-one-checkbox="Preferred Days of the Week">
+            <span class="adm-label">Preferred Days of the Week<span class="req">*</span></span>
+            <span class="adm-label-bn">পছন্দের ক্লাসের দিনসমূহ (অন্তত ১টি সিলেক্ট করুন)</span>
+            <div class="adm-choice-days">
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Saturday" /><span>Saturday (শনি)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Sunday" /><span>Sunday (রবি)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Monday" /><span>Monday (সোম)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Tuesday" /><span>Tuesday (মঙ্গল)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Wednesday" /><span>Wednesday (বুধ)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Thursday" /><span>Thursday (বৃহস্পতি)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Preferred Days" value="Friday" /><span>Friday (শুক্র)</span></label>
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-time">Preferred Class Time Slot (with Time Zone)<span class="req">*</span></label>
+              <span class="adm-label-bn">পছন্দের সময় (টাইম জোনসহ লিখুন)</span>
+              <input type="text" id="prv-time" name="Preferred Class Time Slot" class="adm-input" placeholder="e.g., 9:00 PM – 10:30 PM BDT (GMT+6)" required />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-deadline">Target Start Date &amp; Exam Deadline</label>
+              <span class="adm-label-bn">কবে শুরু করতে চান / পরীক্ষার টার্গেট তারিখ (ঐচ্ছিক)</span>
+              <input type="text" id="prv-deadline" name="Start Date & Exam Deadline" class="adm-input" placeholder="e.g., Next week • Goethe A1 in March" />
+            </div>
+          </div>
+
+          <div class="adm-field" data-require-one-checkbox="Primary Goal & Focus Areas">
+            <span class="adm-label">Primary Goal &amp; Focus Areas<span class="req">*</span></span>
+            <span class="adm-label-bn">মূল লক্ষ্য ও যে বিষয়ে বেশি জোর দিতে চান (একাধিক সিলেক্ট করতে পারেন)</span>
+            <div class="adm-choice-grid">
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Higher Education in Germany" /><span>Higher Education in Germany (Study)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Ausbildung / Nursing / Skilled Job" /><span>Ausbildung / Nursing / Healthcare Career</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Goethe / telc / ÖSD Exam Score" /><span>Goethe / telc / ÖSD Exam Score Prep</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Speaking & Pronunciation Fluency" /><span>Speaking &amp; Pronunciation Fluency (Sprechen)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Grammar & Writing Accuracy" /><span>Grammar &amp; Writing Mastery (Grammatik)</span></label>
+              <label class="adm-choice"><input type="checkbox" name="Goal & Focus Areas" value="Spouse / Family Reunion Visa A1" /><span>Spouse / Family Reunion Visa Exam</span></label>
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="prv-partners">Partner / Group Member Name(s) (Only for 2–4 Student Group)</label>
+            <span class="adm-label-bn">সহপাঠীর নাম (যদি ২–৪ জনের নিজস্ব প্রাইভেট গ্রুপ হয়; একক ব্যাচের জন্য ফাঁকা রাখুন)</span>
+            <input type="text" id="prv-partners" name="Partner / Group Members" class="adm-input" placeholder="Leave blank for 1-on-1 individual coaching" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PAYMENT & PRIVATE SLOT RESERVATION -->
+      <section class="adm-card">
+        <div class="adm-section-head">
+          <div class="adm-section-step">Section 3 of 4</div>
+          <h2>Payment &amp; Private Slot Reservation</h2>
+          <p>পেমেন্ট ও প্রাইভেট স্লট বুকিং</p>
+        </div>
+        <div class="adm-card-pad">
+          <div class="adm-payment-box">
+            <h3>Official Payment Channels • অফিশিয়াল পেমেন্ট নম্বর</h3>
+            <p class="adm-payment-note">
+              Private Batch fees depend on your level, format (1-on-1 vs. Semi-Private), and weekly class frequency. If your quote is already confirmed, enter your payment details below — otherwise select <strong>"Confirm Custom Fee &amp; Schedule First"</strong>.
+            </p>
+            <div class="adm-pay-channels">
+              <div class="adm-pay-chip">
+                <div>
+                  <strong>bKash (Personal — Send Money)</strong>
+                  <span>01990-949332</span>
+                </div>
+                <button type="button" class="adm-copy-btn" data-copy-text="01990949332">Copy</button>
+              </div>
+              <div class="adm-pay-chip">
+                <div>
+                  <strong>Nagad (Personal — Send Money)</strong>
+                  <span>01990-949332</span>
+                </div>
+                <button type="button" class="adm-copy-btn" data-copy-text="01990949332">Copy</button>
+              </div>
+            </div>
+            <div class="adm-payment-bank">
+              <strong>Bank / International Transfer (Wise / Remittance):</strong> Message WhatsApp <strong>+880 1990-949332</strong> for bank details.
+            </div>
+          </div>
+
+          <div class="adm-field">
+            <span class="adm-label">Payment Plan / Status<span class="req">*</span></span>
+            <span class="adm-label-bn">পেমেন্ট প্ল্যান</span>
+            <div class="adm-choice-list">
+              <label class="adm-choice"><input type="radio" name="Payment Plan" value="Full Private Course Fee Paid" required /><span>Full Private Course Fee Paid (সম্পূর্ণ প্রাইভেট কোর্স ফি পরিশোধ করেছি)</span></label>
+              <label class="adm-choice"><input type="radio" name="Payment Plan" value="Slot Booking / 1st Installment Paid" /><span>Slot Booking / 1st Installment Paid (প্রাইভেট স্লট বুকিং / প্রথম কিস্তি দিয়েছি)</span></label>
+              <label class="adm-choice"><input type="radio" name="Payment Plan" value="Confirm Custom Fee & Schedule First via Call/WhatsApp" /><span>Confirm Custom Fee &amp; Schedule First via Call/WhatsApp (আগে কাস্টম ফি ও সময় চূড়ান্ত করতে চাই)</span></label>
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-pay-method">Payment Method<span class="req">*</span></label>
+              <span class="adm-label-bn">পেমেন্ট মাধ্যম</span>
+              <select id="prv-pay-method" name="Payment Method" class="adm-select" required>
+                <option value="" disabled selected>Select method / নির্বাচন করুন...</option>
+                <option value="bKash">bKash (বিকাশ)</option>
+                <option value="Nagad">Nagad (নগদ)</option>
+                <option value="Bank Transfer">Bank Transfer (ব্যাংক ট্রান্সফার)</option>
+                <option value="International Transfer / Wise">International Transfer / Wise / Remittance</option>
+                <option value="Not Paid Yet (Confirming Quote First)">Not Paid Yet — Confirming Custom Quote First</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-amount">Amount Paid (BDT ৳ or EUR €)<span class="req">*</span></label>
+              <span class="adm-label-bn">পরিশোধিত পরিমাণ (এখনো না করে থাকলে 0 লিখুন)</span>
+              <input type="text" id="prv-amount" name="Amount Paid" class="adm-input" placeholder="e.g., 10000 BDT / 100 EUR / 0" required />
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-sender">Sender Mobile / Account Name</label>
+              <span class="adm-label-bn">প্রেরকের নম্বর / অ্যাকাউন্ট</span>
+              <input type="text" id="prv-sender" name="Sender Number / Account" class="adm-input" placeholder="e.g., 017XXXXXXXX" />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-trx">Transaction ID (TrxID) / Bank Ref</label>
+              <span class="adm-label-bn">ট্রানজেকশন আইডি</span>
+              <input type="text" id="prv-trx" name="Transaction ID (TrxID)" class="adm-input" placeholder="e.g., BKD9X4M2Q1" />
+            </div>
+          </div>
+
+          <div class="adm-row-2">
+            <div class="adm-field">
+              <label class="adm-label" for="prv-pay-date">Payment Date</label>
+              <span class="adm-label-bn">পেমেন্টের তারিখ</span>
+              <input type="date" id="prv-pay-date" name="Payment Date" class="adm-input" />
+            </div>
+            <div class="adm-field">
+              <label class="adm-label" for="prv-receipt">Receipt Screenshot Link / Note</label>
+              <span class="adm-label-bn">স্ক্রিনশট লিংক অথবা "WhatsApp-এ পাঠাবো" লিখুন</span>
+              <input type="text" id="prv-receipt" name="Payment Receipt Note" class="adm-input" placeholder="Google Drive link or 'Sending on WhatsApp'" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: POLICY & FINAL CONFIRMATION -->
+      <section class="adm-card">
+        <div class="adm-section-head">
+          <div class="adm-section-step">Section 4 of 4</div>
+          <h2>Private Batch Policy &amp; Confirmation</h2>
+          <p>প্রাইভেট ব্যাচ নীতিমালা ও সম্মতি</p>
+        </div>
+        <div class="adm-card-pad">
+          <div class="adm-field">
+            <label class="adm-choice">
+              <input type="checkbox" name="Declaration" value="Confirmed & Agreed to MEIN TRAUM Private Batch Policy" required />
+              <span>
+                <strong>I confirm all information above is accurate</strong> and agree to MEIN TRAUM’s Private Batch guidelines, including giving at least 12–24 hours advance notice for class rescheduling.<br />
+                (আমি নিশ্চিত করছি যে সকল তথ্য সঠিক এবং MEIN TRAUM-এর প্রাইভেট ব্যাচ নীতিমালায় সম্মত।) <span class="req">*</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="adm-field">
+            <label class="adm-label" for="prv-notes">Learning Preferences or Notes for Your Instructor (Optional)</label>
+            <span class="adm-label-bn">শিক্ষকের জন্য বিশেষ নোট বা অনুরোধ (যেমন: বাংলা + ইংরেজি ব্যাখ্যা, দুর্বল দিক ইত্যাদি)</span>
+            <textarea id="prv-notes" name="Instructor Notes" class="adm-textarea" placeholder="Optional learning preferences or exam urgency..."></textarea>
+          </div>
+
+          <div class="adm-submit-bar">
+            <button type="submit" id="adm-submit-btn" class="adm-btn adm-btn-gold">
+              Submit Private Batch Admission Form / প্রাইভেট ব্যাচ ফরম জমা দিন →
+            </button>
+            <a id="adm-fallback-wa" href="#" target="_blank" rel="noopener" class="adm-btn adm-btn-wa" style="display:none;">
+              💬 Send Private Admission via WhatsApp (+880 1990-949332) →
+            </a>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <!-- Official Confirmation Receipt Card (Shown on Submit) -->
+    <section id="adm-receipt-card" class="adm-card adm-receipt" aria-live="polite">
+      <div class="adm-receipt-head">
+        <div class="adm-receipt-icon">✓</div>
+        <h2 style="font-family:var(--font-display);font-size:1.55rem;margin-bottom:4px;">Private Batch Request Received!</h2>
+        <div style="font-family:var(--font-bn);font-size:0.98rem;opacity:0.94;">ধন্যবাদ! আপনার প্রাইভেট ব্যাচ ভর্তি আবেদন সফলভাবে জমা হয়েছে।</div>
+        <div class="adm-receipt-ref" id="receipt-ref-id">MT-PRV-0000</div>
+      </div>
+      <div class="adm-card-pad">
+        <p style="font-size:0.9rem;color:var(--mt-text);margin-bottom:10px;">
+          Our Academic Coordinator will review your custom schedule &amp; contact you via WhatsApp/Phone within 12–24 hours to finalize your dedicated instructor and slot.
+        </p>
+        <table class="adm-summary-table">
+          <tbody id="receipt-summary-body"></tbody>
+        </table>
+        <div class="adm-submit-bar">
+          <a id="receipt-wa-btn" href="#" target="_blank" rel="noopener" class="adm-btn adm-btn-wa">
+            💬 Confirm Schedule &amp; Send Payment Screenshot on WhatsApp (+880 1990-949332) →
+          </a>
+          <a href="index.html" class="adm-btn adm-btn-outline">← Back to meintraumbd.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="adm-footer">
+      © 2026 <strong>MEIN TRAUM German Language Centre</strong> &bull;
+      <a href="https://meintraumbd.com">meintraumbd.com</a> &bull;
+      <a href="tel:+8801990949332">+880 1990-949332</a> &bull;
+      <a href="mailto:meintraumbd@gmail.com">meintraumbd@gmail.com</a>
+    </footer>
+  </main>
+
+  <script src="js/admission-form.js"></script>
+</body>
+</html>
