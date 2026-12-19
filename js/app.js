@@ -229,7 +229,14 @@
       admPrivF3: 'ফাস্ট-ট্র্যাক কমপ্লিশন অথবা Goethe / telc পরীক্ষার বিশেষ প্রস্তুতি',
       admPrivBtn: 'প্রাইভেট ব্যাচ ফরম খুলুন →',
       admFooterHint: 'কোন ব্যাচ আপনার জন্য উপযুক্ত বুঝতে পারছেন না?',
-      admFooterOrientation: 'আগে ফ্রি ওরিয়েন্টেশন বুক করুন →'
+      admFooterOrientation: 'আগে ফ্রি ওরিয়েন্টেশন বুক করুন →',
+      heroMicroNote: 'লাইভ অনলাইন ক্লাস • ফ্রি ওরিয়েন্টেশনে কোনো ফি নেই',
+      trustLive: 'লাইভ অনলাইন ক্লাস',
+      trustSpeaking: 'স্পিকিং প্র্যাকটিস',
+      trustInstructors: 'অভিজ্ঞ শিক্ষক',
+      trustQuiz: 'ডেইলি কুইজ ও সাপ্তাহিক মূল্যায়ন',
+      trustRecordings: 'রেকর্ডেড ক্লাস ও PDF নোটস',
+      trustGuidance: 'জার্মানি ক্যারিয়ার ও Ausbildung গাইডেন্স'
     },
     en: {
       heroLine1: 'Learn German',
@@ -287,7 +294,14 @@
       admPrivF3: 'Fast-track completion or targeted Goethe / telc exam prep',
       admPrivBtn: 'Open Private Batch Form →',
       admFooterHint: 'Not sure which batch fits you best?',
-      admFooterOrientation: 'Book a Free Orientation first →'
+      admFooterOrientation: 'Book a Free Orientation first →',
+      heroMicroNote: 'Live Online Cohorts • Free Orientation, No Payment Required',
+      trustLive: 'Live Online Classes',
+      trustSpeaking: 'Speaking Practice',
+      trustInstructors: 'Experienced Instructors',
+      trustQuiz: 'Daily Quiz & Weekly Assessment',
+      trustRecordings: 'Recorded Classes & PDF Notes',
+      trustGuidance: 'Germany Career & Ausbildung Guidance'
     }
   };
 
