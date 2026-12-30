@@ -621,6 +621,22 @@ img {
   gap: var(--sp-3);
 }
 
+.hero-micro-note {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 253, 248, 0.76);
+  line-height: 1.45;
+}
+
+.hero-micro-note svg {
+  color: var(--mt-gold-light);
+  flex-shrink: 0;
+}
+
 .hero-mobile-visual {
   display: none;
 }
@@ -2218,6 +2234,17 @@ img {
 
 @media (max-width: 560px) {
   .container { padding: 0 12px; }
+  .container.hero-inner { padding: 26px 16px 28px; }
+  .hero-eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    gap: 8px;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+  .hero-eyebrow::before { width: 18px; }
+  .hero-subtitle { font-size: 0.96rem; margin-bottom: 22px; }
+  .hero-micro-note { margin-top: 14px; font-size: 0.78rem; }
   .header-inner { min-height: 62px; gap: 6px; }
   .brand-lockup { gap: 7px; min-width: 0; }
   .brand-logo { width: 32px; height: 32px; }
@@ -2262,4 +2289,5 @@ img {
   .brand-subtitle { font-size: 0.44rem; letter-spacing: 0.04em; }
   .mobile-compact-cta { padding: 5px 6px; font-size: 0.64rem; }
   .lang-toggle button { padding: 4px 5px; font-size: 0.64rem; }
+  .hero-eyebrow { font-size: 0.58rem; letter-spacing: 0.05em; }
 }
