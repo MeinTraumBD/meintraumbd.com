@@ -1,0 +1,135 @@
+{
+  "id": "b2",
+  "level": "B2",
+  "access": "gated_preview",
+  "isPlacement": false,
+  "title": {
+    "en": "B2 Upper Intermediate Mock Test (Goethe / telc B2 Preview)",
+    "bn": "B2 আপার ইন্টারমিডিয়েট মক টেস্ট (Goethe / telc B2 প্রিভিউ)"
+  },
+  "subtitle": {
+    "en": "Try 6 authentic B2 sample questions (Reading, Grammar, Vocabulary, 1×-play Listening) + Writing Studio. Unlock full 25-question B2 mock exams inside MEIN TRAUM cohorts.",
+    "bn": "৬টি আসল B2 নমুনা প্রশ্ন (Lesen, Grammatik, Wortschatz, ১-বার শোনার Hören) ও Schreiben স্টুডিও অনুশীলন করুন। পূর্ণাঙ্গ ২৫ প্রশ্নের B2 মক টেস্ট MEIN TRAUM ব্যাচে উন্মুক্ত।"
+  },
+  "durationMinutes": 10,
+  "fullExamMinutes": 45,
+  "passPercent": 60,
+  "replayLimit": 1,
+  "totalFullExamQuestions": 25,
+  "gatedNotice": {
+    "en": "You completed the 6-question B2 Preview! Full 25-question Goethe & telc B2 mock exams, timed writing critiques, and advanced discussion coaching are available to enrolled MEIN TRAUM B2 students.",
+    "bn": "আপনি ৬ প্রশ্নের B2 প্রিভিউ সম্পন্ন করেছেন! পূর্ণাঙ্গ ২৫ প্রশ্নের Goethe ও telc B2 মক এক্সাম এবং রাইটিং ও স্পিকিং কোচিং MEIN TRAUM B2 ব্যাচের শিক্ষার্থীদের জন্য সংরক্ষিত।"
+  },
+  "questions": [
+    {
+      "id": "b2-01",
+      "skill": "Lesen",
+      "passageTitle": "Fachartikel: Fachkräftemangel und Digitalisierung",
+      "passage": "In zahlreichen deutschen Branchen — insbesondere im Gesundheitswesen, im Maschinenbau sowie in der IT — übersteigt die Nachfrage nach qualifizierten Fachkräften seit Jahren das Angebot. Unternehmen investieren daher nicht nur in automatisierte Abläufe, sondern bauen zunehmend strukturierte Einarbeitungsprogramme für internationale Bewerber aus. Entscheidend für eine nachhaltige Integration bleibt jedoch eine sichere fachsprachliche Kommunikation im Arbeitsalltag.",
+      "prompt": "Was bleibt laut Artikel entscheidend für eine langfristige Integration internationaler Fachkräfte?",
+      "options": [
+        "Der vollständige Verzicht auf digitale Systeme",
+        "Eine sichere fachsprachliche Kommunikation im Arbeitsalltag",
+        "Die Verkürzung der Einarbeitungszeit auf wenige Tage",
+        "Ein Umzug in ländliche Regionen ohne Industrie"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The last sentence highlights: 'Entscheidend für eine nachhaltige Integration bleibt jedoch eine sichere fachsprachliche Kommunikation im Arbeitsalltag.'",
+        "bn": "শেষ বাক্যে বলা হয়েছে দীর্ঘমেয়াদি সমন্বয়ের জন্য কর্মক্ষেত্রে নির্ভুল পেশাগত ভাষাগত যোগাযোগ ('fachsprachliche Kommunikation') সবচেয়ে গুরুত্বপূর্ণ।"
+      }
+    },
+    {
+      "id": "b2-02",
+      "skill": "Lesen",
+      "passageTitle": "Fachartikel: Fachkräftemangel und Digitalisierung",
+      "passage": "In zahlreichen deutschen Branchen — insbesondere im Gesundheitswesen, im Maschinenbau sowie in der IT — übersteigt die Nachfrage nach qualifizierten Fachkräften seit Jahren das Angebot. Unternehmen investieren daher nicht nur in automatisierte Abläufe, sondern bauen zunehmend strukturierte Einarbeitungsprogramme für internationale Bewerber aus. Entscheidend für eine nachhaltige Integration bleibt jedoch eine sichere fachsprachliche Kommunikation im Arbeitsalltag.",
+      "prompt": "Welche Maßnahme ergreifen Unternehmen zusätzlich zur Automatisierung?",
+      "options": [
+        "Sie reduzieren die Anzahl internationaler Bewerbungen.",
+        "Sie bauen strukturierte Einarbeitungsprogramme für internationale Bewerber aus.",
+        "Sie schließen ihre IT-Abteilungen.",
+        "Sie verlangen keinerlei Qualifikationen mehr."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Companies expand ('bauen ... aus') structured onboarding programs ('strukturierte Einarbeitungsprogramme') for international applicants.",
+        "bn": "কোম্পানিগুলো আন্তর্জাতিক প্রার্থীদের জন্য সুসংগঠিত অনবোর্ডিং প্রোগ্রাম ('Einarbeitungsprogramme') বাড়াচ্ছে।"
+      }
+    },
+    {
+      "id": "b2-03",
+      "skill": "Grammatik",
+      "prompt": "Das neue Patientenportal ___ sich innerhalb weniger Minuten intuitiv bedienen.",
+      "options": ["lässt", "ist", "hat", "wird"],
+      "answer": 0,
+      "explanation": {
+        "en": "'sich lassen + Infinitiv' is a key B2 passive alternative meaning 'can be operated/used': 'lässt sich ... bedienen'.",
+        "bn": "'sich lassen + Infinitiv' একটি গুরুত্বপূর্ণ B2 Passiv-Ersatzform, যার অর্থ 'করা যায়' ('সহজে ব্যবহার করা যায়')।"
+      }
+    },
+    {
+      "id": "b2-04",
+      "skill": "Grammatik",
+      "prompt": "Der von der Universität ___ Leitfaden erleichtert ausländischen Studierenden die Bewerbung erheblich.",
+      "options": ["veröffentlichende", "veröffentlichte", "veröffentlichen", "veröffentlichter"],
+      "answer": 1,
+      "explanation": {
+        "en": "Extended participial attribute (Partizip II used passively after definite article 'Der'): 'Der ... veröffentlichte Leitfaden' (the guide published by the university).",
+        "bn": "এখানে Partizip II বিশেষণ হিসেবে passive অর্থে বসেছে ('বিশ্ববিদ্যালয় কর্তৃক প্রকাশিত গাইড') এবং 'Der'-এর পর দুর্বল declension '-e' নেয়: 'veröffentlichte'।"
+      }
+    },
+    {
+      "id": "b2-05",
+      "skill": "Wortschatz",
+      "prompt": "Sie können Ihre Kommunikationsfähigkeit deutlich verbessern, ___ Sie regelmäßig mit anderen Teilnehmenden diskutieren.",
+      "options": ["indem", "trotzdem", "während", "anstatt"],
+      "answer": 0,
+      "explanation": {
+        "en": "'indem' (by + -ing) explains the exact method/means by which an outcome is achieved.",
+        "bn": "কোনো কাজ কীভাবে অর্জন করা যায় তা বোঝাতে 'indem' ('নিয়মিত আলোচনার মাধ্যমে') ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "id": "b2-06",
+      "skill": "Hören",
+      "audioText": "In unserem heutigen Bildungs-Podcast sprechen wir über berufsbegleitendes Sprachenlernen. Viele Berufstätige glauben, sie bräuchten zwei Stunden am Stück pro Tag. Studien zeigen jedoch, dass dreißig Minuten konzentriertes tägliches Üben mit aktivem Sprechen deutlich nachhaltigere Fortschritte bringt als sporadisches Lernen am Wochenende.",
+      "prompt": "Was zeigen Studien laut diesem Podcast-Ausschnitt?",
+      "options": [
+        "Nur zweistündige Lernsitzungen führen zu Fortschritten.",
+        "Tägliches 30-minütiges aktives Üben ist nachhaltiger als gelegentliches Wochenendlernen.",
+        "Berufstätige sollten nur am Wochenende Vokabeln lesen.",
+        "Aktives Sprechen spielt beim Sprachenlernen kaum eine Rolle."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The speaker notes that 30 minutes of focused daily active speaking produces more sustainable progress than sporadic weekend study.",
+        "bn": "পডকাস্টে বলা হয়েছে সপ্তাহান্তে মাঝেমধ্যে পড়ার চেয়ে প্রতিদিন ৩০ মিনিট মনোযোগ দিয়ে সক্রিয় স্পিকিং চর্চা অনেক বেশি কার্যকর।"
+      }
+    }
+  ],
+  "writing": {
+    "title": {
+      "en": "B2 Writing Studio — Formal Statement / Workplace Proposal (Goethe / telc B2 Style)",
+      "bn": "B2 রাইটিং স্টুডিও — ফর্মাল প্রস্তাবনা / মতামত (Goethe / telc B2 স্টাইল)"
+    },
+    "prompt": {
+      "en": "Write a formal B2 email (120–150 words) to your team manager suggesting a weekly 30-minute German speaking session for international trainees. Cover: (1) Purpose of the proposal, (2) Benefits for patient/customer communication, (3) Suggested schedule without disrupting core work, (4) Polite request for feedback.",
+      "bn": "আন্তর্জাতিক ট্রেইনিদের জন্য সপ্তাহে ৩০ মিনিটের জার্মান স্পিকিং সেশনের প্রস্তাব দিয়ে আপনার টিম ম্যানেজারকে ১২০–১৫০ শব্দের একটি ফর্মাল B2 ইমেইল লিখুন: (১) প্রস্তাবের উদ্দেশ্য, (২) কাজের যোগাযোগে উপকারিতা, (৩) মূল কাজে ব্যাঘাত না ঘটিয়ে সম্ভাব্য সময়, (৪) মতামতের ভদ্র অনুরোধ।"
+    },
+    "targetMinWords": 110,
+    "targetMaxWords": 165,
+    "rubric": [
+      { "en": "Consistent formal register (Sehr geehrte/r..., Konjunktiv II polite phrasing)", "bn": "পুরো ইমেইলে মার্জিত ফর্মাল ভাষা ও Konjunktiv II ব্যবহার করেছি" },
+      { "en": "Clearly structured introduction, justification, schedule suggestion, and closing", "bn": "ভূমিকা, যুক্তি, সময়ের প্রস্তাব ও উপসংহার সুন্দরভাবে সাজিয়েছি" },
+      { "en": "Used B2 vocabulary & connectors (insbesondere, darüber hinaus, sofern, infolgedessen)", "bn": "উন্নত B2 শব্দভাণ্ডার ও কানেক্টর ব্যবহার করেছি" },
+      { "en": "Checked verb-final order in subordinate clauses & noun capitalization", "bn": "Nebensatz-এ ক্রিয়ার অবস্থান ও noun-এর বড় হাতের অক্ষর যাচাই করেছি" },
+      { "en": "Word count comfortably within 110–165 words", "bn": "শব্দসংখ্যা ১১০–১৬৫ শব্দের মধ্যে আছে" }
+    ],
+    "modelAnswer": "Sehr geehrte Frau Schneider,\n\nich wende mich heute mit einem konkreten Vorschlag zur sprachlichen Unterstützung unserer internationalen Auszubildenden an Sie. Da im Arbeitsalltag insbesondere schnelle Rückfragen und präzise Übergaben entscheidend sind, möchte ich anregen, einmal wöchentlich ein dreißigminütiges fachsprachliches Sprechtraining einzuführen.\n\nDarüber hinaus könnten die Teilnehmenden typische Gesprächssituationen realitätsnah üben, wodurch Missverständnisse deutlich reduziert würden. Um den regulären Betriebsablauf nicht zu beeinträchtigen, ließe sich dieser Austausch problemlos donnerstags direkt vor dem Schichtwechsel organisieren. Sofern das Konzept auf Ihr Interesse stößt, übernehme ich gern die Vorbereitung der ersten Themenliste.\n\nIch würde mich sehr über Ihre Rückmeldung und ein kurzes Gespräch dazu freuen.\n\nMit freundlichen Grüßen\nTanvir Rahman",
+    "modelNote": {
+      "en": "116 words • High-scoring B2 features: 'sich wenden an', 'insbesondere', 'Darüber hinaus', 'wodurch + Konjunktiv II', 'ließe sich', and 'Sofern'.",
+      "bn": "১১৬ শব্দ • উচ্চমানের B2 কাঠামো: 'Darüber hinaus', 'wodurch', 'ließe sich' (Passiv-Ersatz) এবং 'Sofern'।"
+    }
+  }
+}

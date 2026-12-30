@@ -1,0 +1,336 @@
+{
+  "id": "a1",
+  "level": "A1",
+  "access": "free",
+  "isPlacement": false,
+  "title": {
+    "en": "A1 Beginner Mock Test (Start Deutsch 1 Style)",
+    "bn": "A1 বিগিনার মক টেস্ট (Start Deutsch 1 স্টাইল)"
+  },
+  "subtitle": {
+    "en": "Complete 25-question Goethe & telc A1-style mock exam covering Reading, Grammar, Vocabulary, Listening (de-DE audio), plus Writing Practice Studio.",
+    "bn": "Goethe ও telc A1 স্টাইলের পূর্ণাঙ্গ ২৫ প্রশ্নের মক টেস্ট — Lesen, Grammatik, Wortschatz, Hören অডিও এবং Schreiben প্র্যাকটিস সহ।"
+  },
+  "durationMinutes": 25,
+  "passPercent": 60,
+  "replayLimit": 2,
+  "totalFullExamQuestions": 25,
+  "questions": [
+    {
+      "id": "a1-01",
+      "skill": "Lesen",
+      "passageTitle": "Aushang: Deutschkurs A1 — Raum 204",
+      "passage": "Liebe Teilnehmerinnen und Teilnehmer, unser A1-Kurs beginnt am Dienstag um 18:30 Uhr. Bitte bringen Sie ein Heft, einen Kugelschreiber und das Kursbuch mit. Am Donnerstag fällt der Unterricht leider aus, weil die Lehrerin auf einer Konferenz ist. Der nächste Termin ist am Samstag um 10:00 Uhr.",
+      "prompt": "Wann beginnt der A1-Kurs am Dienstag?",
+      "options": ["Um 10:00 Uhr", "Um 18:00 Uhr", "Um 18:30 Uhr", "Um 19:30 Uhr"],
+      "answer": 2,
+      "explanation": {
+        "en": "The notice says: 'unser A1-Kurs beginnt am Dienstag um 18:30 Uhr.'",
+        "bn": "নোটিশে লেখা আছে: মঙ্গলবার সন্ধ্যা ১৮:৩০ (18:30 Uhr) মিনিটে A1 কোর্স শুরু হবে।"
+      }
+    },
+    {
+      "id": "a1-02",
+      "skill": "Lesen",
+      "passageTitle": "Aushang: Deutschkurs A1 — Raum 204",
+      "passage": "Liebe Teilnehmerinnen und Teilnehmer, unser A1-Kurs beginnt am Dienstag um 18:30 Uhr. Bitte bringen Sie ein Heft, einen Kugelschreiber und das Kursbuch mit. Am Donnerstag fällt der Unterricht leider aus, weil die Lehrerin auf einer Konferenz ist. Der nächste Termin ist am Samstag um 10:00 Uhr.",
+      "prompt": "Richtig oder Falsch? Am Donnerstag findet kein Unterricht statt.",
+      "options": ["Richtig", "Falsch"],
+      "answer": 0,
+      "explanation": {
+        "en": "'fällt der Unterricht leider aus' means the class is canceled, so there is no class on Thursday (Richtig).",
+        "bn": "'fällt aus' অর্থ ক্লাস বাতিল। তাই বৃহস্পতিবার কোনো ক্লাস হবে না — উত্তর Richtig (সঠিক)।"
+      }
+    },
+    {
+      "id": "a1-03",
+      "skill": "Lesen",
+      "passageTitle": "Aushang: Deutschkurs A1 — Raum 204",
+      "passage": "Liebe Teilnehmerinnen und Teilnehmer, unser A1-Kurs beginnt am Dienstag um 18:30 Uhr. Bitte bringen Sie ein Heft, einen Kugelschreiber und das Kursbuch mit. Am Donnerstag fällt der Unterricht leider aus, weil die Lehrerin auf einer Konferenz ist. Der nächste Termin ist am Samstag um 10:00 Uhr.",
+      "prompt": "Was sollen die Teilnehmer NICHT unbedingt mitbringen?",
+      "options": ["Ein Heft", "Einen Kugelschreiber", "Das Kursbuch", "Einen Laptop"],
+      "answer": 3,
+      "explanation": {
+        "en": "The notice asks for a notebook ('Heft'), pen ('Kugelschreiber'), and textbook ('Kursbuch'). A laptop is not mentioned.",
+        "bn": "খাতা (Heft), কলম (Kugelschreiber) এবং বই (Kursbuch) আনতে বলা হয়েছে — ল্যাপটপের কথা উল্লেখ নেই।"
+      }
+    },
+    {
+      "id": "a1-04",
+      "skill": "Lesen",
+      "passageTitle": "E-Mail von Nadia",
+      "passage": "Hallo Tariq, ich bin seit zwei Wochen in Hamburg! Meine Wohnung ist klein, aber sehr hell. Sie hat ein Zimmer, eine Küche und ein Bad. Jeden Morgen fahre ich mit der U-Bahn zur Sprachschule. Kommst du am Sonntag zum Kaffee vorbei? Liebe Grüße, Nadia",
+      "prompt": "Wie fährt Nadia jeden Morgen zur Sprachschule?",
+      "options": ["Mit dem Auto", "Mit dem Fahrrad", "Mit der U-Bahn", "Zu Fuß"],
+      "answer": 2,
+      "explanation": {
+        "en": "Nadia writes: 'Jeden Morgen fahre ich mit der U-Bahn zur Sprachschule.'",
+        "bn": "নাদিয়া লিখেছে: প্রতিদিন সকালে সে U-Bahn (মেট্রো রেল)-এ করে ভাষা স্কুলে যায়।"
+      }
+    },
+    {
+      "id": "a1-05",
+      "skill": "Lesen",
+      "passageTitle": "E-Mail von Nadia",
+      "passage": "Hallo Tariq, ich bin seit zwei Wochen in Hamburg! Meine Wohnung ist klein, aber sehr hell. Sie hat ein Zimmer, eine Küche und ein Bad. Jeden Morgen fahre ich mit der U-Bahn zur Sprachschule. Kommst du am Sonntag zum Kaffee vorbei? Liebe Grüße, Nadia",
+      "prompt": "Wie lange ist Nadia schon in Hamburg?",
+      "options": ["Seit zwei Tagen", "Seit zwei Wochen", "Seit zwei Monaten", "Seit einem Jahr"],
+      "answer": 1,
+      "explanation": {
+        "en": "'seit zwei Wochen' means for two weeks.",
+        "bn": "'seit zwei Wochen' অর্থ দুই সপ্তাহ ধরে।"
+      }
+    },
+    {
+      "id": "a1-06",
+      "skill": "Lesen",
+      "passageTitle": "E-Mail von Nadia",
+      "passage": "Hallo Tariq, ich bin seit zwei Wochen in Hamburg! Meine Wohnung ist klein, aber sehr hell. Sie hat ein Zimmer, eine Küche und ein Bad. Jeden Morgen fahre ich mit der U-Bahn zur Sprachschule. Kommst du am Sonntag zum Kaffee vorbei? Liebe Grüße, Nadia",
+      "prompt": "Wann lädt Nadia Tariq zum Kaffee ein?",
+      "options": ["Am Freitag", "Am Samstag", "Am Sonntag", "Am Montag"],
+      "answer": 2,
+      "explanation": {
+        "en": "She asks: 'Kommst du am Sonntag zum Kaffee vorbei?'",
+        "bn": "সে রবিবার ('am Sonntag') কফির জন্য আসতে বলেছে।"
+      }
+    },
+    {
+      "id": "a1-07",
+      "skill": "Grammatik",
+      "prompt": "Entschuldigung, wie ___ Sie? — Mein Name ist Karim.",
+      "options": ["heißt", "heiße", "heißen", "heiß"],
+      "answer": 2,
+      "explanation": {
+        "en": "Formal 'Sie' always takes the infinitive form ending in '-en': 'Wie heißen Sie?'",
+        "bn": "সম্মানসূচক 'Sie'-এর সাথে ক্রিয়ার শেষে '-en' বসে: 'Wie heißen Sie?'।"
+      }
+    },
+    {
+      "id": "a1-08",
+      "skill": "Grammatik",
+      "prompt": "Das ist ___ Buch, sondern ein Wörterbuch.",
+      "options": ["nicht", "kein", "keine", "keinen"],
+      "answer": 1,
+      "explanation": {
+        "en": "Nouns with an indefinite article are negated with 'kein'. 'Buch' is neuter (das Buch), so Nominativ is 'kein Buch'.",
+        "bn": "অনির্দিষ্ট বিশেষ্যের (noun) না-বোধক করতে 'kein' বসে। 'das Buch' ক্লীবলিঙ্গ হওয়ায় Nominativ-এ 'kein Buch' হয়।"
+      }
+    },
+    {
+      "id": "a1-09",
+      "skill": "Grammatik",
+      "prompt": "Ich trinke morgens gern ___ Kaffee und esse ___ Brötchen.",
+      "options": ["einen ... ein", "ein ... einen", "eine ... ein", "einen ... eine"],
+      "answer": 0,
+      "explanation": {
+        "en": "In Akkusativ, masculine 'der Kaffee' takes 'einen', and neuter 'das Brötchen' stays 'ein'.",
+        "bn": "Akkusativ-এ পুংলিঙ্গ 'der Kaffee' -> 'einen Kaffee' এবং ক্লীবলিঙ্গ 'das Brötchen' -> 'ein Brötchen'।"
+      }
+    },
+    {
+      "id": "a1-10",
+      "skill": "Grammatik",
+      "prompt": "Wann ___ du morgen früh ___? (aufstehen)",
+      "options": ["stehst ... auf", "aufstehst ... —", "stehe ... auf", "steht ... auf"],
+      "answer": 0,
+      "explanation": {
+        "en": "'aufstehen' is a separable verb: the prefix 'auf' goes to the end and 'stehen' conjugates with 'du' → 'stehst ... auf'.",
+        "bn": "'aufstehen' একটি separable verb। তাই 'auf' বাক্যের শেষে যায় এবং 'du'-এর সাথে 'stehst' বসে।"
+      }
+    },
+    {
+      "id": "a1-11",
+      "skill": "Grammatik",
+      "prompt": "Wir ___ gestern Abend einen sehr interessanten Film ___.",
+      "options": ["sind ... gesehen", "haben ... gesehen", "haben ... geseht", "sind ... geseht"],
+      "answer": 1,
+      "explanation": {
+        "en": "'sehen' forms Perfekt with 'haben' and the irregular participle 'gesehen': 'Wir haben ... gesehen.'",
+        "bn": "'sehen'-এর Perfekt হলো 'haben + gesehen'।"
+      }
+    },
+    {
+      "id": "a1-12",
+      "skill": "Grammatik",
+      "prompt": "Sara, ist das ___ Tasche? — Ja, das ist ___ Tasche.",
+      "options": ["dein ... mein", "deine ... meine", "deinen ... meinen", "ihre ... meine"],
+      "answer": 1,
+      "explanation": {
+        "en": "'Tasche' is feminine (die Tasche), so possessive articles take '-e': 'deine Tasche' / 'meine Tasche'.",
+        "bn": "'die Tasche' স্ত্রীলিঙ্গ হওয়ায় possessive article-এর শেষে '-e' বসে: 'deine / meine Tasche'।"
+      }
+    },
+    {
+      "id": "a1-13",
+      "skill": "Grammatik",
+      "prompt": "___ du gut Deutsch sprechen? — Ja, ein bisschen!",
+      "options": ["Kann", "Kannst", "Könnt", "Können"],
+      "answer": 1,
+      "explanation": {
+        "en": "Modal verb 'können' conjugated with 'du' is 'kannst'.",
+        "bn": "'du'-এর সাথে 'können'-এর রূপ হলো 'kannst'।"
+      }
+    },
+    {
+      "id": "a1-14",
+      "skill": "Grammatik",
+      "prompt": "Es ist warm im Zimmer. Bitte ___ das Fenster! (Imperativ — Sie)",
+      "options": ["öffne", "öffnest", "öffnen Sie", "öffnet"],
+      "answer": 2,
+      "explanation": {
+        "en": "The polite imperative uses verb + 'Sie': 'Bitte öffnen Sie das Fenster!'",
+        "bn": "ভদ্র অনুরোধে (Sie Imperativ) ক্রিয়া + 'Sie' বসে: 'Bitte öffnen Sie'।"
+      }
+    },
+    {
+      "id": "a1-15",
+      "skill": "Wortschatz",
+      "prompt": "Welche Zahl ist 'vierundzwanzig'?",
+      "options": ["42", "24", "14", "40"],
+      "answer": 1,
+      "explanation": {
+        "en": "German reads two-digit numbers ones-first: 'vier' (4) + 'und' + 'zwanzig' (20) = 24.",
+        "bn": "জার্মান সংখ্যায় এককের অঙ্ক আগে পড়া হয়: vier (৪) + und + zwanzig (২০) = ২৪।"
+      }
+    },
+    {
+      "id": "a1-16",
+      "skill": "Wortschatz",
+      "prompt": "Wie spät ist es? — Es ist 'Viertel vor acht'.",
+      "options": ["08:15", "07:45", "07:15", "08:45"],
+      "answer": 1,
+      "explanation": {
+        "en": "'Viertel vor acht' means a quarter (15 minutes) before eight = 07:45.",
+        "bn": "'Viertel vor acht' অর্থ আটটা বাজতে পনেরো মিনিট বাকি = ০৭:৪৫।"
+      }
+    },
+    {
+      "id": "a1-17",
+      "skill": "Wortschatz",
+      "prompt": "Welches Wort passt NICHT zur Gruppe 'Familie'?",
+      "options": ["die Mutter", "der Bruder", "der Bahnhof", "die Schwester"],
+      "answer": 2,
+      "explanation": {
+        "en": "'der Bahnhof' means train station; the other three are family members.",
+        "bn": "'der Bahnhof' অর্থ রেলস্টেশন; বাকি তিনটি পরিবারের সদস্য।"
+      }
+    },
+    {
+      "id": "a1-18",
+      "skill": "Wortschatz",
+      "prompt": "In der Bäckerei: 'Ich ___ gern zwei Brötchen und ein Brot, bitte.'",
+      "options": ["hätte", "bin", "gehe", "schlafe"],
+      "answer": 0,
+      "explanation": {
+        "en": "'Ich hätte gern...' (I would like...) is the standard polite phrase for ordering food or drinks.",
+        "bn": "দোকান বা রেস্তোরাঁয় ভদ্রভাবে কিছু চাইতে 'Ich hätte gern...' ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "id": "a1-19",
+      "skill": "Wortschatz",
+      "prompt": "Was ist das Gegenteil (opposite) von 'billig'?",
+      "options": ["klein", "teuer", "schnell", "neu"],
+      "answer": 1,
+      "explanation": {
+        "en": "'billig' means cheap; its opposite is 'teuer' (expensive).",
+        "bn": "'billig' অর্থ সস্তা, আর এর বিপরীত শব্দ 'teuer' (দামি)।"
+      }
+    },
+    {
+      "id": "a1-20",
+      "skill": "Wortschatz",
+      "prompt": "Entschuldigung, wo ist die Apotheke? — Gehen Sie immer ___ und dann links.",
+      "options": ["geradeaus", "gestern", "lecker", "müde"],
+      "answer": 0,
+      "explanation": {
+        "en": "'geradeaus' means straight ahead — essential for asking and giving directions at A1.",
+        "bn": "'geradeaus' অর্থ সোজা সামনে — দিকনির্দেশনা দেওয়ার গুরুত্বপূর্ণ A1 শব্দ।"
+      }
+    },
+    {
+      "id": "a1-21",
+      "skill": "Hören",
+      "audioText": "Achtung, eine Durchsage am Hauptbahnhof: Der Regionalzug nach Frankfurt fährt heute nicht von Gleis fünf, sondern von Gleis acht ab. Bitte beachten Sie die Änderung.",
+      "prompt": "Von welchem Gleis fährt der Zug nach Frankfurt heute ab?",
+      "options": ["Gleis 3", "Gleis 5", "Gleis 8", "Gleis 10"],
+      "answer": 2,
+      "explanation": {
+        "en": "The announcement says: 'nicht von Gleis fünf, sondern von Gleis acht' (platform 8).",
+        "bn": "ঘোষণায় বলা হয়েছে ট্রেনটি ৫ নম্বর প্ল্যাটফর্ম নয়, ৮ নম্বর প্ল্যাটফর্ম ('Gleis acht') থেকে ছাড়বে।"
+      }
+    },
+    {
+      "id": "a1-22",
+      "skill": "Hören",
+      "audioText": "Guten Tag, hier ist die Arztpraxis Doktor Weber. Herr Hasan, Ihr Termin am Mittwoch um elf Uhr muss leider verschoben werden. Können Sie am Freitag um vierzehn Uhr dreißig kommen? Bitte rufen Sie uns zurück.",
+      "prompt": "Wann ist der neue Arzttermin für Herrn Hasan?",
+      "options": ["Mittwoch um 11:00 Uhr", "Freitag um 14:30 Uhr", "Freitag um 11:30 Uhr", "Donnerstag um 14:00 Uhr"],
+      "answer": 1,
+      "explanation": {
+        "en": "The clinic proposes a new appointment on Friday at 14:30 ('am Freitag um vierzehn Uhr dreißig').",
+        "bn": "ক্লিনিক নতুন অ্যাপয়েন্টমেন্ট দিয়েছে শুক্রবার দুপুর ১৪:৩০ ('Freitag um 14:30 Uhr')।"
+      }
+    },
+    {
+      "id": "a1-23",
+      "skill": "Hören",
+      "audioText": "Hallo, ich möchte bitte einen Kaffee und ein Stück Apfelkuchen. — Sehr gern! Der Kaffee kostet drei Euro fünfzig und der Kuchen vier Euro. Das macht zusammen sieben Euro fünfzig.",
+      "prompt": "Wie viel muss die Kundin insgesamt bezahlen?",
+      "options": ["3,50 Euro", "4,00 Euro", "7,50 Euro", "8,50 Euro"],
+      "answer": 2,
+      "explanation": {
+        "en": "Coffee (3.50 €) + apple cake (4.00 €) = 'sieben Euro fünfzig' (7.50 €).",
+        "bn": "কফি (৩.৫০ ইউরো) + কেক (৪ ইউরো) = মোট ৭.৫০ ইউরো ('sieben Euro fünfzig')।"
+      }
+    },
+    {
+      "id": "a1-24",
+      "skill": "Hören",
+      "audioText": "Hallo Rima, hier spricht Lukas. Am Samstag mache ich eine kleine Geburtstagsfeier bei mir zu Hause. Wir fangen um achtzehn Uhr an. Bring bitte nichts mit, ich koche für alle! Bis Samstag!",
+      "prompt": "Richtig oder Falsch? Rima soll Essen zur Party mitbringen.",
+      "options": ["Richtig", "Falsch"],
+      "answer": 1,
+      "explanation": {
+        "en": "Lukas says: 'Bring bitte nichts mit, ich koche für alle!' (Please don't bring anything), so the statement is Falsch.",
+        "bn": "লুকাস বলেছে 'কিছু আনতে হবে না, আমি সবার জন্য রান্না করছি' — তাই উত্তর Falsch (ভুল)।"
+      }
+    },
+    {
+      "id": "a1-25",
+      "skill": "Hören",
+      "audioText": "Willkommen in der Stadtbibliothek. Unsere Öffnungszeiten sind Montag bis Freitag von neun bis neunzehn Uhr und am Samstag von zehn bis sechzehn Uhr. Am Sonntag ist die Bibliothek geschlossen.",
+      "prompt": "Wann ist die Stadtbibliothek geschlossen?",
+      "options": ["Am Montag", "Am Freitag", "Am Samstag", "Am Sonntag"],
+      "answer": 3,
+      "explanation": {
+        "en": "The recording concludes: 'Am Sonntag ist die Bibliothek geschlossen.'",
+        "bn": "অডিওর শেষে বলা হয়েছে: রবিবার ('Am Sonntag') লাইব্রেরি বন্ধ থাকে।"
+      }
+    }
+  ],
+  "writing": {
+    "title": {
+      "en": "A1 Writing Task — Short Email (Goethe Start Deutsch 1 Style)",
+      "bn": "A1 রাইটিং প্র্যাকটিস — ছোট ইমেইল (Goethe Start Deutsch 1 স্টাইল)"
+    },
+    "prompt": {
+      "en": "You want to attend a German language course in Berlin next month. Write a short email (30–45 words) to the Sprachschule. Include all 3 points: (1) Why you are writing, (2) Your current German level, (3) Ask about the course fee and start date.",
+      "bn": "আপনি আগামী মাসে একটি জার্মান কোর্সে ভর্তি হতে চান। Sprachschule-এর কাছে ৩০–৪৫ শব্দের একটি ছোট ইমেইল লিখুন। ৩টি বিষয় অবশ্যই রাখুন: (১) কেন লিখছেন, (২) আপনার বর্তমান জার্মান লেভেল, (৩) কোর্স ফি ও শুরুর তারিখ জানতে চান।"
+    },
+    "targetMinWords": 30,
+    "targetMaxWords": 50,
+    "rubric": [
+      { "en": "Used a polite formal greeting (e.g., Sehr geehrte Damen und Herren,)", "bn": "ভদ্র আনুষ্ঠানিক সম্বোধন ব্যবহার করেছি (Sehr geehrte Damen und Herren,)" },
+      { "en": "Point 1: Stated clearly that you want to join a German course", "bn": "পয়েন্ট ১: জার্মান কোর্স করতে চাই তা স্পষ্টভাবে লিখেছি" },
+      { "en": "Point 2: Mentioned your current level (e.g., Anfänger / A1)", "bn": "পয়েন্ট ২: আমার বর্তমান লেভেল উল্লেখ করেছি" },
+      { "en": "Point 3: Asked politely about course fee and start date", "bn": "পয়েন্ট ৩: কোর্স ফি ও শুরুর তারিখ জিজ্ঞাসা করেছি" },
+      { "en": "Closed with a formal sign-off (Mit freundlichen Grüßen) & hit 30–50 words", "bn": "শেষে 'Mit freundlichen Grüßen' লিখেছি এবং ৩০–৫০ শব্দের মধ্যে রেখেছি" }
+    ],
+    "modelAnswer": "Sehr geehrte Damen und Herren,\n\nich heiße Rahim und komme aus Bangladesch. Ich möchte nächsten Monat einen Deutschkurs bei Ihnen besuchen. Ich bin Anfänger und habe noch kein Zertifikat. Wann beginnt der nächste A1-Kurs und wie viel kostet er?\n\nMit freundlichen Grüßen\nRahim Ahmed",
+    "modelNote": {
+      "en": "43 words • Covers all 3 required points with clear A1 sentence structure, formal 'Sie' register, and accurate verb placement.",
+      "bn": "৪৩ শব্দ • ৩টি বাধ্যতামূলক পয়েন্টই স্পষ্ট A1 বাক্যে, সঠিক আনুষ্ঠানিক 'Sie' ব্যবহারে এবং নির্ভুল ক্রিয়ার অবস্থানে লেখা হয়েছে।"
+    }
+  }
+}

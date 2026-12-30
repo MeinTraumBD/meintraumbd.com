@@ -1,0 +1,135 @@
+{
+  "id": "c1",
+  "level": "C1",
+  "access": "gated_preview",
+  "isPlacement": false,
+  "title": {
+    "en": "C1 Advanced Mock Test (Goethe / telc C1 Hochschule Preview)",
+    "bn": "C1 অ্যাডভান্সড মক টেস্ট (Goethe / telc C1 Hochschule প্রিভিউ)"
+  },
+  "subtitle": {
+    "en": "Test yourself on 6 academic C1 sample questions (Lesen, Grammatik, Wortschatz, 1×-play Hören) + C1 Essay Studio. Full C1 coaching & mock exams are available via Private Batch / C1 Consultation.",
+    "bn": "একাডেমিক C1 মানের ৬টি নমুনা প্রশ্ন ও C1 রাইটিং স্টুডিও অনুশীলন করুন। পূর্ণাঙ্গ C1 প্রস্তুতি ও মক এক্সাম প্রাইভেট ব্যাচ ও বিশেষ পরামর্শের মাধ্যমে উপলব্ধ।"
+  },
+  "durationMinutes": 12,
+  "fullExamMinutes": 50,
+  "passPercent": 60,
+  "replayLimit": 1,
+  "totalFullExamQuestions": 25,
+  "gatedNotice": {
+    "en": "You completed the 6-question C1 Hochschule Preview! Full 25-question C1 mock tests, academic essay reviews, and 1-on-1 C1 exam preparation are available through MEIN TRAUM Private Batch coaching.",
+    "bn": "আপনি ৬ প্রশ্নের C1 Hochschule প্রিভিউ সম্পন্ন করেছেন! পূর্ণাঙ্গ ২৫ প্রশ্নের C1 মক টেস্ট এবং 1-on-1 একাডেমিক প্রস্তুতি MEIN TRAUM প্রাইভেট ব্যাচে উপলব্ধ।"
+  },
+  "questions": [
+    {
+      "id": "c1-01",
+      "skill": "Lesen",
+      "passageTitle": "Wissenschaftskommentar: Künstliche Intelligenz in der Hochschullehre",
+      "passage": "Während Befürworter generativer Sprachmodelle deren Potenzial zur individuellen Lernbegleitung hervorheben, warnen Hochschuldidaktiker vor einer unkritischen Übernahme automatisiert erstellter Texte. Entscheidend sei demnach nicht das pauschale Verbot neuer Werkzeuge, sondern die gezielte Förderung von Quellenkritik und eigenständiger Argumentationskompetenz im Studium.",
+      "prompt": "Worin liegt laut den Hochschuldidaktikern die eigentliche Lösung?",
+      "options": [
+        "In einem ausnahmslosen Verbot aller digitalen Hilfsmittel",
+        "In der bewussten Stärkung von Quellenkritik und eigenständiger Argumentation",
+        "In der vollständigen Ersetzung von Seminaren durch Sprachmodelle",
+        "In der Abschaffung schriftlicher Prüfungsleistungen"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The passage emphasizes not a blanket ban ('pauschale Verbot'), but promoting source evaluation ('Quellenkritik') and independent argumentation.",
+        "bn": "পাঠ্যে বলা হয়েছে পুরোপুরি নিষেধাজ্ঞা নয়, বরং তথ্যের উৎস যাচাই ('Quellenkritik') এবং নিজস্ব যুক্তি উপস্থাপনের দক্ষতা বাড়ানোই আসল সমাধান।"
+      }
+    },
+    {
+      "id": "c1-02",
+      "skill": "Lesen",
+      "passageTitle": "Wissenschaftskommentar: Künstliche Intelligenz in der Hochschullehre",
+      "passage": "Während Befürworter generativer Sprachmodelle deren Potenzial zur individuellen Lernbegleitung hervorheben, warnen Hochschuldidaktiker vor einer unkritischen Übernahme automatisiert erstellter Texte. Entscheidend sei demnach nicht das pauschale Verbot neuer Werkzeuge, sondern die gezielte Förderung von Quellenkritik und eigenständiger Argumentationskompetenz im Studium.",
+      "prompt": "Welche Funktion hat der Konjunktiv I ('Entscheidend sei demnach...') in diesem Text?",
+      "options": [
+        "Er drückt einen irrealen Wunsch des Autors aus.",
+        "Er kennzeichnet die indirekte Wiedergabe der Position der Hochschuldidaktiker.",
+        "Er beschreibt ein abgeschlossenes Ereignis in der Vergangenheit.",
+        "Er formuliert eine direkte Aufforderung an die Studierenden."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Konjunktiv I ('sei') signals neutral indirect speech reporting the educators' viewpoint without the author personally vouching for it.",
+        "bn": "এখানে Konjunktiv I ('sei') নিরপেক্ষ পরোক্ষ উক্তি (indirekte Rede) হিসেবে শিক্ষাবিদদের অবস্থান তুলে ধরেছে।"
+      }
+    },
+    {
+      "id": "c1-03",
+      "skill": "Grammatik",
+      "prompt": "Wir halten an dem geplanten Seminartermin fest, ___ unvorhergesehene technische Störungen machen eine Verschiebung erforderlich.",
+      "options": ["außer dass", "es sei denn,", "obwohl", "damit"],
+      "answer": 1,
+      "explanation": {
+        "en": "'es sei denn,' (unless) followed by main-clause word order ('... machen ...') is a classic C1 exception connector.",
+        "bn": "'es sei denn,' (যদি না...) এর পর স্বাভাবিক প্রধান বাক্যের (Hauptsatz) ক্রম বসে — এটি একটি গুরুত্বপূর্ণ C1 কানেক্টর।"
+      }
+    },
+    {
+      "id": "c1-04",
+      "skill": "Grammatik",
+      "prompt": "___ die Rahmenbedingungen wiederholt verschärft wurden, blieb die Zahl der internationalen Bewerbungen stabil.",
+      "options": ["Trotz", "Obschon", "Infolgedessen", "Zwar"],
+      "answer": 1,
+      "explanation": {
+        "en": "'Obschon' is an elevated C1 synonym for 'obwohl' introducing a concessive subordinate clause (verb 'wurden' at the end).",
+        "bn": "'Obschon' হলো 'obwohl'-এর উন্নত একাডেমিক C1 রূপ, যা Nebensatz শুরু করে।"
+      }
+    },
+    {
+      "id": "c1-05",
+      "skill": "Wortschatz",
+      "prompt": "Bevor ein Forschungsprojekt bewilligt wird, müssen mögliche ethische Risiken gründlich ___ werden.",
+      "options": ["unter Beweis gestellt", "in Rechnung gestellt", "einer Prüfung unterzogen", "außer Acht gelassen"],
+      "answer": 2,
+      "explanation": {
+        "en": "'etwas einer Prüfung unterziehen' is a high-register C1 Funktionsverbgefüge meaning 'to subject something to examination/review'.",
+        "bn": "'einer Prüfung unterziehen' হলো উচ্চস্তরের C1 Funktionsverbgefüge, যার অর্থ 'পুঙ্খানুপুঙ্খ যাচাই-বাছাইয়ের আওতায় আনা'।"
+      }
+    },
+    {
+      "id": "c1-06",
+      "skill": "Hören",
+      "audioText": "In der heutigen Einführungsvorlesung betrachten wir, wie demografischer Wandel die europäischen Arbeitsmärkte prägt. Auffällig ist, dass Produktivitätsgewinne allein den Rückgang der Erwerbsbevölkerung voraussichtlich nicht vollständig ausgleichen werden. Daher rücken sowohl lebenslanges Lernen als auch qualifizierte Zuwanderung stärker in den Fokus wirtschaftspolitischer Debatten.",
+      "prompt": "Welche Schlussfolgerung wird in der Vorlesung gezogen?",
+      "options": [
+        "Produktivitätsgewinne lösen alle demografischen Herausforderungen allein.",
+        "Lebenslanges Lernen und qualifizierte Zuwanderung gewinnen wirtschaftspolitisch an Bedeutung.",
+        "Die Erwerbsbevölkerung wächst in Europa stark an.",
+        "Wirtschaftspolitische Debatten ignorieren den Arbeitsmarkt vollständig."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The lecture concludes that because productivity gains alone will not fully offset demographic decline, lifelong learning and skilled immigration are becoming central policy priorities.",
+        "bn": "বক্তৃতায় বলা হয়েছে শুধু উৎপাদনশীলতা বৃদ্ধি ঘাটতি পূরণ করতে পারবে না, তাই আজীবন শিক্ষা ('lebenslanges Lernen') ও দক্ষ অভিবাসন ('qualifizierte Zuwanderung') গুরুত্ব পাচ্ছে।"
+      }
+    }
+  ],
+  "writing": {
+    "title": {
+      "en": "C1 Writing Studio — Academic Argumentation (Goethe / telc C1 Hochschule Style)",
+      "bn": "C1 রাইটিং স্টুডিও — একাডেমিক যুক্তিমূলক রচনা (Goethe / telc C1 Hochschule স্টাইল)"
+    },
+    "prompt": {
+      "en": "Write a concise C1 academic position paragraph (160–200 words) on: 'Should German universities offer more English-taught bachelor programs, or prioritize German as the primary language of study?' Present both perspectives neutrally, use nominalization & C1 connectors, and draw a nuanced conclusion.",
+      "bn": "'জার্মান বিশ্ববিদ্যালয়গুলোতে কি ইংরেজি মাধ্যমের ব্যাচেলর প্রোগ্রাম আরও বাড়ানো উচিত, নাকি জার্মান ভাষাকেই প্রধান মাধ্যম রাখা উচিত?' — এ বিষয়ে ১৬০–২০০ শব্দের একটি একাডেমিক C1 অবস্থানপত্র লিখুন। উভয় পক্ষের যুক্তি, Nominalisierung ও C1 কানেক্টর ব্যবহার করে ভারসাম্যপূর্ণ উপসংহার টানুন।"
+    },
+    "targetMinWords": 150,
+    "targetMaxWords": 220,
+    "rubric": [
+      { "en": "Framed the debate objectively in an academic introduction", "bn": "একাডেমিক ভঙ্গিতে নিরপেক্ষ ভূমিকা লিখেছি" },
+      { "en": "Contrasted pro & contra arguments using C1 connectors (Einerseits...andererseits, Wenngleich, Demgegenüber)", "bn": "উভয় পক্ষের যুক্তি উন্নত C1 কানেক্টর দিয়ে উপস্থাপন করেছি" },
+      { "en": "Incorporated nominal style / Funktionsverbgefüge (e.g., in Betracht ziehen, zur Integration beitragen)", "bn": "Nominalisierung ও একাডেমিক বাক্যাংশ ব্যবহার করেছি" },
+      { "en": "Delivered a nuanced, evidence-oriented conclusion", "bn": "ভারসাম্যপূর্ণ ও যৌক্তিক উপসংহার টেনেছি" },
+      { "en": "Maintained 150–220 words with strong academic precision", "bn": "১৫০–২২০ শব্দের মধ্যে নির্ভুল একাডেমিক মান বজায় রেখেছি" }
+    ],
+    "modelAnswer": "Die Frage, inwieweit deutsche Hochschulen englischsprachige Bachelorstudiengänge ausbauen sollten, wird seit Jahren kontrovers diskutiert. Einerseits trägt ein internationales Studienangebot maßgeblich zur globalen Wettbewerbsfähigkeit der Universitäten bei und erleichtert qualifizierten Bewerberinnen und Bewerbern aus dem Ausland den unmittelbaren Zugang zur Forschung. Darüber hinaus entspricht Englisch in zahlreichen naturwissenschaftlichen und technischen Disziplinen ohnehin der etablierten Fachsprache.\n\nDemgegenüber geben Kritiker zu bedenken, dass ein rein englischsprachiges Studium die gesellschaftliche und berufliche Integration vor Ort erschweren kann. Wenngleich fachliche Kompetenzen problemlos auf Englisch erworben werden können, setzt der langfristige Einstieg in den deutschen Arbeitsmarkt häufig fundierte Deutschkenntnisse voraus.\n\nZusammenfassend lässt sich festhalten, dass ein zweigleisiger Ansatz am sinnvollsten erscheint: Englischsprachige Programme sollten gezielt ausgebaut werden, sofern sie verbindlich durch begleitende Deutschkurse bis mindestens B2 ergänzt werden. Auf diese Weise lassen sich internationale Offenheit und nachhaltige berufliche Perspektiven wirksam miteinander verbinden.",
+    "modelNote": {
+      "en": "143 words (concise C1 model core) • Demonstrates C1 nominal style ('Wettbewerbsfähigkeit', 'Zugang zur Forschung'), nuanced concession ('Wenngleich'), and cohesive synthesis ('Zusammenfassend lässt sich festhalten').",
+      "bn": "১৪৩ শব্দ • উচ্চস্তরের C1 একাডেমিক শৈলী ('Demgegenüber', 'Wenngleich', 'lässt sich festhalten') এবং চমৎকার যুক্তি-বিন্যাস।"
+    }
+  }
+}
