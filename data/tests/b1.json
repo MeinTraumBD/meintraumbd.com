@@ -1,0 +1,130 @@
+{
+  "id": "b1",
+  "level": "B1",
+  "access": "gated_preview",
+  "isPlacement": false,
+  "title": {
+    "en": "B1 Intermediate Mock Test (Goethe / telc B1 Preview)",
+    "bn": "B1 ইন্টারমিডিয়েট মক টেস্ট (Goethe / telc B1 প্রিভিউ)"
+  },
+  "subtitle": {
+    "en": "Try 6 authentic B1 sample questions across Reading, Grammar, Vocabulary & Listening + Writing Studio. Full 25-question timed B1 mock sets & instructor feedback are reserved for MEIN TRAUM students.",
+    "bn": "Lesen, Grammatik, Wortschatz ও Hören থেকে ৬টি আসল B1 নমুনা প্রশ্ন ও Schreiben স্টুডিও ফ্রি অনুশীলন করুন। পূর্ণাঙ্গ ২৫ প্রশ্নের B1 মক টেস্ট ও শিক্ষকের ফিডব্যাক MEIN TRAUM শিক্ষার্থীদের জন্য সংরক্ষিত।"
+  },
+  "durationMinutes": 10,
+  "fullExamMinutes": 40,
+  "passPercent": 60,
+  "replayLimit": 2,
+  "totalFullExamQuestions": 25,
+  "gatedNotice": {
+    "en": "You completed the 6-question B1 Preview! Full 25-question Goethe & telc B1 mock exams, 4-skill mock evaluations, and personalized speaking/writing feedback by Herr Ikbal Saki are available to enrolled MEIN TRAUM students.",
+    "bn": "আপনি ৬ প্রশ্নের B1 প্রিভিউ সম্পন্ন করেছেন! পূর্ণাঙ্গ ২৫ প্রশ্নের Goethe ও telc B1 মক এক্সাম এবং Herr Ikbal Saki-এর সরাসরি স্পিকিং ও রাইটিং ফিডব্যাক MEIN TRAUM-এর ভর্তি শিক্ষার্থীদের জন্য উন্মুক্ত।"
+  },
+  "questions": [
+    {
+      "id": "b1-01",
+      "skill": "Lesen",
+      "passageTitle": "Ratgeber: Bewerbung um eine Ausbildung in Deutschland",
+      "passage": "Wer sich aus dem Ausland um einen Ausbildungsplatz in Deutschland bewirbt, sollte die Unterlagen frühzeitig vorbereiten. Neben einem tabellarischen Lebenslauf und übersetzten Schulzeugnissen achten Ausbildungsbetriebe besonders auf ein motiviertes Anschreiben sowie solide Deutschkenntnisse — meist auf B1- oder B2-Niveau. Im Vorstellungsgespräch zählt neben der Sprache vor allem echtes Interesse am Beruf.",
+      "prompt": "Worauf achten Ausbildungsbetriebe im Vorstellungsgespräch besonders?",
+      "options": [
+        "Ausschließlich auf perfekte Universitätsnoten",
+        "Auf die Sprachkenntnisse und echtes Interesse am Beruf",
+        "Darauf, dass Bewerber bereits zehn Jahre Berufserfahrung haben",
+        "Auf die Länge des Lebenslaufs"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The final sentence states: 'Im Vorstellungsgespräch zählt neben der Sprache vor allem echtes Interesse am Beruf.'",
+        "bn": "শেষ বাক্যে বলা আছে ইন্টারভিউতে ভাষার পাশাপাশি পেশার প্রতি প্রকৃত আগ্রহ ('echtes Interesse am Beruf') সবচেয়ে গুরুত্বপূর্ণ।"
+      }
+    },
+    {
+      "id": "b1-02",
+      "skill": "Lesen",
+      "passageTitle": "Ratgeber: Bewerbung um eine Ausbildung in Deutschland",
+      "passage": "Wer sich aus dem Ausland um einen Ausbildungsplatz in Deutschland bewirbt, sollte die Unterlagen frühzeitig vorbereiten. Neben einem tabellarischen Lebenslauf und übersetzten Schulzeugnissen achten Ausbildungsbetriebe besonders auf ein motiviertes Anschreiben sowie solide Deutschkenntnisse — meist auf B1- oder B2-Niveau. Im Vorstellungsgespräch zählt neben der Sprache vor allem echtes Interesse am Beruf.",
+      "prompt": "Richtig oder Falsch? Für eine Ausbildung reichen Zeugnisse ohne Lebenslauf und Anschreiben völlig aus.",
+      "options": ["Richtig", "Falsch"],
+      "answer": 1,
+      "explanation": {
+        "en": "The passage emphasizes needing a CV ('tabellarischer Lebenslauf'), translated certificates, AND a cover letter ('Anschreiben') → Falsch.",
+        "bn": "অনুচ্ছেদে বলা আছে CV (Lebenslauf), অনুবাদকৃত সনদ এবং কভার লেটার (Anschreiben) সবই প্রয়োজন — তাই উত্তর Falsch।"
+      }
+    },
+    {
+      "id": "b1-03",
+      "skill": "Grammatik",
+      "prompt": "Während ___ Praktikums in München habe ich viele neue Fachbegriffe gelernt.",
+      "options": ["meines", "meinem", "meinen", "mein"],
+      "answer": 0,
+      "explanation": {
+        "en": "'während' is a Genitiv preposition. Neuter 'das Praktikum' becomes 'meines Praktikums' in Genitiv.",
+        "bn": "'während' একটি Genitiv preposition। ক্লীবলিঙ্গ 'das Praktikum' Genitiv-এ 'meines Praktikums' হয়।"
+      }
+    },
+    {
+      "id": "b1-04",
+      "skill": "Grammatik",
+      "prompt": "Er nahm den Zug statt des Autos, ___ im Stau zu stehen.",
+      "options": ["um nicht", "anstatt", "ohne", "damit nicht"],
+      "answer": 0,
+      "explanation": {
+        "en": "'um nicht ... zu + Infinitiv' expresses negative purpose ('in order not to sit in traffic').",
+        "bn": "কোনো কিছু এড়ানোর উদ্দেশ্যে ('যেন যানজটে না পড়তে হয়') 'um nicht ... zu + Infinitiv' বসে।"
+      }
+    },
+    {
+      "id": "b1-05",
+      "skill": "Wortschatz",
+      "prompt": "Die Wohnung gefällt mir zwar gut, aber sie hat ___ einen Balkon ___ eine Einbauküche.",
+      "options": ["sowohl ... als auch", "entweder ... oder", "weder ... noch", "je ... desto"],
+      "answer": 2,
+      "explanation": {
+        "en": "'weder ... noch' means 'neither ... nor', matching the contrast introduced by 'zwar ... aber'.",
+        "bn": "'zwar ... aber'-এর বিপরীত ভাব অনুযায়ী 'না এটি, না ওটি' বোঝাতে 'weder ... noch' বসে।"
+      }
+    },
+    {
+      "id": "b1-06",
+      "skill": "Hören",
+      "audioText": "Guten Tag, hier spricht Herr Hartmann von der Personalabteilung der Klinik Süd. Wir haben Ihre Bewerbung für die Pflegeausbildung erhalten und fanden Ihren Lebenslauf sehr überzeugend. Bevor wir einen Termin für das Online-Interview vereinbaren, senden Sie uns bitte noch Ihr aktuelles B1-Sprachzertifikat als PDF zu.",
+      "prompt": "Was muss der Bewerber noch nachreichen, bevor das Interview vereinbart wird?",
+      "options": [
+        "Einen neuen Lebenslauf auf Englisch",
+        "Das aktuelle B1-Sprachzertifikat als PDF",
+        "Ein Foto vom Reisepass per Post",
+        "Eine Arbeitsbescheinigung aus München"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Herr Hartmann asks the applicant to email their current B1 language certificate as a PDF ('Ihr aktuelles B1-Sprachzertifikat als PDF').",
+        "bn": "Herr Hartmann ইন্টারভিউয়ের আগে বর্তমান B1 ভাষা সার্টিফিকেটটি PDF আকারে পাঠাতে বলেছেন।"
+      }
+    }
+  ],
+  "writing": {
+    "title": {
+      "en": "B1 Writing Studio — Formal Inquiry / Opinion (Goethe / telc B1 Style)",
+      "bn": "B1 রাইটিং স্টুডিও — ফর্মাল ইমেইল / মতামত (Goethe / telc B1 স্টাইল)"
+    },
+    "prompt": {
+      "en": "You are preparing for an Ausbildung in Germany and read an online forum asking: 'Is online German learning as effective as classroom learning?' Write a structured B1 response (80–100 words): (1) State your opinion clearly, (2) Give one advantage and one challenge of online classes, (3) Mention your own learning experience.",
+      "bn": "একটি অনলাইন ফোরামে প্রশ্ন করা হয়েছে: 'অনলাইনে জার্মান শেখা কি ক্লাসরুমের মতোই কার্যকর?' ৮০–১০০ শব্দের একটি গোছানো B1 উত্তর লিখুন: (১) আপনার মতামত স্পষ্টভাবে বলুন, (২) অনলাইন ক্লাসের একটি সুবিধা ও একটি চ্যালেঞ্জ লিখুন, (৩) নিজের শেখার অভিজ্ঞতা যুক্ত করুন।"
+    },
+    "targetMinWords": 80,
+    "targetMaxWords": 115,
+    "rubric": [
+      { "en": "Clearly stated personal opinion (Meiner Meinung nach / Ich bin der Ansicht, dass...)", "bn": "স্পষ্টভাবে নিজের মতামত দিয়েছি (Meiner Meinung nach...)" },
+      { "en": "Explained both one clear advantage AND one realistic challenge", "bn": "একটি সুবিধা এবং একটি বাস্তব চ্যালেঞ্জ দুটোই লিখেছি" },
+      { "en": "Included personal experience with concrete example", "bn": "নিজের শেখার অভিজ্ঞতা থেকে বাস্তব উদাহরণ দিয়েছি" },
+      { "en": "Used B1 connectors accurately (zwar...aber, obwohl, deshalb, außerdem)", "bn": "সঠিক B1 কানেক্টর ব্যবহার করেছি (obwohl, deshalb, außerdem)" },
+      { "en": "Reached the 80–115 word range with clear paragraph flow", "bn": "৮০–১১৫ শব্দের মধ্যে সুন্দর অনুচ্ছেদে লিখেছি" }
+    ],
+    "modelAnswer": "Meiner Meinung nach kann Online-Unterricht genauso effektiv sein wie Präsenzunterricht, wenn der Kurs gut strukturiert ist. Ein großer Vorteil besteht darin, dass man viel Zeit für den Arbeitsweg spart und flexibel von zu Hause aus lernen kann. Außerdem helfen aufgezeichnete Stunden dabei, schwierige Grammatik jederzeit zu wiederholen.\n\nAllerdings braucht man beim Online-Lernen mehr Selbstdisziplin, weil man sich zu Hause leichter ablenken lässt. Ich selbst lerne seit einigen Monaten online in einer kleinen Live-Gruppe mit regelmäßigem Sprechtraining. Deshalb fühle ich mich heute viel sicherer auf Deutsch.",
+    "modelNote": {
+      "en": "88 words • Strong B1 cohesion ('wenn', 'darin, dass', 'Außerdem', 'Allerdings', 'weil', 'Deshalb'), balanced argument, and personal conclusion.",
+      "bn": "৮৮ শব্দ • চমৎকার B1 সংযোগশব্দ ('Allerdings', 'Außerdem', 'Deshalb'), ভারসাম্যপূর্ণ যুক্তি এবং পরিষ্কার উপসংহার।"
+    }
+  }
+}

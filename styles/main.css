@@ -227,12 +227,12 @@ img {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 13px;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 500;
   white-space: nowrap;
   color: rgba(255, 253, 248, 0.88);
@@ -2177,7 +2177,7 @@ img {
 /* ==========================================================================
    Responsive Breakpoints (360-390px Mobile, 768px Tablet, 1180px+ Desktop)
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .main-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
   .trust-grid { grid-template-columns: repeat(3, 1fr); }

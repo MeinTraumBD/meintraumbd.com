@@ -1,0 +1,274 @@
+{
+  "id": "placement",
+  "level": "A1–C1",
+  "access": "free",
+  "isPlacement": true,
+  "title": {
+    "en": "Quick CEFR Placement Test (A1 → C1)",
+    "bn": "কুইক CEFR লেভেল প্লেসমেন্ট টেস্ট (A1 → C1)"
+  },
+  "subtitle": {
+    "en": "20 progressive questions across A1 to C1 to estimate your current German level and recommend the right MEIN TRAUM batch.",
+    "bn": "A1 থেকে C1 পর্যন্ত ২০টি ধাপে ধাপে সাজানো প্রশ্ন — আপনার বর্তমান জার্মান দক্ষতা যাচাই করে সঠিক ব্যাচ নির্বাচন করুন।"
+  },
+  "durationMinutes": 12,
+  "passPercent": 60,
+  "replayLimit": 2,
+  "totalFullExamQuestions": 20,
+  "questions": [
+    {
+      "id": "pl-01",
+      "cefr": "A1",
+      "skill": "Grammatik",
+      "prompt": "Guten Tag! Ich ___ aus Bangladesch und wohne in Dhaka.",
+      "options": ["kommst", "komme", "kommt", "kommen"],
+      "answer": 1,
+      "explanation": {
+        "en": "With the pronoun 'ich', regular German verbs take the '-e' ending: 'ich komme'.",
+        "bn": "'ich' (আমি)-এর সাথে নিয়মিত জার্মান ক্রিয়ার শেষে '-e' বসে: 'ich komme'।"
+      }
+    },
+    {
+      "id": "pl-02",
+      "cefr": "A1",
+      "skill": "Grammatik",
+      "prompt": "Wir kaufen heute ___ neuen Tisch für das Arbeitszimmer.",
+      "options": ["ein", "eine", "einen", "einem"],
+      "answer": 2,
+      "explanation": {
+        "en": "'Tisch' is masculine (der Tisch) and is the direct object (Akkusativ) of 'kaufen', so 'ein' becomes 'einen'.",
+        "bn": "'Tisch' পুংলিঙ্গ (der Tisch) এবং এখানে Akkusativ (কর্ম) হওয়ায় 'ein' পরিবর্তিত হয়ে 'einen' হয়েছে।"
+      }
+    },
+    {
+      "id": "pl-03",
+      "cefr": "A1",
+      "skill": "Wortschatz",
+      "prompt": "Wann beginnt der Deutschkurs? — ___ Montag ___ 19:00 Uhr.",
+      "options": ["Um ... am", "Am ... um", "Im ... um", "Am ... im"],
+      "answer": 1,
+      "explanation": {
+        "en": "Days of the week use 'am' (am Montag), and exact clock times always use 'um' (um 19:00 Uhr).",
+        "bn": "সপ্তাহের দিনের আগে 'am' (am Montag) এবং নির্দিষ্ট ঘড়ির সময়ের আগে সবসময় 'um' (um 19:00 Uhr) বসে।"
+      }
+    },
+    {
+      "id": "pl-04",
+      "cefr": "A1",
+      "skill": "Grammatik",
+      "prompt": "Am Wochenende ___ ich leider arbeiten, deshalb kann ich nicht mitkommen.",
+      "options": ["muss", "musst", "müssen", "müsst"],
+      "answer": 0,
+      "explanation": {
+        "en": "The modal verb 'müssen' is irregular in the singular: 'ich muss', 'du musst', 'er/sie muss'.",
+        "bn": "Modal verb 'müssen'-এর 'ich' রূপ হলো 'ich muss'।"
+      }
+    },
+    {
+      "id": "pl-05",
+      "cefr": "A2",
+      "skill": "Grammatik",
+      "prompt": "Ich lerne jeden Abend Deutsch, ___ ich nächstes Jahr in Berlin studieren möchte.",
+      "options": ["denn", "weil", "deshalb", "aber"],
+      "answer": 1,
+      "explanation": {
+        "en": "Notice the conjugated verb 'möchte' is at the very end of the clause. 'weil' (because) sends the verb to the end, whereas 'denn' keeps normal word order.",
+        "bn": "বাক্যের শেষে ক্রিয়া ('möchte') থাকায় এটি Nebensatz। 'weil' ক্রিয়াকে বাক্যের শেষে পাঠায়, কিন্তু 'denn' পাঠায় না।"
+      }
+    },
+    {
+      "id": "pl-06",
+      "cefr": "A2",
+      "skill": "Grammatik",
+      "prompt": "Wie kommst du zur Universität? — Ich fahre meistens mit ___ Bus.",
+      "options": ["den", "der", "dem", "das"],
+      "answer": 2,
+      "explanation": {
+        "en": "The preposition 'mit' always requires Dativ. Masculine 'der Bus' becomes 'dem Bus' in Dativ.",
+        "bn": "'mit' সবসময় Dativ নেয়। পুংলিঙ্গ 'der Bus' Dativ-এ 'dem Bus' হয়ে যায়।"
+      }
+    },
+    {
+      "id": "pl-07",
+      "cefr": "A2",
+      "skill": "Grammatik",
+      "prompt": "Gestern ___ wir nach dem Unterricht zusammen ins Café gegangen.",
+      "options": ["haben", "sind", "waren", "wurden"],
+      "answer": 1,
+      "explanation": {
+        "en": "Verbs of movement from A to B like 'gehen' form the Perfekt with 'sein': 'wir sind gegangen'.",
+        "bn": "'gehen'-এর মতো স্থান পরিবর্তনকারী ক্রিয়ার Perfekt গঠনে 'sein' বসে: 'wir sind gegangen'।"
+      }
+    },
+    {
+      "id": "pl-08",
+      "cefr": "A2",
+      "skill": "Wortschatz",
+      "prompt": "Können Sie mir bitte sagen, ___ der Zug nach München abfährt?",
+      "options": ["wann", "wenn", "ob", "was"],
+      "answer": 0,
+      "explanation": {
+        "en": "In indirect questions about time, German uses 'wann' (when), not 'wenn' (if/whenever).",
+        "bn": "পরোক্ষ প্রশ্নে সময় জানতে 'wann' বসে ('wenn' অর্থ 'যদি/যখন')।"
+      }
+    },
+    {
+      "id": "pl-09",
+      "cefr": "B1",
+      "skill": "Grammatik",
+      "prompt": "___ des starken Regens musste das Fußballspiel verschoben werden.",
+      "options": ["Weil", "Obwohl", "Wegen", "Trotzdem"],
+      "answer": 2,
+      "explanation": {
+        "en": "'Wegen' is a Genitiv preposition followed by a noun phrase ('des starken Regens'). 'Weil' and 'obwohl' require a full clause with a verb.",
+        "bn": "'Wegen' একটি Genitiv preposition যা noun-এর ('des starken Regens') আগে বসে। 'Weil' বা 'obwohl'-এর পর পূর্ণ বাক্য লাগে।"
+      }
+    },
+    {
+      "id": "pl-10",
+      "cefr": "B1",
+      "skill": "Grammatik",
+      "prompt": "Das ist die Kollegin, ___ ich gestern die Bewerbungsunterlagen geschickt habe.",
+      "options": ["die", "der", "den", "deren"],
+      "answer": 1,
+      "explanation": {
+        "en": "'schicken' takes a Dativ recipient ('jemandem etwas schicken'). The feminine Dativ relative pronoun is 'der'.",
+        "bn": "'schicken' ক্রিয়ায় যাকে পাঠানো হয় তিনি Dativ হন। স্ত্রীলিঙ্গ ('die Kollegin') Dativ relative pronoun হলো 'der'।"
+      }
+    },
+    {
+      "id": "pl-11",
+      "cefr": "B1",
+      "skill": "Grammatik",
+      "prompt": "Wenn ich mehr Zeit gehabt ___, ___ ich noch mehr für die Prüfung geübt.",
+      "options": ["hätte ... hätte", "hatte ... würde", "wäre ... hätte", "hätte ... wäre"],
+      "answer": 0,
+      "explanation": {
+        "en": "Past unreal conditional (Konjunktiv II Vergangenheit) uses 'hätte/wäre + Partizip II'. Both 'haben' and 'üben' take 'haben' → 'gehabt hätte ... hätte geübt'.",
+        "bn": "অতীতের অবাস্তব শর্তে (Konjunktiv II Vergangenheit) উভয় অংশেই 'hätte + Partizip II' বসে।"
+      }
+    },
+    {
+      "id": "pl-12",
+      "cefr": "B1",
+      "skill": "Wortschatz",
+      "prompt": "Farhan bereitet sich intensiv vor, ___ er das B1-Zertifikat beim ersten Versuch besteht.",
+      "options": ["um", "damit", "sodass", "anstatt"],
+      "answer": 1,
+      "explanation": {
+        "en": "'damit' introduces a clause of purpose with a conjugated verb ('er ... besteht'). 'um ... zu' requires an infinitive without a repeated subject.",
+        "bn": "উদ্দেশ্য বোঝাতে যখন বাক্যে subject ও ক্রিয়া থাকে তখন 'damit' বসে; আর subject না থাকলে 'um ... zu' বসে।"
+      }
+    },
+    {
+      "id": "pl-13",
+      "cefr": "B2",
+      "skill": "Grammatik",
+      "prompt": "Alle Bewerber sind bereits schriftlich über den Interviewtermin informiert ___.",
+      "options": ["geworden", "worden", "wurden", "werden"],
+      "answer": 1,
+      "explanation": {
+        "en": "In Perfekt Passiv ('sind + Partizip II + worden'), the participle of 'werden' is shortened to 'worden' (not 'geworden').",
+        "bn": "Perfekt Passiv-এ ('sind + Partizip II + worden') সবসময় 'worden' বসে, 'geworden' নয়।"
+      }
+    },
+    {
+      "id": "pl-14",
+      "cefr": "B2",
+      "skill": "Grammatik",
+      "prompt": "Die Ergebnisse der Studie lassen sich nur dann vergleichen, ___ dieselbe Methode verwendet wird.",
+      "options": ["infolgedessen", "trotzdem", "sofern", "indem"],
+      "answer": 2,
+      "explanation": {
+        "en": "'sofern' means 'provided that / if' and introduces a formal conditional clause matching 'nur dann'.",
+        "bn": "'sofern' অর্থ 'যদি / এই শর্তে যে' — এটি 'nur dann'-এর সাথে আনুষ্ঠানিক শর্তমূলক বাক্য যুক্ত করে।"
+      }
+    },
+    {
+      "id": "pl-15",
+      "cefr": "B2",
+      "skill": "Wortschatz",
+      "prompt": "Nach mehreren Monaten Praxis ___ die Auszubildenden über fundierte Fachkenntnisse.",
+      "options": ["besitzen", "verfügen", "weisen", "erhalten"],
+      "answer": 1,
+      "explanation": {
+        "en": "The fixed academic/professional verb-preposition pairing is 'über etwas (Akk.) verfügen' (to possess / have at one's disposal).",
+        "bn": "পেশাগত ও একাডেমিক জার্মানে 'über + Akk.'-এর সাথে নির্দিষ্ট ক্রিয়া হলো 'verfügen' (দক্ষতা বা জ্ঞান থাকা)।"
+      }
+    },
+    {
+      "id": "pl-16",
+      "cefr": "B2",
+      "skill": "Lesen",
+      "passageTitle": "Kurzmeldung: Pflegeausbildung in Deutschland",
+      "passage": "Die generalistische Pflegeausbildung in Deutschland dauert in der Regel drei Jahre und verbindet theoretischen Unterricht an einer Pflegeschule mit praktischen Einsätzen in Krankenhäusern und Pflegeeinrichtungen. Gute Deutschkenntnisse mindestens auf B1- oder B2-Niveau gelten als zentrale Voraussetzung für den erfolgreichen Einstieg.",
+      "prompt": "Welche Aussage stimmt laut dem Text?",
+      "options": [
+        "Die Ausbildung besteht ausschließlich aus praktischer Arbeit im Krankenhaus.",
+        "Theorie und Praxis werden während der dreijährigen Ausbildung kombiniert.",
+        "Für den Beginn sind keinerlei Deutschkenntnisse erforderlich.",
+        "Die Ausbildung dauert maximal ein Jahr."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The passage explicitly states the 3-year program combines ('verbindet') theoretical schooling with practical placements.",
+        "bn": "অনুচ্ছেদে স্পষ্ট বলা আছে ৩ বছরের প্রশিক্ষণে তাত্ত্বিক ক্লাস এবং ব্যবহারিক কাজ একসাথে যুক্ত ('verbindet') থাকে।"
+      }
+    },
+    {
+      "id": "pl-17",
+      "cefr": "C1",
+      "skill": "Grammatik",
+      "prompt": "Die Frist für die Einreichung der Unterlagen war zu kurz, ___ alle Antragsteller rechtzeitig hätten reagieren können.",
+      "options": ["sodass", "als dass", "es sei denn", "indem"],
+      "answer": 1,
+      "explanation": {
+        "en": "'zu + Adjektiv, als dass + Konjunktiv II' expresses an impossible consequence ('too short for all applicants to have been able to react').",
+        "bn": "'zu + adjective, als dass + Konjunktiv II' দিয়ে 'এতটাই কম যে... সম্ভব ছিল না' বোঝানো হয়।"
+      }
+    },
+    {
+      "id": "pl-18",
+      "cefr": "C1",
+      "skill": "Grammatik",
+      "prompt": "In der Pressemitteilung hieß es, der neue Studiengang ___ ab dem kommenden Wintersemester angeboten.",
+      "options": ["wird", "werde", "wurde", "würden"],
+      "answer": 1,
+      "explanation": {
+        "en": "Formal indirect speech (indirekte Rede) in journalism and academic German uses Konjunktiv I: 'er/es werde angeboten'.",
+        "bn": "সংবাদ ও একাডেমিক পরোক্ষ উক্তিতে (indirekte Rede) Konjunktiv I বসে: 'es werde angeboten'।"
+      }
+    },
+    {
+      "id": "pl-19",
+      "cefr": "C1",
+      "skill": "Wortschatz",
+      "prompt": "Bei der Planung eines Auslandsstudiums müssen sowohl finanzielle als auch sprachliche Aspekte ___ werden.",
+      "options": ["in Betracht gezogen", "zur Sprache gebracht", "in Kauf genommen", "zum Ausdruck gekommen"],
+      "answer": 0,
+      "explanation": {
+        "en": "The C1 Funktionsverbgefüge 'etwas in Betracht ziehen' means 'to take something into consideration'.",
+        "bn": "'etwas in Betracht ziehen' একটি C1 একাডেমিক বাক্যাংশ, যার অর্থ 'বিবেচনায় নেওয়া'।"
+      }
+    },
+    {
+      "id": "pl-20",
+      "cefr": "C1",
+      "skill": "Lesen",
+      "passageTitle": "Kommentar: Mehrsprachigkeit im Beruf",
+      "passage": "Wenngleich Englisch in vielen internationalen Forschungsteams als Arbeitssprache dient, erleichtert eine fundierte Beherrschung der Landessprache nicht nur den kollegialen Austausch im Alltag, sondern eröffnet langfristig auch Führungspositionen im regionalen Umfeld.",
+      "prompt": "Was betont der Autor in diesem Abschnitt?",
+      "options": [
+        "Englisch verliert in internationalen Teams vollständig an Bedeutung.",
+        "Lokale Sprachkenntnisse fördern sowohl die tägliche Zusammenarbeit als auch langfristige Karrierechancen.",
+        "Führungspositionen sind ausschließlich für Muttersprachler reserviert.",
+        "Forschungsteams nutzen im Alltag niemals Englisch."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The text highlights that mastering the local language eases daily collegial communication AND opens long-term leadership roles.",
+        "bn": "লেখক বলছেন স্থানীয় ভাষায় দক্ষতা দৈনন্দিন সহকর্মীদের সাথে যোগাযোগ সহজ করে এবং দীর্ঘমেয়াদে নেতৃত্বের সুযোগ তৈরি করে।"
+      }
+    }
+  ]
+}

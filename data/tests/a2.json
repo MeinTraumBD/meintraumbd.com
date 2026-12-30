@@ -1,0 +1,376 @@
+{
+  "id": "a2",
+  "level": "A2",
+  "access": "free",
+  "isPlacement": false,
+  "title": {
+    "en": "A2 Elementary Mock Test (Goethe / telc A2 Style)",
+    "bn": "A2 এলিমেন্টারি মক টেস্ট (Goethe / telc A2 স্টাইল)"
+  },
+  "subtitle": {
+    "en": "Complete 25-question A2 mock exam testing daily German fluency: Reading, Grammar, Vocabulary, Listening (de-DE audio), plus Writing Practice Studio.",
+    "bn": "দৈনন্দিন জার্মান দক্ষতা যাচাইয়ের পূর্ণাঙ্গ ২৫ প্রশ্নের A2 মক টেস্ট — Lesen, Grammatik, Wortschatz, Hören ও Schreiben সহ।"
+  },
+  "durationMinutes": 30,
+  "passPercent": 60,
+  "replayLimit": 2,
+  "totalFullExamQuestions": 25,
+  "questions": [
+    {
+      "id": "a2-01",
+      "skill": "Lesen",
+      "passageTitle": "Hausmitteilung: Reparatur der Heizung",
+      "passage": "Sehr geehrte Mieterinnen und Mieter, am kommenden Mittwoch, den 14. Mai, wird zwischen 09:00 und 13:00 Uhr die Heizung im ganzen Haus überprüft. Bitte sorgen Sie dafür, dass der Techniker Zugang zu Ihrer Wohnung hat. Wenn Sie nicht zu Hause sind, können Sie den Schlüssel bei Frau Klein im Erdgeschoss abgeben. Vielen Dank für Ihr Verständnis!",
+      "prompt": "Was passiert am Mittwoch zwischen 09:00 und 13:00 Uhr?",
+      "options": [
+        "Das Wasser wird abgestellt.",
+        "Die Heizung wird kontrolliert.",
+        "Die Haustür wird neu gestrichen.",
+        "Es gibt eine Mieterversammlung."
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "'die Heizung im ganzen Haus überprüft' means the heating system is being inspected/checked.",
+        "bn": "'Heizung überprüft' অর্থ পুরো বাড়ির হিটিং সিস্টেম পরীক্ষা করা হবে।"
+      }
+    },
+    {
+      "id": "a2-02",
+      "skill": "Lesen",
+      "passageTitle": "Hausmitteilung: Reparatur der Heizung",
+      "passage": "Sehr geehrte Mieterinnen und Mieter, am kommenden Mittwoch, den 14. Mai, wird zwischen 09:00 und 13:00 Uhr die Heizung im ganzen Haus überprüft. Bitte sorgen Sie dafür, dass der Techniker Zugang zu Ihrer Wohnung hat. Wenn Sie nicht zu Hause sind, können Sie den Schlüssel bei Frau Klein im Erdgeschoss abgeben. Vielen Dank für Ihr Verständnis!",
+      "prompt": "Was soll man tun, wenn man am Mittwoch nicht zu Hause ist?",
+      "options": [
+        "Die Tür einfach offen lassen.",
+        "Einen neuen Termin im Juni machen.",
+        "Den Schlüssel bei Frau Klein im Erdgeschoss abgeben.",
+        "Die Hausverwaltung per Post informieren."
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "The notice instructs absent tenants to leave their key with Frau Klein on the ground floor ('im Erdgeschoss').",
+        "bn": "বাসায় না থাকলে নিচতলায় ('Erdgeschoss') Frau Klein-এর কাছে চাবি দিয়ে যেতে বলা হয়েছে।"
+      }
+    },
+    {
+      "id": "a2-03",
+      "skill": "Lesen",
+      "passageTitle": "Hausmitteilung: Reparatur der Heizung",
+      "passage": "Sehr geehrte Mieterinnen und Mieter, am kommenden Mittwoch, den 14. Mai, wird zwischen 09:00 und 13:00 Uhr die Heizung im ganzen Haus überprüft. Bitte sorgen Sie dafür, dass der Techniker Zugang zu Ihrer Wohnung hat. Wenn Sie nicht zu Hause sind, können Sie den Schlüssel bei Frau Klein im Erdgeschoss abgeben. Vielen Dank für Ihr Verständnis!",
+      "prompt": "Richtig oder Falsch? Der Techniker kommt erst am späten Nachmittag.",
+      "options": ["Richtig", "Falsch"],
+      "answer": 1,
+      "explanation": {
+        "en": "He comes between 09:00 and 13:00 (morning to midday), not late afternoon → Falsch.",
+        "bn": "টেকনিশিয়ান সকাল ৯টা থেকে দুপুর ১টার মধ্যে আসবেন, বিকেলে নয় — তাই উত্তর Falsch।"
+      }
+    },
+    {
+      "id": "a2-04",
+      "skill": "Lesen",
+      "passageTitle": "Sprachcafé im Kulturzentrum",
+      "passage": "Möchten Sie Ihr Deutsch in entspannter Atmosphäre verbessern? Jeden Donnerstag von 17:00 bis 19:00 Uhr treffen sich im Kulturzentrum Menschen aus vielen Ländern. Die Teilnahme ist kostenlos und man muss sich nicht vorher anmelden. Kaffee und Tee kosten jeweils nur 1,50 Euro.",
+      "prompt": "Wie viel kostet die Teilnahme am Sprachcafé?",
+      "options": ["1,50 Euro", "5,00 Euro", "Sie ist kostenlos.", "10,00 Euro pro Monat"],
+      "answer": 2,
+      "explanation": {
+        "en": "'Die Teilnahme ist kostenlos' — joining is free; only coffee and tea cost 1.50 € each.",
+        "bn": "অংশগ্রহণ সম্পূর্ণ ফ্রি ('kostenlos'); শুধু চা বা কফির জন্য ১.৫০ ইউরো দিতে হয়।"
+      }
+    },
+    {
+      "id": "a2-05",
+      "skill": "Lesen",
+      "passageTitle": "Sprachcafé im Kulturzentrum",
+      "passage": "Möchten Sie Ihr Deutsch in entspannter Atmosphäre verbessern? Jeden Donnerstag von 17:00 bis 19:00 Uhr treffen sich im Kulturzentrum Menschen aus vielen Ländern. Die Teilnahme ist kostenlos und man muss sich nicht vorher anmelden. Kaffee und Tee kosten jeweils nur 1,50 Euro.",
+      "prompt": "Muss man sich vor dem Besuch anmelden?",
+      "options": [
+        "Ja, mindestens eine Woche vorher.",
+        "Ja, per Telefon.",
+        "Nein, eine Anmeldung ist nicht nötig.",
+        "Nur für Anfänger."
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "'man muss sich nicht vorher anmelden' means no advance registration is required.",
+        "bn": "আগে থেকে রেজিস্ট্রেশন করার কোনো প্রয়োজন নেই ('nicht vorher anmelden')।"
+      }
+    },
+    {
+      "id": "a2-06",
+      "skill": "Lesen",
+      "passageTitle": "Sprachcafé im Kulturzentrum",
+      "passage": "Möchten Sie Ihr Deutsch in entspannter Atmosphäre verbessern? Jeden Donnerstag von 17:00 bis 19:00 Uhr treffen sich im Kulturzentrum Menschen aus vielen Ländern. Die Teilnahme ist kostenlos und man muss sich nicht vorher anmelden. Kaffee und Tee kosten jeweils nur 1,50 Euro.",
+      "prompt": "Wie lange dauert das Treffen jeden Donnerstag?",
+      "options": ["Eine Stunde", "Zwei Stunden", "Drei Stunden", "Den ganzen Tag"],
+      "answer": 1,
+      "explanation": {
+        "en": "From 17:00 to 19:00 is two hours ('Zwei Stunden').",
+        "bn": "১৭:০০ থেকে ১৯:০০ পর্যন্ত মোট দুই ঘণ্টা ('Zwei Stunden')।"
+      }
+    },
+    {
+      "id": "a2-07",
+      "skill": "Grammatik",
+      "prompt": "Ich stelle die Vase auf ___ Tisch. Jetzt steht sie auf ___ Tisch.",
+      "options": ["dem ... den", "den ... dem", "der ... dem", "den ... der"],
+      "answer": 1,
+      "explanation": {
+        "en": "Two-way preposition 'auf': movement/direction ('wohin? stelle') takes Akkusativ ('den Tisch'); static position ('wo? steht') takes Dativ ('dem Tisch').",
+        "bn": "Wechselpräposition 'auf'-এ নড়াচড়া বা দিক (wohin? -> stelle) হলে Akkusativ ('den Tisch'), আর স্থির অবস্থান (wo? -> steht) হলে Dativ ('dem Tisch') হয়।"
+      }
+    },
+    {
+      "id": "a2-08",
+      "skill": "Grammatik",
+      "prompt": "Ich freue ___ schon sehr auf meinen ersten Tag an der Universität.",
+      "options": ["mir", "mich", "sich", "dich"],
+      "answer": 1,
+      "explanation": {
+        "en": "'sich freuen auf' takes an Akkusativ reflexive pronoun: 'ich freue mich'.",
+        "bn": "'sich freuen auf'-এর সাথে Akkusativ reflexive pronoun বসে: 'ich freue mich'।"
+      }
+    },
+    {
+      "id": "a2-09",
+      "skill": "Grammatik",
+      "prompt": "Er bleibt heute im Bett, ___ er starke Kopfschmerzen hat.",
+      "options": ["denn", "deshalb", "weil", "aber"],
+      "answer": 2,
+      "explanation": {
+        "en": "Because the verb 'hat' sits at the end, a subordinating conjunction is needed: 'weil'.",
+        "bn": "ক্রিয়া 'hat' বাক্যের শেষে থাকায় Nebensatz-এর 'weil' সঠিক।"
+      }
+    },
+    {
+      "id": "a2-10",
+      "skill": "Grammatik",
+      "prompt": "Als Kind ___ ich jeden Sommer bei meinen Großeltern bleiben.",
+      "options": ["durfte", "darf", "gedurft", "dürfen"],
+      "answer": 0,
+      "explanation": {
+        "en": "Modal verbs in the past are normally used in Präteritum: 'ich durfte' (I was allowed to).",
+        "bn": "অতীতকালে Modal verb সাধারণত Präteritum রূপে বসে: 'ich durfte'।"
+      }
+    },
+    {
+      "id": "a2-11",
+      "skill": "Grammatik",
+      "prompt": "Der Zug ist schnell, aber das Flugzeug ist viel ___.",
+      "options": ["schnell", "schneller", "am schnellsten", "schnelle"],
+      "answer": 1,
+      "explanation": {
+        "en": "Comparing two things uses the comparative form '-er': 'viel schneller'.",
+        "bn": "দুটির মধ্যে তুলনা করতে Comparative ('-er') বসে: 'viel schneller' (অনেক বেশি দ্রুত)।"
+      }
+    },
+    {
+      "id": "a2-12",
+      "skill": "Grammatik",
+      "prompt": "Gefällt dir das neue Hemd? — Ja, ich finde ___ wirklich schick!",
+      "options": ["ihn", "sie", "es", "ihm"],
+      "answer": 2,
+      "explanation": {
+        "en": "'das Hemd' is neuter, and 'finden' takes Akkusativ → pronoun 'es'.",
+        "bn": "'das Hemd' ক্লীবলিঙ্গ এবং 'finden' Akkusativ নেয়, তাই সর্বনাম 'es' বসে।"
+      }
+    },
+    {
+      "id": "a2-13",
+      "skill": "Grammatik",
+      "prompt": "___ es stark geregnet hat, sind wir spazieren gegangen.",
+      "options": ["Weil", "Obwohl", "Dass", "Deshalb"],
+      "answer": 1,
+      "explanation": {
+        "en": "'Obwohl' (although) expresses contrast between heavy rain and still going for a walk.",
+        "bn": "বিপরীত অবস্থা বোঝাতে ('প্রবল বৃষ্টি হওয়া সত্ত্বেও') 'Obwohl' ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "id": "a2-14",
+      "skill": "Grammatik",
+      "prompt": "Ich wohne schon seit ___ Jahr in Deutschland.",
+      "options": ["ein", "einen", "einem", "einer"],
+      "answer": 2,
+      "explanation": {
+        "en": "'seit' always takes Dativ. Neuter 'das Jahr' becomes 'einem Jahr' in Dativ.",
+        "bn": "'seit' সবসময় Dativ নেয়। ক্লীবলিঙ্গ 'das Jahr' Dativ-এ 'einem Jahr' হয়।"
+      }
+    },
+    {
+      "id": "a2-15",
+      "skill": "Wortschatz",
+      "prompt": "Magst du die Suppe nicht? — ___, sie schmeckt mir sehr gut!",
+      "options": ["Ja", "Nein", "Doch", "Nicht"],
+      "answer": 2,
+      "explanation": {
+        "en": "To contradict a negative question ('nicht?'), German always uses 'Doch!' instead of 'Ja'.",
+        "bn": "না-বোধক প্রশ্নের ('nicht?') বিপরীতে হ্যাঁ বলতে জার্মান ভাষায় সবসময় 'Doch!' ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "id": "a2-16",
+      "skill": "Wortschatz",
+      "prompt": "Ich möchte ein Bankkonto ___. Welche Dokumente brauche ich dafür?",
+      "options": ["kochen", "eröffnen", "mieten", "waschen"],
+      "answer": 1,
+      "explanation": {
+        "en": "'ein Konto eröffnen' is the standard German collocation for opening a bank account.",
+        "bn": "ব্যাংক অ্যাকাউন্ট খোলা বোঝাতে 'ein Konto eröffnen' বলা হয়।"
+      }
+    },
+    {
+      "id": "a2-17",
+      "skill": "Wortschatz",
+      "prompt": "Wann haben Sie Geburtstag? — Am ___ Oktober.",
+      "options": ["drei", "dritte", "dritten", "dreien"],
+      "answer": 2,
+      "explanation": {
+        "en": "After 'am' (an dem), ordinal dates take the '-ten' ending: 'am dritten Oktober'.",
+        "bn": "'am'-এর পর তারিখের ক্রমবাচক সংখ্যায় '-ten' যুক্ত হয়: 'am dritten Oktober'।"
+      }
+    },
+    {
+      "id": "a2-18",
+      "skill": "Wortschatz",
+      "prompt": "Wir haben den Bus verpasst. Jetzt müssen wir ___ den nächsten warten.",
+      "options": ["für", "auf", "an", "über"],
+      "answer": 1,
+      "explanation": {
+        "en": "'warten auf + Akkusativ' means 'to wait for'.",
+        "bn": "'কারো বা কিছুর জন্য অপেক্ষা করা' অর্থে সবসময় 'warten auf' বসে।"
+      }
+    },
+    {
+      "id": "a2-19",
+      "skill": "Wortschatz",
+      "prompt": "Mein Kollege hat seine Prüfung bestanden! — Was sage ich ihm?",
+      "options": [
+        "Gute Besserung!",
+        "Herzlichen Glückwunsch!",
+        "Guten Appetit!",
+        "Schade!"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "'Herzlichen Glückwunsch!' means 'Congratulations!' ('Gute Besserung' is for someone who is sick).",
+        "bn": "অভিনন্দন জানাতে 'Herzlichen Glückwunsch!' বলা হয় ('Gute Besserung' অসুস্থ ব্যক্তিকে বলা হয়)।"
+      }
+    },
+    {
+      "id": "a2-20",
+      "skill": "Wortschatz",
+      "prompt": "Könnten Sie mich bitte mit Frau Becker ___? — Einen Moment, bitte.",
+      "options": ["verbinden", "verkaufen", "vergessen", "verlieren"],
+      "answer": 0,
+      "explanation": {
+        "en": "On the telephone, 'jemanden mit ... verbinden' means 'to put someone through / transfer a call'.",
+        "bn": "ফোনে কারো সাথে সংযোগ করে দেওয়া বোঝাতে 'verbinden' ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "id": "a2-21",
+      "skill": "Hören",
+      "audioText": "Liebe Fahrgäste, wegen Bauarbeiten hat der ICE nach Köln heute etwa zwanzig Minuten Verspätung. Reisende mit Anschlusszug in Düsseldorf wenden sich bitte an unser Personal im Zug.",
+      "prompt": "Warum hat der ICE nach Köln Verspätung?",
+      "options": [
+        "Wegen starkem Schnee",
+        "Wegen Bauarbeiten",
+        "Wegen einer technischen Panne",
+        "Wegen eines Streiks"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The announcement explains: 'wegen Bauarbeiten' (due to construction work).",
+        "bn": "অডিওতে বলা হয়েছে নির্মাণকাজের ('Bauarbeiten') কারণে ট্রেনটি ২০ মিনিট দেরি করছে।"
+      }
+    },
+    {
+      "id": "a2-22",
+      "skill": "Hören",
+      "audioText": "Guten Tag, Hotel Sonnenschein. Ja, das Frühstück gibt es täglich von sieben bis zehn Uhr im ersten Stock. Der Check-out ist bis elf Uhr möglich. Wenn Sie Ihr Gepäck länger hier lassen möchten, ist das an der Rezeption kostenlos.",
+      "prompt": "Bis wann können die Gäste auschecken?",
+      "options": ["Bis 09:00 Uhr", "Bis 10:00 Uhr", "Bis 11:00 Uhr", "Bis 12:00 Uhr"],
+      "answer": 2,
+      "explanation": {
+        "en": "Breakfast ends at 10:00, and check-out is possible until 11:00 ('bis elf Uhr').",
+        "bn": "সকালের নাশতা ১০টা পর্যন্ত, আর চেক-আউট করা যাবে ১১টা ('elf Uhr') পর্যন্ত।"
+      }
+    },
+    {
+      "id": "a2-23",
+      "skill": "Hören",
+      "audioText": "Hi Tanvir, hier ist Sophie. Ich habe gerade die Wettervorhersage gehört: Am Samstag soll es den ganzen Tag regnen. Wollen wir statt der Radtour lieber ins Museum gehen und danach etwas essen? Ruf mich bitte kurz an!",
+      "prompt": "Was schlägt Sophie für Samstag vor?",
+      "options": [
+        "Eine lange Radtour machen",
+        "Ins Museum gehen und danach essen",
+        "Im Park grillen",
+        "Zu Hause für die Prüfung lernen"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "Because of rain on Saturday, Sophie suggests going to a museum and eating afterward instead of cycling.",
+        "bn": "শনিবার বৃষ্টির পূর্বাভাস থাকায় সোফি সাইকেল ট্যুরের বদলে মিউজিয়ামে যাওয়া ও পরে খাওয়ার প্রস্তাব দিয়েছে।"
+      }
+    },
+    {
+      "id": "a2-24",
+      "skill": "Hören",
+      "audioText": "Hier ist das Büro von Firma NordTech. Frau Akter, vielen Dank für Ihre Bewerbung. Wir möchten Sie gern am Dienstag um fünfzehn Uhr zu einem kurzen Online-Gespräch einladen. Den Link senden wir Ihnen morgen per E-Mail.",
+      "prompt": "Wie findet das Gespräch am Dienstag statt?",
+      "options": [
+        "Persönlich im Büro",
+        "Online (mit E-Mail-Link)",
+        "Nur per Post",
+        "Am Telefon ohne Termin"
+      ],
+      "answer": 1,
+      "explanation": {
+        "en": "The company invites Frau Akter to a short online interview ('Online-Gespräch') and will email the link.",
+        "bn": "কোম্পানিটি মঙ্গলবার ১৫:০০ টায় অনলাইন ইন্টারভিউয়ের ('Online-Gespräch') আমন্ত্রণ জানিয়েছে।"
+      }
+    },
+    {
+      "id": "a2-25",
+      "skill": "Hören",
+      "audioText": "Und nun das Wetter für morgen: Im Norden bleibt es bewölkt bei zwölf Grad. Im Süden scheint dagegen die Sonne und die Temperaturen steigen auf zwanzig Grad. Abends wird es überall kühl.",
+      "prompt": "Wie wird das Wetter morgen im Süden?",
+      "options": [
+        "Bewölkt und 12 Grad",
+        "Regnerisch und windig",
+        "Sonnig und bis zu 20 Grad",
+        "Schnee und 0 Grad"
+      ],
+      "answer": 2,
+      "explanation": {
+        "en": "In the south ('Im Süden') the sun shines and temperatures rise to 20 degrees ('zwanzig Grad').",
+        "bn": "দক্ষিণাঞ্চলে ('Im Süden') রোদ থাকবে এবং তাপমাত্রা ২০ ডিগ্রি পর্যন্ত উঠবে।"
+      }
+    }
+  ],
+  "writing": {
+    "title": {
+      "en": "A2 Writing Task — Semi-Formal Message (Goethe / telc A2 Style)",
+      "bn": "A2 রাইটিং প্র্যাকটিস — সেমি-ফর্মাল মেসেজ (Goethe / telc A2 স্টাইল)"
+    },
+    "prompt": {
+      "en": "Your friend Jonas invited you to his birthday dinner on Saturday evening, but you cannot come. Write a message (40–60 words) to Jonas: (1) Thank him for the invitation, (2) Explain why you cannot come (using 'weil'), (3) Suggest meeting another day next week.",
+      "bn": "আপনার বন্ধু Jonas শনিবার সন্ধ্যায় জন্মদিনের ডিনারে আমন্ত্রণ জানিয়েছে, কিন্তু আপনি যেতে পারবেন না। ৪০–৬০ শব্দের একটি মেসেজ লিখুন: (১) আমন্ত্রণের জন্য ধন্যবাদ দিন, (২) 'weil' ব্যবহার করে না যাওয়ার কারণ বলুন, (৩) পরের সপ্তাহে অন্য একদিন দেখা করার প্রস্তাব দিন।"
+    },
+    "targetMinWords": 40,
+    "targetMaxWords": 65,
+    "rubric": [
+      { "en": "Used a friendly informal greeting (e.g., Lieber Jonas, / Hallo Jonas,)", "bn": "বন্ধুসুলভ সম্বোধন ব্যবহার করেছি (Lieber Jonas,)" },
+      { "en": "Point 1: Thanked Jonas clearly for the invitation", "bn": "পয়েন্ট ১: আমন্ত্রণের জন্য ধন্যবাদ জানিয়েছি" },
+      { "en": "Point 2: Gave a clear reason with correct 'weil' verb-at-end word order", "bn": "পয়েন্ট ২: 'weil' ব্যবহার করে ক্রিয়া শেষে রেখে কারণ জানিয়েছি" },
+      { "en": "Point 3: Proposed a specific alternative day/activity next week", "bn": "পয়েন্ট ৩: পরের সপ্তাহে নির্দিষ্ট দিন/সময়ে দেখা করার প্রস্তাব দিয়েছি" },
+      { "en": "Closed warmly (Liebe Grüße) within 40–65 words", "bn": "শেষে 'Liebe Grüße' লিখেছি এবং ৪০–৬৫ শব্দের মধ্যে রেখেছি" }
+    ],
+    "modelAnswer": "Lieber Jonas,\n\nvielen Dank für deine nette Einladung zu deiner Geburtstagsfeier! Ich würde wirklich gern kommen, aber am Samstag habe ich leider keine Zeit, weil ich eine wichtige Deutschprüfung habe. Können wir uns vielleicht nächsten Dienstag nach dem Kurs im Café treffen? Ich bringe dir dann dein Geschenk mit!\n\nLiebe Grüße\nFarhan",
+    "modelNote": {
+      "en": "53 words • Natural A2 phrasing with Konjunktiv II ('würde gern'), accurate 'weil' word order, and polite alternative proposal.",
+      "bn": "৫৩ শব্দ • স্বাভাবিক A2 বাক্যগঠন, সঠিক 'weil' ক্রম এবং চমৎকার বিকল্প প্রস্তাব।"
+    }
+  }
+}
