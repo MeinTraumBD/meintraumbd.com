@@ -54,23 +54,92 @@
         </div>
       </div>
 
-      <!-- Live Admin Login Form -->
-      <form id="adm-login-form" style="display:none;">
-        <div class="adm-field" style="margin-bottom:12px;">
-          <label for="adm-email">Admin Email</label>
-          <input type="email" id="adm-email" class="adm-input" placeholder="meintraumbd@gmail.com" autocomplete="email" required />
+      <!-- Live Admin Auth Wrapper -->
+      <div id="adm-auth-box" style="display:none;">
+        <div class="adm-auth-tabs" role="tablist">
+          <button type="button" class="adm-auth-tab is-active" data-gate-tab="signin" role="tab">Sign In</button>
+          <button type="button" class="adm-auth-tab" data-gate-tab="setup" role="tab">First-Time Setup</button>
         </div>
-        <div class="adm-field" style="margin-bottom:16px;">
-          <label for="adm-password">Password</label>
-          <input type="password" id="adm-password" class="adm-input" placeholder="Enter admin password" autocomplete="current-password" required />
-        </div>
-        <button type="submit" class="adm-btn adm-btn-burgundy" style="width:100%;margin-bottom:10px;" id="adm-login-submit">
-          Sign In to Admin Dashboard →
-        </button>
-        <p style="font-size:0.78rem;color:var(--mt-muted);text-align:center;">
-          First time activating <code>meintraumbd@gmail.com</code>? Use <strong>Activate Account</strong> inside the main site Login modal, then sign in here.
-        </p>
-      </form>
+
+        <!-- Pane 1: Sign In -->
+        <form id="adm-login-form" class="adm-gate-pane is-active" data-gate-pane="signin">
+          <div class="adm-field" style="margin-bottom:12px;">
+            <label for="adm-email">Admin Email</label>
+            <input type="email" id="adm-email" class="adm-input" value="meintraumbd@gmail.com" placeholder="meintraumbd@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="adm-field" style="margin-bottom:10px;">
+            <label for="adm-password">Password</label>
+            <input type="password" id="adm-password" class="adm-input" placeholder="Enter admin password" autocomplete="current-password" required />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <button type="button" class="adm-text-link" data-gate-tab="reset">Forgot / Reset Password?</button>
+            <button type="button" class="adm-text-link" data-gate-tab="setup">First time? Create Password →</button>
+          </div>
+          <button type="submit" class="adm-btn adm-btn-burgundy" style="width:100%;" id="adm-login-submit">
+            Sign In to Admin Dashboard →
+          </button>
+        </form>
+
+        <!-- Pane 2: First-Time Admin Setup (Create Password directly here) -->
+        <form id="adm-setup-form" class="adm-gate-pane" data-gate-pane="setup">
+          <p style="font-size:0.83rem;color:var(--mt-muted);margin-bottom:12px;">
+            Create your <strong>meintraumbd@gmail.com</strong> Admin password right here. Our database trigger automatically grants Admin access to this email.
+          </p>
+          <div class="adm-field" style="margin-bottom:12px;">
+            <label for="adm-reg-email">Admin Email</label>
+            <input type="email" id="adm-reg-email" class="adm-input" value="meintraumbd@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="adm-field" style="margin-bottom:12px;">
+            <label for="adm-reg-pass">Choose New Password (min. 6 characters)</label>
+            <input type="password" id="adm-reg-pass" class="adm-input" placeholder="e.g., MeinTraum@2026" minlength="6" autocomplete="new-password" required />
+          </div>
+          <div class="adm-field" style="margin-bottom:16px;">
+            <label for="adm-reg-pass2">Confirm New Password</label>
+            <input type="password" id="adm-reg-pass2" class="adm-input" placeholder="Re-enter your password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="adm-btn adm-btn-gold" style="width:100%;margin-bottom:10px;" id="adm-setup-submit">
+            Create Admin Account &amp; Enter →
+          </button>
+          <div style="text-align:center;">
+            <button type="button" class="adm-text-link" data-gate-tab="signin">Already set a password? Sign In</button>
+          </div>
+        </form>
+
+        <!-- Pane 3: Forgot / Reset Password -->
+        <form id="adm-reset-form" class="adm-gate-pane" data-gate-pane="reset">
+          <p style="font-size:0.83rem;color:var(--mt-muted);margin-bottom:12px;">
+            Send a password reset link to your Admin email. Click the link in Gmail to choose a new password directly on this page.
+          </p>
+          <div class="adm-field" style="margin-bottom:14px;">
+            <label for="adm-reset-email">Admin Email</label>
+            <input type="email" id="adm-reset-email" class="adm-input" value="meintraumbd@gmail.com" autocomplete="email" required />
+          </div>
+          <button type="submit" class="adm-btn adm-btn-burgundy" style="width:100%;margin-bottom:10px;" id="adm-reset-submit">
+            Send Password Reset Email →
+          </button>
+          <div style="text-align:center;">
+            <button type="button" class="adm-text-link" data-gate-tab="signin">← Back to Sign In</button>
+          </div>
+        </form>
+
+        <!-- Pane 4: Set New Password (Recovery Link Callback) -->
+        <form id="adm-newpass-form" class="adm-gate-pane" data-gate-pane="newpass">
+          <p style="font-size:0.83rem;color:var(--mt-muted);margin-bottom:12px;">
+            Enter your new Admin password below to finish resetting your account.
+          </p>
+          <div class="adm-field" style="margin-bottom:12px;">
+            <label for="adm-new-pass">New Password (min. 6 characters)</label>
+            <input type="password" id="adm-new-pass" class="adm-input" placeholder="Enter new password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <div class="adm-field" style="margin-bottom:16px;">
+            <label for="adm-new-pass2">Confirm New Password</label>
+            <input type="password" id="adm-new-pass2" class="adm-input" placeholder="Re-enter new password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="adm-btn adm-btn-gold" style="width:100%;" id="adm-newpass-submit">
+            Save New Password &amp; Enter →
+          </button>
+        </form>
+      </div>
     </div>
   </main>
 

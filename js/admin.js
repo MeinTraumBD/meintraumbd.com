@@ -801,13 +801,32 @@
     });
   }
 
+  /* ---------- Gate Auth Tabs ---------- */
+  function switchGateTab(mode) {
+    const valid = ['signin', 'setup', 'reset', 'newpass'];
+    const target = valid.includes(mode) ? mode : 'signin';
+    document.querySelectorAll('[data-gate-tab]').forEach((btn) => {
+      if (btn.classList.contains('adm-auth-tab')) {
+        btn.classList.toggle('is-active', btn.dataset.gateTab === target);
+      }
+    });
+    document.querySelectorAll('[data-gate-pane]').forEach((pane) => {
+      pane.classList.toggle('is-active', pane.dataset.gatePane === target);
+    });
+    setGateAlert('', '');
+  }
+
   /* ---------- Bootstrap & Admin Auth Guard ---------- */
   async function init() {
     const sb = window.MT_SUPABASE;
     const gateView = document.getElementById('admin-gate-view');
     const appShell = document.getElementById('admin-app-shell');
     const setupBox = document.getElementById('adm-setup-box');
+    const authBox = document.getElementById('adm-auth-box');
     const loginForm = document.getElementById('adm-login-form');
+    const setupForm = document.getElementById('adm-setup-form');
+    const resetForm = document.getElementById('adm-reset-form');
+    const newpassForm = document.getElementById('adm-newpass-form');
     const signoutBtn = document.getElementById('adm-signout-btn');
 
     if (!sb || !sb.isConfigured()) {
@@ -815,12 +834,20 @@
       document.getElementById('adm-gate-sub').textContent =
         'Your Admin Dashboard is ready — connect your free Supabase project to activate live login.';
       setupBox.style.display = 'block';
-      loginForm.style.display = 'none';
+      authBox.style.display = 'none';
       return;
     }
 
-    loginForm.style.display = 'block';
+    authBox.style.display = 'block';
     bindDashboardEvents();
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-gate-tab]');
+      if (tabBtn) {
+        e.preventDefault();
+        switchGateTab(tabBtn.dataset.gateTab);
+      }
+    });
 
     const checkSession = async () => {
       const res = await sb.getSessionWithProfile();
@@ -831,21 +858,47 @@
         await loadAllData();
         return true;
       }
-      if (res.user && (!res.profile || res.profile.role !== 'admin')) {
-        setGateAlert(
-          'Signed in as ' +
-            (res.user.email || 'student') +
-            ', which does not have Admin permissions. Sign in with meintraumbd@gmail.com.',
-          'error'
-        );
+      if (res.user) {
         signoutBtn.style.display = 'inline-flex';
+        if (res.error) {
+          setGateAlert(
+            'Signed in, but could not read profiles table (' +
+              (res.error.message || 'Data API disabled') +
+              '). Make sure Enable Data API is ON for the public schema in Supabase.',
+            'error'
+          );
+        } else if (!res.profile) {
+          setGateAlert(
+            'Signed in as ' +
+              (res.user.email || '') +
+              ', but no profile row was found. Re-run supabase/schema.sql or insert your admin profile in Supabase SQL Editor.',
+            'error'
+          );
+        } else if (res.profile.role !== 'admin') {
+          setGateAlert(
+            'Signed in as ' +
+              (res.user.email || 'student') +
+              ', which does not have Admin permissions. Sign in with meintraumbd@gmail.com.',
+            'error'
+          );
+        }
       }
       return false;
     };
 
+    client().auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        gateView.style.display = 'block';
+        appShell.style.display = 'none';
+        switchGateTab('newpass');
+        setGateAlert('Verified! Choose your new Admin password below.', 'info');
+      }
+    });
+
     await checkSession();
 
-    loginForm.addEventListener('submit', async (e) => {
+    // 1. Sign In
+    loginForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('adm-email').value.trim().toLowerCase();
       const password = document.getElementById('adm-password').value;
@@ -862,9 +915,120 @@
           btn.textContent = 'Sign In to Admin Dashboard →';
         }
       } catch (err) {
-        setGateAlert(err.message || 'Invalid credentials.', 'error');
+        setGateAlert(
+          (err.message || 'Invalid credentials.') +
+            ' — If this is your first time, click "First-Time Setup" above to create your password.',
+          'error'
+        );
         btn.disabled = false;
         btn.textContent = 'Sign In to Admin Dashboard →';
+      }
+    });
+
+    // 2. First-Time Admin Setup (Create Password)
+    setupForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adm-reg-email').value.trim().toLowerCase();
+      const pass1 = document.getElementById('adm-reg-pass').value;
+      const pass2 = document.getElementById('adm-reg-pass2').value;
+      const btn = document.getElementById('adm-setup-submit');
+
+      if (pass1.length < 6) {
+        setGateAlert('Password must be at least 6 characters long.', 'error');
+        return;
+      }
+      if (pass1 !== pass2) {
+        setGateAlert('Passwords do not match. Please type the same password twice.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Admin Account...';
+      setGateAlert('', '');
+      try {
+        const { data, error } = await client().auth.signUp({
+          email,
+          password: pass1,
+          options: {
+            emailRedirectTo: window.location.origin + '/admin.html',
+            data: { full_name: 'MEIN TRAUM Admin', phone: '+880 1990-949332', requested_level: 'C1' }
+          }
+        });
+        if (error) throw error;
+        if (data && data.session) {
+          const ok = await checkSession();
+          if (!ok) {
+            btn.disabled = false;
+            btn.textContent = 'Create Admin Account & Enter →';
+          }
+        } else {
+          setGateAlert(
+            'Account created! Check your Gmail inbox for the confirmation link (or turn OFF "Confirm email" in Supabase Authentication → Providers, then click Sign In).',
+            'success'
+          );
+          btn.disabled = false;
+          btn.textContent = 'Create Admin Account & Enter →';
+        }
+      } catch (err) {
+        const msg = err.message || 'Could not create account.';
+        setGateAlert(
+          msg.toLowerCase().includes('already')
+            ? 'This email already has an account! Use "Forgot / Reset Password?" on the Sign In tab to set a new password.'
+            : msg,
+          'error'
+        );
+        btn.disabled = false;
+        btn.textContent = 'Create Admin Account & Enter →';
+      }
+    });
+
+    // 3. Forgot / Reset Password
+    resetForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adm-reset-email').value.trim().toLowerCase();
+      const btn = document.getElementById('adm-reset-submit');
+      btn.disabled = true;
+      btn.textContent = 'Sending Reset Email...';
+      setGateAlert('', '');
+      try {
+        const { error } = await client().auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + '/admin.html'
+        });
+        if (error) throw error;
+        setGateAlert('Password reset link sent to ' + email + '! Open Gmail and click the link to set your new password.', 'success');
+      } catch (err) {
+        setGateAlert(err.message || 'Could not send reset email.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Password Reset Email →';
+      }
+    });
+
+    // 4. Set New Password (Recovery Callback)
+    newpassForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('adm-new-pass').value;
+      const p2 = document.getElementById('adm-new-pass2').value;
+      const btn = document.getElementById('adm-newpass-submit');
+      if (p1.length < 6) {
+        setGateAlert('New password must be at least 6 characters.', 'error');
+        return;
+      }
+      if (p1 !== p2) {
+        setGateAlert('Passwords do not match.', 'error');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Saving Password...';
+      try {
+        const { error } = await client().auth.updateUser({ password: p1 });
+        if (error) throw error;
+        setGateAlert('Password updated! Entering Admin Dashboard...', 'success');
+        await checkSession();
+      } catch (err) {
+        setGateAlert(err.message || 'Could not update password.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Save New Password & Enter →';
       }
     });
   }
