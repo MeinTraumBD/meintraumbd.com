@@ -168,6 +168,50 @@
   let reviewFilter = 'all';
   let lastResult = null;
   let activeWritingId = 'a1';
+  let authUser = null;
+  let authProfile = null;
+
+  function isActiveStudent() {
+    return Boolean(authUser && authProfile && authProfile.status === 'active');
+  }
+
+  async function initSupabaseStudentState() {
+    if (!window.MT_SUPABASE || !window.MT_SUPABASE.isConfigured()) return;
+    try {
+      const res = await window.MT_SUPABASE.getSessionWithProfile();
+      authUser = res.user;
+      authProfile = res.profile;
+      const badge = document.getElementById('tests-student-badge');
+      if (badge && isActiveStudent()) {
+        const first = (authProfile.full_name || authProfile.email || 'Student').trim().split(/\s+/)[0];
+        badge.textContent = '✓ ' + first + ' • Portal';
+        badge.style.color = '#E8CF7A';
+        badge.style.fontWeight = '700';
+      }
+      if (isActiveStudent()) {
+        // Clear cached preview banks so active students can fetch unlocked banks if seeded
+        ['b1', 'b2', 'c1'].forEach((lv) => delete testCache[lv]);
+      }
+    } catch (_) {}
+  }
+
+  async function syncAttemptToCloud(payload) {
+    if (!isActiveStudent() || !window.MT_SUPABASE) return;
+    const client = window.MT_SUPABASE.getClient();
+    if (!client) return;
+    try {
+      await client.from('mock_test_attempts').insert({
+        student_id: authUser.id,
+        test_id: payload.testId,
+        mode: payload.mode,
+        score: payload.score,
+        total: payload.total,
+        percent: payload.percent,
+        estimated_level: payload.estimatedLevel || '',
+        section_scores: payload.sectionScores || {}
+      });
+    } catch (_) {}
+  }
 
   /* ---------- Utilities ---------- */
   function escapeHtml(str) {
@@ -203,6 +247,24 @@
 
   async function loadTestBank(testId) {
     if (testCache[testId]) return testCache[testId];
+    // For active enrolled students, check if a full unlocked B1–C1 bank exists in Supabase
+    if (isActiveStudent() && ['b1', 'b2', 'c1'].includes(testId) && window.MT_SUPABASE) {
+      try {
+        const client = window.MT_SUPABASE.getClient();
+        if (client) {
+          const { data } = await client
+            .from('gated_mock_banks')
+            .select('bank_json')
+            .eq('level', testId)
+            .maybeSingle();
+          if (data && data.bank_json && Array.isArray(data.bank_json.questions)) {
+            const unlocked = Object.assign({}, data.bank_json, { access: 'unlocked_student' });
+            testCache[testId] = unlocked;
+            return unlocked;
+          }
+        }
+      } catch (_) {}
+    }
     const res = await fetch('data/tests/' + testId + '.json');
     if (!res.ok) throw new Error('Could not load test bank: ' + testId);
     const data = await res.json();
@@ -719,6 +781,16 @@
       date: today
     });
 
+    syncAttemptToCloud({
+      testId: activeTest.id,
+      mode: activeMode,
+      score,
+      total,
+      percent,
+      estimatedLevel: placement ? placement.recommendation.est : gradeObj.de,
+      sectionScores: placement ? placement.breakdown : skills
+    });
+
     renderHistoryAndBests();
     renderResultsView(result);
     showView('results');
@@ -729,7 +801,7 @@
     const container = document.getElementById('results-container');
     if (!container) return;
 
-    const isGated = res.test.access === 'gated_preview';
+    const isGated = res.test.access === 'gated_preview' && !isActiveStudent();
     const radius = 64;
     const circ = 2 * Math.PI * radius;
     const dashOffset = circ - (res.percent / 100) * circ;
@@ -1162,7 +1234,7 @@
   });
 
   /* ---------- Boot ---------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
@@ -1174,6 +1246,7 @@
     } catch (_) {}
 
     applyLanguage(savedLang);
+    await initSupabaseStudentState();
 
     // Support URL params like tests.html?level=a1&mode=exam or tests.html?writing=b1
     const params = new URLSearchParams(window.location.search);

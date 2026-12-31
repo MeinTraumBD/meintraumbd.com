@@ -727,6 +727,10 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               <span>Announcements</span>
             </button>
+            <a href="tests.html" class="portal-nav-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Mock Tests (A1–C1)</span>
+            </a>
           </nav>
         </div>
 
@@ -742,22 +746,28 @@
       <div class="portal-main">
         <div class="portal-topbar">
           <div class="portal-greeting">
-            <div class="student-avatar" aria-hidden="true">RA</div>
+            <div class="student-avatar" id="portal-student-avatar" aria-hidden="true">RA</div>
             <div>
-              <h2>Assalamu Alaikum, Rahim</h2>
-              <p>Welcome to Mein Traum Student Portal</p>
+              <h2 id="portal-greeting-title">Assalamu Alaikum, Rahim</h2>
+              <p id="portal-greeting-sub">Welcome to Mein Traum Student Portal</p>
             </div>
           </div>
           <div class="portal-top-right">
-            <span class="demo-badge">UI Preview • Sample Data</span>
+            <span class="demo-badge" id="portal-mode-badge">UI Preview • Sample Data</span>
+            <a href="admin.html" class="btn btn-gold btn-sm" id="portal-admin-link" style="display:none;">Admin Panel →</a>
             <button type="button" class="btn btn-outline-burgundy btn-sm" data-go-view="home">Back to Website</button>
+            <button type="button" class="btn btn-outline-burgundy btn-sm" id="portal-signout-btn" data-portal-signout style="display:none;">Sign Out</button>
             <div class="profile-pill">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Rahim</span>
+              <span id="portal-profile-name">Rahim</span>
             </div>
           </div>
         </div>
 
+        <!-- Pending / Suspended Account Gate (Rendered by js/portal-auth.js when applicable) -->
+        <div id="portal-status-gate" style="display:none;"></div>
+
+        <div id="portal-active-content">
         <!-- PORTAL SUBVIEW: DASHBOARD -->
         <div class="portal-subview is-active" data-portal-panel="dashboard">
           <div class="portal-hero-row">
@@ -766,15 +776,15 @@
                 <div class="active-course-label">My Active Course</div>
                 <div class="active-course-name">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8CF7A" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                  <span>A2 (Elementary)</span>
+                  <span id="portal-active-course-name">A2 (Elementary)</span>
                 </div>
               </div>
               <div class="progress-wrap">
                 <div class="progress-meta">
-                  <span>Course Progress (Sample)</span>
-                  <strong style="color:var(--mt-gold-light);">65%</strong>
+                  <span id="portal-progress-label">Course Progress (Sample)</span>
+                  <strong id="portal-progress-pct" style="color:var(--mt-gold-light);">65%</strong>
                 </div>
-                <div class="progress-track"><div class="progress-fill"></div></div>
+                <div class="progress-track"><div class="progress-fill" id="portal-progress-fill"></div></div>
               </div>
             </div>
 
@@ -784,20 +794,22 @@
                 <ul class="next-class-meta">
                   <li>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A0E23" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-                    <span>Thu (Placeholder Schedule)</span>
+                    <span id="portal-next-day">Thu (Placeholder Schedule)</span>
                   </li>
                   <li>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A0E23" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>07:30 PM Asia/Dhaka (Sample)</span>
+                    <span id="portal-next-time">07:30 PM Asia/Dhaka (Sample)</span>
                   </li>
                 </ul>
-                <button type="button" class="btn btn-gold btn-sm" data-portal-tab="routine">
-                  Join Class →
-                </button>
+                <div id="portal-next-join-wrap">
+                  <button type="button" class="btn btn-gold btn-sm" data-portal-tab="routine">
+                    Join Class →
+                  </button>
+                </div>
               </div>
               <div class="classroom-preview-box">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
-                <span>Gated Live Session</span>
+                <span id="portal-classroom-hint">Gated Live Session</span>
               </div>
             </div>
           </div>
@@ -823,7 +835,7 @@
             </button>
             <button type="button" class="qa-tile" data-portal-tab="quiz">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              <span>Daily Quiz</span>
+              <span>Daily Quiz &amp; Mocks</span>
             </button>
             <button type="button" class="qa-tile" data-portal-tab="assessment">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
@@ -862,22 +874,24 @@
         <div class="portal-subview" data-portal-panel="courses">
           <div class="portal-card">
             <h3 class="portal-block-title">Enrolled Courses (Server-Isolated Per Student)</h3>
-            <div class="resource-row">
-              <div>
-                <h4>A2 — Elementary (Active Enrollment)</h4>
-                <p>Instructor: Herr Ikbal Saki • Module 3 in progress • Sample progress: 65%</p>
+            <div id="portal-courses-list">
+              <div class="resource-row">
+                <div>
+                  <h4>A2 — Elementary (Active Enrollment)</h4>
+                  <p>Instructor: Herr Ikbal Saki • Module 3 in progress • Sample progress: 65%</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" data-portal-tab="recordings">Open Materials</button>
               </div>
-              <button type="button" class="btn btn-gold btn-sm" data-portal-tab="recordings">Open Materials</button>
-            </div>
-            <div class="resource-row">
-              <div>
-                <h4>A1 — Beginner (Completed Archive)</h4>
-                <p>5 Modules completed • Recordings &amp; PDF Revision Notes retained</p>
+              <div class="resource-row">
+                <div>
+                  <h4>A1 — Beginner (Completed Archive)</h4>
+                  <p>5 Modules completed • Recordings &amp; PDF Revision Notes retained</p>
+                </div>
+                <button type="button" class="btn btn-outline-burgundy btn-sm" data-portal-tab="notes">View Archive</button>
               </div>
-              <button type="button" class="btn btn-outline-burgundy btn-sm" data-portal-tab="notes">View Archive</button>
             </div>
             <p style="font-size:0.8rem;color:var(--mt-muted);margin-top:12px;">
-              Security Note: Unenrolled levels (B1, B2) remain strictly locked server-side until official Admin enrollment verification.
+              Security Note: Unenrolled levels remain strictly locked server-side via PostgreSQL Row-Level Security until official Admin enrollment verification.
             </p>
           </div>
         </div>
@@ -885,7 +899,7 @@
         <!-- PORTAL SUBVIEW: CLASS ROUTINE -->
         <div class="portal-subview" data-portal-panel="routine">
           <div class="portal-card">
-            <h3 class="portal-block-title">Class Routine — Asia/Dhaka (GMT+6) • Sample Schedule</h3>
+            <h3 class="portal-block-title">Class Routine — Asia/Dhaka (GMT+6)</h3>
             <div style="overflow-x:auto;">
               <table class="data-table">
                 <thead>
@@ -896,7 +910,7 @@
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="portal-routine-tbody">
                   <tr>
                     <td>Sunday (Sample)</td>
                     <td>07:30 PM – 09:00 PM</td>
@@ -924,20 +938,22 @@
         <!-- PORTAL SUBVIEW: RECORDED CLASSES -->
         <div class="portal-subview" data-portal-panel="recordings">
           <div class="portal-card">
-            <h3 class="portal-block-title">Recorded Classes (Domain-Locked Portal Playback)</h3>
-            <div class="resource-row">
-              <div>
-                <h4>A2 Lektion 6 — Subordinate Clauses (weil / dass)</h4>
-                <p>Duration: 84 min (Sample) • Authenticated Student Stream Only</p>
+            <h3 class="portal-block-title">Recorded Classes (Enrolled Batch Access)</h3>
+            <div id="portal-recordings-list">
+              <div class="resource-row">
+                <div>
+                  <h4>A2 Lektion 6 — Subordinate Clauses (weil / dass)</h4>
+                  <p>Duration: 84 min (Sample) • Authenticated Student Stream Only</p>
+                </div>
+                <button type="button" class="btn btn-burgundy btn-sm" data-preview-notice="UI Preview: Class recordings stream privately inside the authenticated portal for enrolled students.">Watch Recording</button>
               </div>
-              <button type="button" class="btn btn-burgundy btn-sm" data-preview-notice="UI Preview: Class recordings stream privately inside the authenticated portal for enrolled students.">Watch Recording</button>
-            </div>
-            <div class="resource-row">
-              <div>
-                <h4>A2 Lektion 5 — Dative Prepositions &amp; Dialogue Practice</h4>
-                <p>Duration: 78 min (Sample) • Authenticated Student Stream Only</p>
+              <div class="resource-row">
+                <div>
+                  <h4>A2 Lektion 5 — Dative Prepositions &amp; Dialogue Practice</h4>
+                  <p>Duration: 78 min (Sample) • Authenticated Student Stream Only</p>
+                </div>
+                <button type="button" class="btn btn-burgundy btn-sm" data-preview-notice="UI Preview: Class recordings stream privately inside the authenticated portal for enrolled students.">Watch Recording</button>
               </div>
-              <button type="button" class="btn btn-burgundy btn-sm" data-preview-notice="UI Preview: Class recordings stream privately inside the authenticated portal for enrolled students.">Watch Recording</button>
             </div>
           </div>
         </div>
@@ -946,25 +962,36 @@
         <div class="portal-subview" data-portal-panel="notes">
           <div class="portal-card">
             <h3 class="portal-block-title">PDF Study Notes (Protected Private Vault)</h3>
-            <div class="resource-row">
-              <div>
-                <h4>A2 Module 2 — Nebensätze &amp; Word Order Handout.pdf</h4>
-                <p>Protected non-public endpoint • Accessible only to enrolled A2 students</p>
+            <div id="portal-pdfs-list">
+              <div class="resource-row">
+                <div>
+                  <h4>A2 Module 2 — Nebensätze &amp; Word Order Handout.pdf</h4>
+                  <p>Protected non-public endpoint • Accessible only to enrolled A2 students</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" data-preview-notice="UI Preview: Protected PDF lecture notes are delivered exclusively to enrolled cohort members.">Download PDF</button>
               </div>
-              <button type="button" class="btn btn-gold btn-sm" data-preview-notice="UI Preview: Protected PDF lecture notes are delivered exclusively to enrolled cohort members.">Download PDF</button>
-            </div>
-            <div class="resource-row">
-              <div>
-                <h4>Daily Vocabulary Pack — 120 Essential Verbs.pdf</h4>
-                <p>Protected non-public endpoint • Includes Bangla &amp; English meanings</p>
+              <div class="resource-row">
+                <div>
+                  <h4>Daily Vocabulary Pack — 120 Essential Verbs.pdf</h4>
+                  <p>Protected non-public endpoint • Includes Bangla &amp; English meanings</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" data-preview-notice="UI Preview: Protected PDF lecture notes are delivered exclusively to enrolled cohort members.">Download PDF</button>
               </div>
-              <button type="button" class="btn btn-gold btn-sm" data-preview-notice="UI Preview: Protected PDF lecture notes are delivered exclusively to enrolled cohort members.">Download PDF</button>
             </div>
           </div>
         </div>
 
-        <!-- PORTAL SUBVIEW: DAILY QUIZ (INTERACTIVE) -->
+        <!-- PORTAL SUBVIEW: DAILY QUIZ & MOCK TESTS -->
         <div class="portal-subview" data-portal-panel="quiz">
+          <div class="portal-card" id="portal-cloud-mock-history" style="margin-bottom:18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <h3 class="portal-block-title" style="margin-bottom:2px;">Full Mock Tests (A1–C1) &amp; Score History</h3>
+                <p style="font-size:0.84rem;color:var(--mt-muted);">Take Placement, A1–C1 Mock Exams, Listening &amp; Writing practice on the MEIN TRAUM Exam Hub.</p>
+              </div>
+              <a href="tests.html" class="btn btn-gold btn-sm">Open Mock Tests Hub (A1–C1) →</a>
+            </div>
+          </div>
           <div class="portal-card" id="portal-quiz-container"></div>
         </div>
 
@@ -972,19 +999,21 @@
         <div class="portal-subview" data-portal-panel="assessment">
           <div class="portal-card">
             <h3 class="portal-block-title">Weekly Assessment &amp; Instructor Feedback</h3>
-            <div class="resource-row">
-              <div>
-                <h4>Week 6 Assessment — Reading, Writing &amp; Speaking Check</h4>
-                <p>Status: Scheduled (Sample) • Submission window managed by instructor</p>
+            <div id="portal-assessments-list">
+              <div class="resource-row">
+                <div>
+                  <h4>Week 6 Assessment — Reading, Writing &amp; Speaking Check</h4>
+                  <p>Status: Scheduled (Sample) • Submission window managed by instructor</p>
+                </div>
+                <span class="demo-badge">Upcoming</span>
               </div>
-              <span class="demo-badge">Upcoming</span>
-            </div>
-            <div class="resource-row">
-              <div>
-                <h4>Week 5 Assessment — Grammar &amp; Listening Review</h4>
-                <p>Feedback: Strong sentence structure; focus on separable verb position.</p>
+              <div class="resource-row">
+                <div>
+                  <h4>Week 5 Assessment — Grammar &amp; Listening Review</h4>
+                  <p>Feedback: Strong sentence structure; focus on separable verb position.</p>
+                </div>
+                <span class="no-payment-note">Reviewed</span>
               </div>
-              <span class="no-payment-note">Reviewed</span>
             </div>
           </div>
         </div>
@@ -993,21 +1022,24 @@
         <div class="portal-subview" data-portal-panel="announcements">
           <div class="portal-card">
             <h3 class="portal-block-title">Batch Announcements</h3>
-            <div class="resource-row">
-              <div>
-                <h4>Speaking Practice Pair List Updated</h4>
-                <p>Please check your assigned dialogue partner prior to Thursday’s live class.</p>
+            <div id="portal-announcements-list">
+              <div class="resource-row">
+                <div>
+                  <h4>Speaking Practice Pair List Updated</h4>
+                  <p>Please check your assigned dialogue partner prior to Thursday’s live class.</p>
+                </div>
+                <span class="demo-badge">Notice</span>
               </div>
-              <span class="demo-badge">Notice</span>
-            </div>
-            <div class="resource-row">
-              <div>
-                <h4>Revision Workshop Before Weekly Assessment</h4>
-                <p>Bring your homework questions for live Q&amp;A with Herr Ikbal Saki.</p>
+              <div class="resource-row">
+                <div>
+                  <h4>Revision Workshop Before Weekly Assessment</h4>
+                  <p>Bring your homework questions for live Q&amp;A with Herr Ikbal Saki.</p>
+                </div>
+                <span class="demo-badge">Academic</span>
               </div>
-              <span class="demo-badge">Academic</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -1234,34 +1266,125 @@
   </div>
 
   <!-- ====================================================================
-       MODAL: STUDENT PORTAL LOGIN
+       MODAL: STUDENT PORTAL LOGIN & FIRST-TIME ACTIVATION (SUPABASE AUTH)
        ==================================================================== -->
   <div class="modal-backdrop" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
           <h3 id="modal-login-title">Student Portal Login</h3>
-          <p style="font-size:0.78rem;color:var(--mt-gold-light);margin-top:2px;">Access your enrolled courses, routine, recordings &amp; notes</p>
+          <p style="font-size:0.78rem;color:var(--mt-gold-light);margin-top:2px;">Access your enrolled courses, routine, recordings, PDFs &amp; B1–C1 mocks</p>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
-        <form id="student-login-form">
-          <div class="form-group">
-            <label for="login-email">Student Email</label>
-            <input type="email" id="login-email" class="form-control" value="rahim.student@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="login-pass">Password</label>
-            <input type="password" id="login-pass" class="form-control" value="••••••••" required />
-          </div>
-          <button type="submit" class="btn btn-burgundy" style="width:100%;margin-bottom:10px;">
-            Enter Student Portal (UI Preview) →
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn is-active" data-auth-tab="signin" role="tab">Sign In</button>
+          <button type="button" class="auth-tab-btn" data-auth-tab="register" role="tab">Activate Account</button>
+        </div>
+
+        <div id="auth-modal-feedback" class="auth-feedback" role="status" aria-live="polite"></div>
+
+        <!-- Pane 1: Sign In -->
+        <div class="auth-pane is-active" data-auth-pane="signin">
+          <form id="student-login-form">
+            <div class="form-group">
+              <label for="login-email">Student Email</label>
+              <input type="email" id="login-email" class="form-control" placeholder="student@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="login-pass">Password</label>
+              <input type="password" id="login-pass" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <button type="button" class="auth-inline-link" data-auth-tab="reset">Forgot password?</button>
+              <a href="admin.html" class="auth-inline-link" style="color:var(--mt-muted);">Admin Login →</a>
+            </div>
+            <button type="submit" class="btn btn-burgundy" style="width:100%;margin-bottom:10px;">
+              Sign In to Student Portal →
+            </button>
+          </form>
+        </div>
+
+        <!-- Pane 2: First-Time Student Activation -->
+        <div class="auth-pane" data-auth-pane="register">
+          <form id="student-register-form">
+            <div class="form-group">
+              <label for="reg-name">Full Name (As on Admission Form)</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g., Rahim Ahmed" autocomplete="name" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="reg-phone">Phone / WhatsApp</label>
+                <input type="tel" id="reg-phone" class="form-control" placeholder="+880 1XXX-XXXXXX" autocomplete="tel" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-level">Enrolled Level</label>
+                <select id="reg-level" class="form-control">
+                  <option value="A1">A1 — Beginner</option>
+                  <option value="A2">A2 — Elementary</option>
+                  <option value="B1">B1 — Intermediate</option>
+                  <option value="B2">B2 — Upper Intermediate</option>
+                  <option value="C1">C1 — Advanced</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-pass">Create Password (min. 6 characters)</label>
+              <input type="password" id="reg-pass" class="form-control" placeholder="Choose a secure password" autocomplete="new-password" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;margin-bottom:8px;">
+              Activate Student Account →
+            </button>
+            <p style="font-size:0.75rem;color:var(--mt-muted);text-align:center;">
+              New accounts require Admin batch approval before course materials unlock.
+            </p>
+          </form>
+        </div>
+
+        <!-- Pane 3: Password Reset -->
+        <div class="auth-pane" data-auth-pane="reset">
+          <form id="student-reset-form">
+            <p style="font-size:0.84rem;color:var(--mt-muted);margin-bottom:12px;">
+              Enter the email address registered with MEIN TRAUM and we will send you a password reset link.
+            </p>
+            <div class="form-group">
+              <label for="reset-email">Registered Email</label>
+              <input type="email" id="reset-email" class="form-control" placeholder="student@example.com" autocomplete="email" required />
+            </div>
+            <button type="submit" class="btn btn-burgundy" style="width:100%;margin-bottom:10px;">
+              Send Password Reset Link →
+            </button>
+            <div style="text-align:center;">
+              <button type="button" class="auth-inline-link" data-auth-tab="signin">← Back to Sign In</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Pane 4: Set New Password (Password Recovery Callback) -->
+        <div class="auth-pane" data-auth-pane="newpass">
+          <form id="student-newpass-form">
+            <div class="form-group">
+              <label for="newpass-input">New Password (min. 6 characters)</label>
+              <input type="password" id="newpass-input" class="form-control" placeholder="Enter your new password" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">
+              Save New Password →
+            </button>
+          </form>
+        </div>
+
+        <!-- Shown ONLY while Supabase keys in js/supabase-config.js are not yet filled -->
+        <div id="auth-preview-notice" class="auth-preview-notice">
+          <div><strong>Live Auth Ready to Connect:</strong> Add your Supabase Project URL &amp; Anon Key in <code>js/supabase-config.js</code> to activate live student accounts.</div>
+          <button type="button" class="btn btn-outline-burgundy btn-sm" id="btn-portal-demo-preview" style="margin-top:8px;width:100%;">
+            Preview Student Portal (Demo Mode) →
           </button>
-          <p style="font-size:0.76rem;color:var(--mt-muted);text-align:center;">
-            UI Preview Mode: Submitting opens the Concept 03 Student Portal layout. Production auth enforces server-side role &amp; enrollment checks.
-          </p>
-        </form>
+        </div>
       </div>
     </div>
   </div>
@@ -1289,6 +1412,9 @@
 
   <div id="ui-toast" class="ui-toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/portal-auth.js"></script>
 </body>
 </html>
