@@ -401,6 +401,15 @@
   /* ---------- View Switching (Home / Courses / Student Portal) ---------- */
   function setActiveView(viewName, scrollTarget, options) {
     const opts = options || {};
+    if (
+      viewName === 'portal' &&
+      window.MT_PORTAL_AUTH &&
+      typeof window.MT_PORTAL_AUTH.canEnterPortalDirectly === 'function' &&
+      !window.MT_PORTAL_AUTH.canEnterPortalDirectly()
+    ) {
+      openModal('login');
+      return;
+    }
     currentView = viewName;
     const publicHeader = document.getElementById('public-header');
     const publicFooter = document.getElementById('public-footer');
@@ -957,15 +966,13 @@
       });
     }
 
-    const loginForm = document.getElementById('student-login-form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        closeAllModals();
-        setActiveView('portal');
-        setPortalTab('dashboard');
-      });
-    }
+    window.MT_APP = {
+      setActiveView,
+      setPortalTab,
+      openModal,
+      closeAllModals,
+      showToast
+    };
 
     let savedLang = 'bn';
     try {

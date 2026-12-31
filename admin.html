@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — MEIN TRAUM German Language Centre</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/mein-traum-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/admin.css" />
+</head>
+<body>
+  <header class="adm-topbar">
+    <div class="adm-topbar-inner">
+      <a href="index.html" class="adm-brand">
+        <img src="assets/mein-traum-logo.png" alt="MEIN TRAUM Logo" width="38" height="38" />
+        <span>
+          <span class="adm-brand-title">MEIN TRAUM Admin</span>
+          <span class="adm-brand-sub">Academic &amp; Student Portal Control</span>
+        </span>
+      </a>
+      <div class="adm-topbar-actions">
+        <a href="index.html" class="adm-btn adm-btn-outline-light adm-btn-sm">← Website</a>
+        <a href="index.html#portal" class="adm-btn adm-btn-outline-light adm-btn-sm">Student Portal</a>
+        <a href="tests.html" class="adm-btn adm-btn-outline-light adm-btn-sm">Mock Tests</a>
+        <button type="button" class="adm-btn adm-btn-gold adm-btn-sm" id="adm-signout-btn" style="display:none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTH / SETUP GATE -->
+  <main id="admin-gate-view" class="adm-gate-wrap">
+    <div class="adm-gate-card">
+      <h1 id="adm-gate-title">Admin Sign In</h1>
+      <p class="adm-gate-sub" id="adm-gate-sub">Restricted to authorized MEIN TRAUM academic administrators (enforced via Supabase RLS).</p>
+
+      <div id="adm-gate-alert" class="adm-alert" role="status" aria-live="polite"></div>
+
+      <!-- Shown only before js/supabase-config.js keys are configured -->
+      <div id="adm-setup-box" style="display:none;">
+        <p style="font-size:0.88rem;color:var(--mt-burgundy);font-weight:600;">Complete your 5-minute free Supabase connection to activate the Admin Panel:</p>
+        <ol class="adm-setup-list">
+          <li>Create a free project at <strong>supabase.com</strong> (Singapore or Mumbai region).</li>
+          <li>Run <code>supabase/schema.sql</code> in the Supabase SQL Editor.</li>
+          <li>Paste your <strong>Project URL</strong> &amp; <strong>Public Anon Key</strong> into <code>js/supabase-config.js</code>.</li>
+          <li>Register <code>meintraumbd@gmail.com</code> — our trigger automatically grants Admin access!</li>
+        </ol>
+        <div class="adm-inline-actions">
+          <a href="index.html" class="adm-btn adm-btn-burgundy">Back to Homepage</a>
+          <a href="tests.html" class="adm-btn adm-btn-outline">Open Mock Tests Hub</a>
+        </div>
+      </div>
+
+      <!-- Live Admin Login Form -->
+      <form id="adm-login-form" style="display:none;">
+        <div class="adm-field" style="margin-bottom:12px;">
+          <label for="adm-email">Admin Email</label>
+          <input type="email" id="adm-email" class="adm-input" placeholder="meintraumbd@gmail.com" autocomplete="email" required />
+        </div>
+        <div class="adm-field" style="margin-bottom:16px;">
+          <label for="adm-password">Password</label>
+          <input type="password" id="adm-password" class="adm-input" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="adm-btn adm-btn-burgundy" style="width:100%;margin-bottom:10px;" id="adm-login-submit">
+          Sign In to Admin Dashboard →
+        </button>
+        <p style="font-size:0.78rem;color:var(--mt-muted);text-align:center;">
+          First time activating <code>meintraumbd@gmail.com</code>? Use <strong>Activate Account</strong> inside the main site Login modal, then sign in here.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- AUTHENTICATED ADMIN DASHBOARD -->
+  <div id="admin-app-shell" class="adm-shell" style="display:none;">
+    <aside class="adm-sidebar" aria-label="Admin Sections">
+      <button type="button" class="adm-nav-btn is-active" data-adm-tab="overview">
+        <span>Approvals &amp; Overview</span>
+        <span class="adm-pill-count" id="nav-count-pending">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="students">
+        <span>Students &amp; Batches</span>
+        <span class="adm-pill-count" id="nav-count-students">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="batches">
+        <span>Batches &amp; Zoom Links</span>
+        <span class="adm-pill-count" id="nav-count-batches">0</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="routine">
+        <span>Class Routine</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="materials">
+        <span>Recordings &amp; PDFs</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="assessments">
+        <span>Assessments</span>
+      </button>
+      <button type="button" class="adm-nav-btn" data-adm-tab="announcements">
+        <span>Notices &amp; Mock Scores</span>
+      </button>
+    </aside>
+
+    <section>
+      <!-- TAB 1: OVERVIEW & PENDING APPROVALS -->
+      <div class="adm-panel is-active" data-adm-panel="overview">
+        <div class="adm-kpi-grid">
+          <div class="adm-kpi"><span>Pending Approvals</span><strong id="kpi-pending">0</strong></div>
+          <div class="adm-kpi"><span>Active Students</span><strong id="kpi-active">0</strong></div>
+          <div class="adm-kpi"><span>Active Batches</span><strong id="kpi-batches">0</strong></div>
+          <div class="adm-kpi"><span>Cloud Mock Attempts</span><strong id="kpi-attempts">0</strong></div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Pending Student Approvals</h2>
+              <p>Approve newly registered students and immediately assign their live batch.</p>
+            </div>
+            <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="adm-refresh-all">Refresh Data</button>
+          </div>
+          <div id="adm-pending-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: STUDENTS & ENROLLMENTS -->
+      <div class="adm-panel" data-adm-panel="students">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>All Students &amp; Batch Enrollments</h2>
+              <p>Approve, pause, or assign students to one or more CEFR batches (`A1–C1`).</p>
+            </div>
+            <div class="adm-inline-actions">
+              <input type="search" id="student-search-input" class="adm-input" placeholder="Search name, email, ID..." style="width:220px;" />
+              <select id="student-status-filter" class="adm-select" style="width:140px;">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+          <div id="adm-students-table"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BATCHES & LIVE ZOOM LINKS -->
+      <div class="adm-panel" data-adm-panel="batches">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Create New Batch</h2>
+              <p>Add a Regular or Private cohort with its live Zoom/Meet link and schedule.</p>
+            </div>
+          </div>
+          <form id="form-create-batch" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="b-code">Batch Code</label>
+              <input type="text" id="b-code" class="adm-input" placeholder="e.g., A1-EVN-02" required />
+            </div>
+            <div class="adm-field">
+              <label for="b-level">CEFR Level</label>
+              <select id="b-level" class="adm-select">
+                <option value="A1">A1</option><option value="A2">A2</option>
+                <option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="b-type">Batch Type</label>
+              <select id="b-type" class="adm-select">
+                <option value="Regular">Regular</option><option value="Private">Private</option>
+              </select>
+            </div>
+            <div class="adm-field span-2">
+              <label for="b-title">Batch Title</label>
+              <input type="text" id="b-title" class="adm-input" placeholder="e.g., A1 — Beginner (Evening Sat-Mon-Wed)" required />
+            </div>
+            <div class="adm-field">
+              <label for="b-instructor">Instructor</label>
+              <input type="text" id="b-instructor" class="adm-input" value="Herr Ikbal Saki" required />
+            </div>
+            <div class="adm-field">
+              <label for="b-schedule">Weekly Schedule</label>
+              <input type="text" id="b-schedule" class="adm-input" placeholder="Sat, Mon, Wed • 8:00 PM BDT" required />
+            </div>
+            <div class="adm-field">
+              <label for="b-next-day">Next Live Class Day</label>
+              <input type="text" id="b-next-day" class="adm-input" placeholder="Saturday" />
+            </div>
+            <div class="adm-field">
+              <label for="b-next-time">Next Live Class Time</label>
+              <input type="text" id="b-next-time" class="adm-input" value="08:00 PM Asia/Dhaka" />
+            </div>
+            <div class="adm-field span-2">
+              <label for="b-meeting-url">Live Zoom / Google Meet URL</label>
+              <input type="url" id="b-meeting-url" class="adm-input" placeholder="https://zoom.us/j/..." />
+            </div>
+            <div class="adm-field">
+              <label for="b-passcode">Passcode (Optional)</label>
+              <input type="text" id="b-passcode" class="adm-input" placeholder="e.g., 2026" />
+            </div>
+            <div class="adm-field span-2">
+              <button type="submit" class="adm-btn adm-btn-gold">Create Batch →</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Manage Batches &amp; Live Class Links</h2>
+              <p>Update Zoom/Meet links, next class schedule, or course progress % in real time.</p>
+            </div>
+          </div>
+          <div id="adm-batches-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CLASS ROUTINE -->
+      <div class="adm-panel" data-adm-panel="routine">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Add Class Routine Row</h2>
+              <p>Published strictly to students enrolled in the selected batch.</p>
+            </div>
+          </div>
+          <form id="form-add-routine" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="rt-batch">Batch</label>
+              <select id="rt-batch" class="adm-select" required></select>
+            </div>
+            <div class="adm-field">
+              <label for="rt-day">Day</label>
+              <input type="text" id="rt-day" class="adm-input" placeholder="e.g., Saturday" required />
+            </div>
+            <div class="adm-field">
+              <label for="rt-time">Time (GMT+6)</label>
+              <input type="text" id="rt-time" class="adm-input" placeholder="08:00 PM – 09:30 PM" required />
+            </div>
+            <div class="adm-field span-2">
+              <label for="rt-topic">Session Focus / Topic</label>
+              <input type="text" id="rt-topic" class="adm-input" placeholder="e.g., Module 2: Akkusativ & Speaking Drill" required />
+            </div>
+            <div class="adm-field">
+              <label for="rt-status">Status</label>
+              <select id="rt-status" class="adm-select">
+                <option value="upcoming">Upcoming</option>
+                <option value="live">Live Now</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="adm-field span-2">
+              <label for="rt-url">Session Join Link (Optional — defaults to Batch Zoom link)</label>
+              <input type="url" id="rt-url" class="adm-input" placeholder="https://zoom.us/j/..." />
+            </div>
+            <div class="adm-field">
+              <label>&nbsp;</label>
+              <button type="submit" class="adm-btn adm-btn-burgundy">Add Session →</button>
+            </div>
+          </form>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><h2>Scheduled Routine Sessions</h2></div>
+          <div id="adm-routine-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: RECORDINGS & PROTECTED PDFs -->
+      <div class="adm-panel" data-adm-panel="materials">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Add Recorded Class Link</h2>
+              <p>Paste unlisted YouTube, Google Drive, Vimeo, or Bunny Stream links per batch.</p>
+            </div>
+          </div>
+          <form id="form-add-recording" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="rec-batch">Batch</label>
+              <select id="rec-batch" class="adm-select" required></select>
+            </div>
+            <div class="adm-field">
+              <label for="rec-code">Lesson Code</label>
+              <input type="text" id="rec-code" class="adm-input" placeholder="e.g., A1 Lektion 4" />
+            </div>
+            <div class="adm-field">
+              <label for="rec-duration">Duration</label>
+              <input type="text" id="rec-duration" class="adm-input" placeholder="e.g., 82 min" />
+            </div>
+            <div class="adm-field span-2">
+              <label for="rec-title">Lesson Title</label>
+              <input type="text" id="rec-title" class="adm-input" placeholder="e.g., Modal Verbs & Pronunciation Lab" required />
+            </div>
+            <div class="adm-field">
+              <label for="rec-date">Recorded Date</label>
+              <input type="date" id="rec-date" class="adm-input" />
+            </div>
+            <div class="adm-field span-2">
+              <label for="rec-url">Recording URL</label>
+              <input type="url" id="rec-url" class="adm-input" placeholder="https://drive.google.com/... or https://vimeo.com/..." required />
+            </div>
+            <div class="adm-field">
+              <label>&nbsp;</label>
+              <button type="submit" class="adm-btn adm-btn-burgundy">Publish Recording →</button>
+            </div>
+          </form>
+          <div id="adm-recordings-list" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Upload Protected PDF Study Notes</h2>
+              <p>Upload directly to private Supabase Storage (max 20 MB, RLS-signed URLs) OR link a Google Drive PDF.</p>
+            </div>
+          </div>
+          <form id="form-add-pdf" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="pdf-batch">Batch</label>
+              <select id="pdf-batch" class="adm-select" required></select>
+            </div>
+            <div class="adm-field span-2">
+              <label for="pdf-title">Document Title</label>
+              <input type="text" id="pdf-title" class="adm-input" placeholder="e.g., A1 Module 3 — Akkusativ Handout.pdf" required />
+            </div>
+            <div class="adm-field span-2">
+              <label for="pdf-desc">Description</label>
+              <input type="text" id="pdf-desc" class="adm-input" placeholder="Includes grammar tables + Bangla meanings" />
+            </div>
+            <div class="adm-field">
+              <label for="pdf-file">Upload PDF File (Private Vault)</label>
+              <input type="file" id="pdf-file" class="adm-input" accept="application/pdf" />
+            </div>
+            <div class="adm-field span-2">
+              <label for="pdf-ext-url">Or External PDF URL (Optional if file uploaded above)</label>
+              <input type="url" id="pdf-ext-url" class="adm-input" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="adm-field">
+              <label>&nbsp;</label>
+              <button type="submit" class="adm-btn adm-btn-gold" id="pdf-submit-btn">Save PDF Note →</button>
+            </div>
+          </form>
+          <div id="adm-pdfs-list" style="margin-top:16px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: WEEKLY ASSESSMENTS & FEEDBACK -->
+      <div class="adm-panel" data-adm-panel="assessments">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Record Weekly Assessment &amp; Instructor Feedback</h2>
+              <p>Visible strictly to the selected student inside their Portal.</p>
+            </div>
+          </div>
+          <form id="form-add-assessment" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="as-student">Student</label>
+              <select id="as-student" class="adm-select" required></select>
+            </div>
+            <div class="adm-field">
+              <label for="as-week">Week Label</label>
+              <input type="text" id="as-week" class="adm-input" placeholder="e.g., Week 4" required />
+            </div>
+            <div class="adm-field">
+              <label for="as-status">Status</label>
+              <select id="as-status" class="adm-select">
+                <option value="reviewed">Reviewed</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="submitted">Submitted</option>
+              </select>
+            </div>
+            <div class="adm-field span-2">
+              <label for="as-title">Assessment Title</label>
+              <input type="text" id="as-title" class="adm-input" placeholder="e.g., Grammar, Listening & Speaking Check" required />
+            </div>
+            <div class="adm-field">
+              <label for="as-score">Score / Grade</label>
+              <input type="text" id="as-score" class="adm-input" placeholder="e.g., 18/20 (A)" />
+            </div>
+            <div class="adm-field span-2">
+              <label for="as-feedback">Instructor Feedback</label>
+              <textarea id="as-feedback" class="adm-textarea" rows="2" placeholder="Strong verb placement; review Dativ prepositions before next class."></textarea>
+            </div>
+            <div class="adm-field">
+              <label for="as-due">Date</label>
+              <input type="date" id="as-due" class="adm-input" />
+            </div>
+            <div class="adm-field span-2">
+              <button type="submit" class="adm-btn adm-btn-burgundy">Save Assessment →</button>
+            </div>
+          </form>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><h2>Recent Student Assessments</h2></div>
+          <div id="adm-assessments-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: ANNOUNCEMENTS & CLOUD MOCK TEST SCORES -->
+      <div class="adm-panel" data-adm-panel="announcements">
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Post Batch or Academy Announcement</h2>
+              <p>Leave Batch as "All Active Students" for a centre-wide notice.</p>
+            </div>
+          </div>
+          <form id="form-add-announcement" class="adm-form-grid cols-3">
+            <div class="adm-field">
+              <label for="an-batch">Audience</label>
+              <select id="an-batch" class="adm-select"></select>
+            </div>
+            <div class="adm-field">
+              <label for="an-cat">Category</label>
+              <select id="an-cat" class="adm-select">
+                <option value="Notice">Notice</option>
+                <option value="Academic">Academic</option>
+                <option value="Exam">Exam</option>
+                <option value="Schedule">Schedule</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="an-title">Headline</label>
+              <input type="text" id="an-title" class="adm-input" placeholder="e.g., Speaking Partner List Updated" required />
+            </div>
+            <div class="adm-field span-2">
+              <label for="an-body">Message</label>
+              <textarea id="an-body" class="adm-textarea" rows="2" placeholder="Write clear instructions for students..." required></textarea>
+            </div>
+            <div class="adm-field">
+              <label>&nbsp;</label>
+              <button type="submit" class="adm-btn adm-btn-gold">Publish Notice →</button>
+            </div>
+          </form>
+          <div id="adm-announcements-list" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h2>Student Mock Test &amp; Placement Scores (Synced from tests.html)</h2>
+              <p>Track every logged-in student's Placement and A1–C1 Mock Exam progress.</p>
+            </div>
+            <select id="attempts-level-filter" class="adm-select" style="width:160px;">
+              <option value="all">All Tests</option>
+              <option value="placement">Placement</option>
+              <option value="a1">A1</option>
+              <option value="a2">A2</option>
+              <option value="b1">B1</option>
+              <option value="b2">B2</option>
+              <option value="c1">C1</option>
+            </select>
+          </div>
+          <div id="adm-attempts-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="adm-toast" class="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

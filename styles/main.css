@@ -2174,6 +2174,191 @@ img {
   display: block;
 }
 
+/* Auth Modal Tabs & Feedback (Supabase Student Login) */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--mt-ivory-warm);
+  border: 1px solid var(--mt-border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.auth-tab-btn {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mt-muted);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.auth-tab-btn.is-active {
+  background: var(--mt-burgundy);
+  color: var(--mt-white);
+}
+
+.auth-pane {
+  display: none;
+}
+
+.auth-pane.is-active {
+  display: block;
+}
+
+.auth-feedback {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.auth-feedback.is-visible {
+  display: block;
+}
+
+.auth-feedback.is-error {
+  background: #FCEAEA;
+  color: #8F1D2C;
+  border: 1px solid #F2C4CA;
+}
+
+.auth-feedback.is-success {
+  background: var(--mt-success-bg);
+  color: var(--mt-success);
+  border: 1px solid #B7E2C9;
+}
+
+.auth-feedback.is-info {
+  background: #FDF4E3;
+  color: #6E4500;
+  border: 1px solid #EBD39C;
+}
+
+.auth-inline-link {
+  font-size: 0.8rem;
+  color: var(--mt-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-preview-notice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #FDF6E7;
+  border: 1px dashed rgba(181, 142, 34, 0.55);
+  font-size: 0.77rem;
+  color: var(--mt-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Portal Pending Approval Gate & Empty States */
+.portal-gate-card {
+  max-width: 680px;
+  margin: 24px auto;
+  background: var(--mt-white);
+  border: 1px solid var(--mt-border-strong);
+  border-top: 4px solid var(--mt-gold);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-gate-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FDF4E3;
+  color: #7A4F00;
+  margin-bottom: 12px;
+}
+
+.portal-gate-badge.is-warn {
+  background: #FCEAEA;
+  color: #8F1D2C;
+}
+
+.portal-gate-card h2 {
+  font-family: var(--font-display);
+  color: var(--mt-burgundy);
+  font-size: 1.45rem;
+  margin-bottom: 10px;
+}
+
+.portal-gate-desc {
+  font-size: 0.92rem;
+  color: var(--mt-muted);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.portal-gate-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background: var(--mt-ivory-warm);
+  border: 1px solid var(--mt-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.portal-gate-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portal-gate-meta span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mt-muted);
+}
+
+.portal-gate-meta strong {
+  font-size: 0.88rem;
+  color: var(--mt-burgundy);
+  word-break: break-word;
+}
+
+.portal-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portal-empty-state {
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: var(--mt-ivory-warm);
+  border: 1px dashed var(--mt-border-strong);
+  font-size: 0.88rem;
+  color: var(--mt-muted);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .portal-gate-meta {
+    grid-template-columns: 1fr;
+  }
+  .portal-gate-card {
+    padding: 20px 16px;
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints (360-390px Mobile, 768px Tablet, 1180px+ Desktop)
    ========================================================================== */
