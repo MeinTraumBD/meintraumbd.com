@@ -13,10 +13,9 @@
   'use strict';
 
   const CONFIG = {
-    // Example: 'https://abcdefghijklmno.supabase.co'
-    SUPABASE_URL: '',
-    // Example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...' or 'sb_publishable_...'
-    SUPABASE_ANON_KEY: '',
+    SUPABASE_URL: 'https://dcbveecntaxzrwsmagwx.supabase.co',
+    SUPABASE_ANON_KEY:
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjYnZlZWNudGF4enJ3c21hZ3d4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NzcwMTUsImV4cCI6MjExNDI1MzAxNX0.Rxu4Mzad81zT1VXtMl42g-OVMLa1TekdfYZObFooVog',
     ADMIN_EMAIL: 'meintraumbd@gmail.com'
   };
 
